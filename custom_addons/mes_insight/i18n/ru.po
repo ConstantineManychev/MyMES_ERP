@@ -1,0 +1,3010 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 10:53+0000\n"
+"PO-Revision-Date: 2026-11-19 10:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"%(machine)s %(finding)s: %(subject)s, %(own)s against %(typical)s for a "
+"typical operator%(note)s"
+msgstr ""
+"%(machine)s %(finding)s: %(subject)s, %(own)s против %(typical)s у типичного"
+" оператора%(note)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "%(machine)s unique skill: %(subject)s, done %(times)s times%(note)s"
+msgstr ""
+"%(machine)s уникальный навык: %(subject)s, сделано раз: %(times)s%(note)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"%(problem)s came back (occurrence %(number)s) [%(ref)s]; last time: %(what)s"
+" %(by)s [%(fix)s], result: %(result)s"
+msgstr ""
+"%(problem)s вернулась (раз %(number)s) [%(ref)s]; в прошлый раз: %(what)s "
+"%(by)s [%(fix)s], итог: %(result)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"%(problem)s came back (occurrence %(number)s), no earlier fixes on record "
+"[%(ref)s]"
+msgstr ""
+"%(problem)s вернулась (раз %(number)s), прошлых ремонтов в данных нет "
+"[%(ref)s]"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"%(problem)s: %(pieces)s pieces per run hour (usual %(usual)s) [%(ref)s]"
+msgstr ""
+"%(problem)s: %(pieces)s шт. на час работы (обычно %(usual)s) [%(ref)s]"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"%(problem)s: %(stops)s stops per run hour (usual %(usual_stops)s) [%(ref)s]"
+msgstr ""
+"%(problem)s: %(stops)s остановок за час работы (обычно %(usual_stops)s) "
+"[%(ref)s]"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "%(subject)s: %(now)s pieces per run hour, usually %(before)s"
+msgstr "%(subject)s: %(now)s шт за час работы, обычно %(before)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "%(subject)s: %(now)s stops per run hour, usually %(before)s"
+msgstr "%(subject)s: %(now)s остановок за час работы, обычно %(before)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid "%s models are available. Pick one in the AI Model field."
+msgstr "Доступно моделей: %s. Выберите модель в поле «Модель ИИ»."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ", little data"
+msgstr ", мало данных"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ", mostly in %s"
+msgstr ", в основном в смене %s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ", not seen since %s"
+msgstr ", не повторялось с %s"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__sequence_no
+msgid ""
+"1 for the first time the problem appeared, 2 when it came back, and so on."
+msgstr "1 — проблема появилась впервые, 2 — вернулась, и так далее."
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_incident
+msgid ""
+"A problem appears here when a stop reason, a waste count or the unaccounted loss of a machine is\n"
+"                clearly above its usual level after a shift. When it comes back after it was solved, a new\n"
+"                occurrence is added to the same problem."
+msgstr ""
+"Проблема появляется здесь, когда причина стопа, счётчик брака или неучтённые"
+" потери машины после смены явно выше обычного уровня. Если после решения она"
+" возвращается, к той же проблеме добавляется новый эпизод."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_close_shifts
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_close_shifts
+msgid ""
+"A problem counts as solved when its metric stays normal for this many shifts"
+" in a row in which the machine ran."
+msgstr ""
+"Проблема считается решённой, когда показатель остаётся в норме столько смен "
+"подряд, в которые машина работала."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_operator_stops
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_operator_stops
+msgid ""
+"A reason is compared between operators only when both sides had at least "
+"this many stops."
+msgstr ""
+"Причина сравнивается между операторами, только если у обеих сторон было не "
+"меньше стольких стопов."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_link_hours
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_link_hours
+msgid ""
+"A repair done up to this long after a problem ended is still linked to it."
+msgstr ""
+"Ремонт, сделанный в течение этого времени после окончания проблемы, ещё "
+"привязывается к ней."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__origin__ai
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_source__origin__ai
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest__origin__ai
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__origin__ai
+msgid "AI"
+msgstr "ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_base_url
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_base_url
+msgid "AI API Address"
+msgstr "Адрес API ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_api_key
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_api_key
+msgid "AI API Key"
+msgstr "Ключ API ИИ"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_llm_run
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__llm_run_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__llm_run_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__llm_run_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__llm_run_id
+msgid "AI Call"
+msgstr "Вызов ИИ"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_llm_run
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_llm_run
+msgid "AI Calls"
+msgstr "Вызовы ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_calls_per_run
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_calls_per_run
+msgid "AI Calls Per Run"
+msgstr "Вызовов ИИ за запуск"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid "AI Connection"
+msgstr "Подключение ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_model_id
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_model_id
+msgid "AI Model"
+msgstr "Модель ИИ"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_llm_model
+msgid "AI Model Available To The Account"
+msgstr "Модель ИИ, доступная аккаунту"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid "AI Models"
+msgstr "Модели ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_provider
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_provider
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "AI Provider"
+msgstr "Провайдер ИИ"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_llm_slot
+msgid "AI Request Sent In The Last Minute"
+msgstr "Запрос к ИИ за последнюю минуту"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_rpm
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_rpm
+msgid "AI Requests Per Minute"
+msgstr "Запросов к ИИ в минуту"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_timeout
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_timeout
+msgid "AI Timeout (s)"
+msgstr "Тайм-аут ИИ (с)"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "AI call failed: %s"
+msgstr "Вызов ИИ не удался: %s"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__abs_excess
+msgid "Abs Excess"
+msgstr "Модуль отклонения"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_res_groups
+msgid "Access Groups"
+msgstr "Группы доступа"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__active
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__active
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__active
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__active
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__adjust
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__adjust
+msgid "Adjust"
+msgstr "Регулировка"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__answer_html
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__answer
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__output_json
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_form
+msgid "Answer"
+msgstr "Ответ"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_chat_request__state__done
+msgid "Answered"
+msgstr "Отвечено"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Archived"
+msgstr "В архиве"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_users__mes_assistant_access__default
+msgid "As In MES Settings"
+msgstr "Как в настройках MES"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_ask_form
+msgid "Ask"
+msgstr "Спросить"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_insight_ask
+#: model:ir.model,name:mes_insight.model_mes_insight_ask
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_ask
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_ask_form
+msgid "Ask About Production"
+msgstr "Спросить о производстве"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__user_id
+msgid "Asked By"
+msgstr "Спросил"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_chat_request__private
+msgid ""
+"Asked in a direct chat with the assistant. Operator findings are answered "
+"only there."
+msgstr ""
+"Задан в личном чате с ассистентом. Выводы об операторах выдаются только там."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_slot__at
+msgid "At"
+msgstr "Время"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Attempt %(attempt)s rejected: %(problems)s"
+msgstr "Попытка %(attempt)s отклонена: %(problems)s"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__date_end
+msgid "Back To Normal"
+msgstr "Вернулось в норму"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_chat_request__state__running
+msgid "Being Answered"
+msgstr "Готовится ответ"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__is_primary
+msgid "Best Match"
+msgstr "Лучшее совпадение"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_observation_search
+msgid "Better Than Usual"
+msgstr "Лучше обычного"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Better: %s"
+msgstr "Лучше: %s"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Came Back"
+msgstr "Вернулась"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__returned_episode_id
+msgid "Came Back As"
+msgstr "Вернулась как"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__chat
+msgid "Chat"
+msgstr "Чат"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_chat_token_budget
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_chat_token_budget
+msgid "Chat Token Budget Per Question"
+msgstr "Лимит токенов на вопрос в чате"
+
+#. module: mes_insight
+#: model:ir.actions.server,name:mes_insight.action_mes_insight_open_chat
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_chat
+msgid "Chat With MES Assistant"
+msgstr "Чат с MES Assistant"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__openai
+msgid "ChatGPT (OpenAI)"
+msgstr "ChatGPT (OpenAI)"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Check Connection"
+msgstr "Проверить подключение"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__warning
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__validation
+msgid "Check Notes"
+msgstr "Замечания проверки"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__validation
+msgid "Check Result"
+msgstr "Результат проверки"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_machine_performance__insight_done
+msgid "Checked For Insights"
+msgstr "Проверено для аналитики"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_llm_run.py:0
+#, python-format
+msgid "Choose the AI provider and enter the API key first."
+msgstr "Сначала выберите провайдера ИИ и введите ключ API."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__anthropic
+msgid "Claude (Anthropic)"
+msgstr "Claude (Anthropic)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__clean
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__clean
+msgid "Clean"
+msgstr "Чистка"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_ask_form
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__closed_at
+msgid "Closed"
+msgstr "Закрыто"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__peer_n
+msgid "Colleague Cases"
+msgstr "Случаев у коллег"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__peer_hours
+msgid "Colleague Run Hours"
+msgstr "Часы работы коллег"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__peer_value
+msgid "Colleagues Value"
+msgstr "Значение у коллег"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_res_company
+msgid "Companies"
+msgstr "Компании"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_slot__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__company_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__sample_count
+msgid "Comparable Shifts"
+msgstr "Сравнимых смен"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__computed_at
+msgid "Computed"
+msgstr "Рассчитано"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__confidence
+msgid "Confidence"
+msgstr "Уверенность"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_res_config_settings
+msgid "Config Settings"
+msgstr "Настройки"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__review_state__confirmed
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__review_state__confirmed
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/wizard/mes_insight_ask.py:0
+#, python-format
+msgid "Connect an AI provider in the MES settings first."
+msgstr "Сначала подключите провайдера ИИ в настройках MES."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__test
+msgid "Connection Test"
+msgstr "Проверка подключения"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_res_partner
+msgid "Contact"
+msgstr "Контакт"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Content"
+msgstr "Содержание"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__channel_id
+msgid "Conversation"
+msgstr "Разговор"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_link_tree
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_tree
+msgid "Correct"
+msgstr "Верно"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__count_id
+msgid "Count"
+msgstr "Счётчик"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_durable_days
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_durable_days
+msgid "Counted in days on which the machine ran."
+msgstr "Считается в днях, когда машина работала."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__create_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__create_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__create_date
+msgid "Created on"
+msgstr "Создано"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__peak_level__critical
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__level__critical
+msgid "Critical"
+msgstr "Критично"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_subscription.py:0
+#, python-format
+msgid "Daily production report"
+msgstr "Ежедневный производственный отчёт"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Daily report %s"
+msgstr "Ежедневный отчёт %s"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__period__24
+msgid "Daily, Last 24 Hours"
+msgstr "Ежедневный, последние 24 часа"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__confidence
+msgid "Data"
+msgstr "Данные"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_search
+msgid "Date"
+msgstr "Дата"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__weekday
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_search
+msgid "Day"
+msgstr "День"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_subscription__weekday
+msgid "Day of the week for the weekly report."
+msgstr "День недели для недельного отчёта."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__days_since_previous
+msgid "Days Since Previous"
+msgstr "Дней с прошлого раза"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_durable_days
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_durable_days
+msgid "Days Without Return For A Durable Fix"
+msgstr "Дней без возврата для стойкого ремонта"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_insight_subscription
+msgid "Decide who gets which report"
+msgstr "Решите, кто получает какой отчёт"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__deepseek
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__excess
+msgid "Difference In Total"
+msgstr "Разница в сумме"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__private
+msgid "Direct Chat"
+msgstr "Личный чат"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Канал обсуждения"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_slot__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__display_name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__state__done
+msgid "Done"
+msgstr "Готово"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__moment
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__moment
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Done At"
+msgstr "Когда сделано"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__employee_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__employee_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__performers
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Done By"
+msgstr "Кто сделал"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__downtime_pct
+msgid "Downtime %"
+msgstr "Простой, %"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__downtime_pct_base
+msgid "Downtime % (Usual)"
+msgstr "Простой, % (обычно)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__downtime
+msgid "Downtime Min / Run Hour"
+msgstr "Минут простоя / час работы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__durability
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__durability
+msgid "Durability"
+msgstr "Стойкость"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__durable
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__durability__durable
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Durable"
+msgstr "Стойкий"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__durable_share
+msgid "Durable Share (%)"
+msgstr "Доля стойких (%)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__duration
+msgid "Duration (s)"
+msgstr "Длительность (с)"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_operator_insight
+msgid ""
+"Each operator is compared with colleagues on the same machine over the same period: stops and\n"
+"                waste per run hour, minutes to clear each kind of stop and fixes nobody else has done. Time\n"
+"                logged in on two machines at once and time shared with another operator are left out. These\n"
+"                are hints for a conversation, not an assessment."
+msgstr ""
+"Каждый оператор сравнивается с коллегами на той же машине за тот же период: "
+"стопы и брак на час работы, минуты на устранение каждого вида стопа и "
+"ремонты, которых не делал никто другой. Время, когда оператор был залогинен "
+"на двух машинах сразу или вместе с другим оператором, не учитывается. Это "
+"подсказки для разговора, а не оценка."
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_insight_subscription
+msgid ""
+"Each subscription is one report (daily or weekly) with its sections, machines and languages,\n"
+"                sent to any number of people, addresses and channels. One person can be in several\n"
+"                subscriptions."
+msgstr ""
+"Каждая подписка — это один отчёт (ежедневный или недельный) со своими "
+"разделами, машинами и языками, который отправляется любому числу людей, "
+"адресов и каналов. Один человек может быть в нескольких подписках."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__effect
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__effect
+msgid "Effect"
+msgstr "Эффект"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_subscription__email_to
+msgid "Email addresses separated by commas."
+msgstr "Адреса почты через запятую."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__employee_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__employee_id
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Employee"
+msgstr "Сотрудник"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__own_n
+msgid "Employee Cases"
+msgstr "Случаев у сотрудника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__own_hours
+msgid "Employee Run Hours"
+msgstr "Часы работы сотрудника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__own_value
+msgid "Employee Value"
+msgstr "Значение у сотрудника"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__closed_at
+msgid "End of the shift that completed the normal streak."
+msgstr "Конец смены, которая завершила серию смен в норме."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__confidence__high
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Enough Data"
+msgstr "Данных достаточно"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__episode_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__episode_id
+msgid "Episode"
+msgstr "Эпизод"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__error
+msgid "Error"
+msgstr "Ошибка"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_event
+msgid "Event"
+msgstr "Событие"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__evidence
+msgid "Evidence"
+msgstr "Основание"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__excess_minutes
+msgid "Extra Downtime (min)"
+msgstr "Лишний простой (мин)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__excess_pieces
+msgid "Extra Pieces"
+msgstr "Лишние штуки"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__excess_stops
+msgid "Extra Stops"
+msgstr "Лишние стопы"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__peak_excess
+msgid "Extra downtime minutes or extra pieces in the worst shift."
+msgstr "Лишние минуты простоя или лишние штуки в худшей смене."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_operator_insight__excess
+msgid ""
+"Extra stops, minutes or pieces compared with the colleagues' rate over the "
+"employee's run time. Negative means better than colleagues."
+msgstr ""
+"Лишние стопы, минуты или штуки по сравнению с уровнем коллег за время работы"
+" сотрудника. Отрицательное значение — лучше коллег."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_chat_request__state__error
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__state__error
+msgid "Failed"
+msgstr "Ошибка"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_search
+msgid "Failed Or Rejected"
+msgstr "С ошибкой или отклонённые"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Fell against the previous 7 days: %s"
+msgstr "Снизилось к предыдущим 7 дням: %s"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_model
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_model
+msgid ""
+"Filled from the chosen model. Type a name only when the provider does not "
+"list its models."
+msgstr ""
+"Заполняется из выбранной модели. Вводите имя вручную, только если провайдер "
+"не отдаёт список моделей."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__verdict
+msgid "Finding"
+msgstr "Вывод"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Findings"
+msgstr "Выводы"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_subscription__show_operators
+msgid "Findings about operators. Send them only to people who may see them."
+msgstr ""
+"Выводы об операторах. Отправляйте их только тем, кому их можно видеть."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_replay_state__done
+msgid "Finished"
+msgstr "Завершён"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__start_performance_id
+msgid "First Shift"
+msgstr "Первая смена"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__action_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__action_type
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_fix_stat_search
+msgid "Fix"
+msgstr "Ремонт"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_incident.py:0
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__action_count
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__link_ids
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_form
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_form
+#, python-format
+msgid "Fix Attempts"
+msgstr "Попытки ремонта"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__extract
+msgid "Fix Extraction"
+msgstr "Извлечение ремонтов"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_action_link
+msgid "Fix Linked To A Problem"
+msgstr "Ремонт, привязанный к проблеме"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__unique
+msgid "Fix Only This Person Has Done"
+msgstr "Ремонт, который делал только этот человек"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_fix_stat
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_fix_stat
+msgid "Fix Record"
+msgstr "Каталог решений"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_action
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_action
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Fixes"
+msgstr "Ремонты"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_action
+msgid ""
+"Fixes are read from MaintainX tasks, help requests, comments on stops, replaced parts and\n"
+"                planned maintenance. Mark a fix as correct or wrong: what people confirm is kept when the\n"
+"                texts are read again."
+msgstr ""
+"Ремонты читаются из задач MaintainX, запросов помощи, комментариев к стопам,"
+" замен деталей и планового обслуживания. Отмечайте ремонт как верный или "
+"неверный: подтверждённое людьми сохраняется при повторном чтении текстов."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__format_change
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__format_change
+msgid "Format Change"
+msgstr "Смена формата"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__4
+msgid "Friday"
+msgstr "Пятница"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__date_from
+msgid "From"
+msgstr "С"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__gemini
+msgid "Gemini (Google)"
+msgstr "Gemini (Google)"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_fix_stat_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_observation_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Group By"
+msgstr "Группировать по"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source__help
+msgid "Help Request"
+msgstr "Запрос помощи"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__effect__confirmed
+msgid "Helped"
+msgstr "Помогло"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_users__mes_assistant_access__deny
+msgid "Hidden"
+msgstr "Скрыт"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mrp_workcenter__insight_priority__high
+msgid "High"
+msgstr "Высокий"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mrp_workcenter__insight_priority
+msgid ""
+"High machines come first in the daily report. Machines that are normally not"
+" run are mentioned only when they ran."
+msgstr ""
+"Машины с высоким приоритетом идут в отчёте первыми. Машины, которые обычно "
+"не работают, упоминаются, только если работали."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_link_hours
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_link_hours
+msgid "Hours After An Episode For Linking Fixes"
+msgstr "Часов после эпизода для привязки ремонтов"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__two_machine_hours
+msgid "Hours On Two Machines"
+msgstr "Часов на двух машинах"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_fix_stat
+msgid "How Well Each Kind Of Fix Worked"
+msgstr "Насколько хорошо сработал каждый вид ремонта"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_fix_stat
+msgid ""
+"How often each kind of fix was done on each problem and how long it held."
+msgstr ""
+"Как часто каждый вид ремонта делали по каждой проблеме и как долго он "
+"держался."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_slot__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__peak_level__improved
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__level__improved
+msgid "Improved"
+msgstr "Улучшилось"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_event__insight_role
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_search
+msgid "In Insights"
+msgstr "В аналитике"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"Individual users can be shown or hidden in their user form, Access Rights tab,\n"
+"                                field MES Assistant."
+msgstr ""
+"Отдельным пользователям ассистента можно показать или скрыть в их карточке, "
+"вкладка «Права доступа», поле «MES Assistant»."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__input_json
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_form
+msgid "Input"
+msgstr "Вход"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__context_json
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Input Data"
+msgstr "Входные данные"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__input_hash
+msgid "Input Hash"
+msgstr "Хэш входа"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__input_tokens
+msgid "Input Tokens"
+msgstr "Токенов на входе"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_insight_engine
+msgid "Insight Engine"
+msgstr "Движок аналитики"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight
+#, python-format
+msgid "Insights"
+msgstr "Аналитика"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Insights And AI"
+msgstr "Аналитика и ИИ"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source_ref__mes_machine_component
+msgid "Installed Component"
+msgstr "Установленный компонент"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__key
+msgid "Key"
+msgstr "Ключ"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__moonshot
+msgid "Kimi (Moonshot)"
+msgstr "Kimi (Moonshot)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__kind
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__kind
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__kind
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Kind"
+msgstr "Вид"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_shift_digest__languages
+msgid "Language codes the report was written in."
+msgstr "Коды языков, на которых написан отчёт."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__lang_ids
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__languages
+msgid "Languages"
+msgstr "Языки"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__last_done
+msgid "Last Done"
+msgstr "Последний раз"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_last_run
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_last_run
+msgid "Last Insight Run"
+msgstr "Последний запуск анализа"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_last_error
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_last_error
+msgid "Last Insight Run Errors"
+msgstr "Ошибки последнего запуска"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__last_digest_id
+msgid "Last Report"
+msgstr "Последний отчёт"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__last_sent_at
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__sent_at
+msgid "Last Sent"
+msgstr "Последняя отправка"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__last_start
+msgid "Last Started"
+msgstr "Последнее начало"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__write_uid
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__write_uid
+msgid "Last Updated by"
+msgstr "Последним изменил"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__write_date
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__write_date
+msgid "Last Updated on"
+msgstr "Последнее изменение"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_subscription__machine_ids
+msgid "Leave empty for all machines."
+msgstr "Оставьте пустым для всех машин."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_base_url
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_base_url
+msgid ""
+"Leave empty for the provider's public API. Set it for a proxy, Azure or a "
+"model server inside the company network."
+msgstr ""
+"Оставьте пустым для публичного API провайдера. Укажите для прокси, Azure или"
+" сервера моделей внутри сети компании."
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_shift_digest_line
+msgid "Line Of A Production Report"
+msgstr "Строка производственного отчёта"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__line_ids
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Lines"
+msgstr "Строки"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__primary_link_id
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_tree
+msgid "Linked Problem"
+msgstr "Привязанная проблема"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__link_ids
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+msgid "Linked Problems"
+msgstr "Привязанные проблемы"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Linked To A Problem"
+msgstr "Привязан к проблеме"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__confidence__low
+msgid "Little Data"
+msgstr "Мало данных"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__llm_run_id
+msgid "Llm Run"
+msgstr "Вызов ИИ"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Load Models"
+msgstr "Загрузить модели"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_subscription__send_hour
+msgid "Local hour, 0 to 23."
+msgstr "Местный час, от 0 до 23."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_users__mes_assistant_access
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_users_form_mes_insight
+msgid "MES Assistant"
+msgstr "MES Assistant"
+
+#. module: mes_insight
+#: model:res.groups,name:mes_insight.group_mes_ai_assistant
+msgid "MES Assistant (AI)"
+msgstr "MES Assistant (ИИ)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_users__mes_assistant_enabled
+msgid "MES Assistant Available"
+msgstr "MES Assistant доступен"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_insight_assistant
+msgid "MES Assistant In Discuss"
+msgstr "MES Assistant в Discuss"
+
+#. module: mes_insight
+#: model:ir.actions.server,name:mes_insight.ir_cron_mes_insight_chat_ir_actions_server
+msgid "MES Assistant: Answer Questions"
+msgstr "MES Assistant: ответы на вопросы"
+
+#. module: mes_insight
+#: model:ir.actions.server,name:mes_insight.ir_cron_mes_insight_ir_actions_server
+msgid "MES Insights: Problems, Fixes And Daily Report"
+msgstr "Аналитика MES: проблемы, ремонты и отчёты"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__machine_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__machine_id
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_fix_stat_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_observation_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Machine"
+msgstr "Машина"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_machine_performance
+msgid "Machine Performance Data (OEE)"
+msgstr "Данные производительности машины (OEE)"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__show_machines
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__section__machine
+#, python-format
+msgid "Machines And Recurring Problems"
+msgstr "Машины и повторяющиеся проблемы"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source__maintainx
+msgid "MaintainX Task"
+msgstr "Задача MaintainX"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__score
+msgid "Match"
+msgstr "Совпадение"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__median_days
+msgid "Median Days Held"
+msgstr "Медиана дней работы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__metric
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Metric"
+msgstr "Показатель"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_operator_hours
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_operator_hours
+msgid "Minimum Operator Run Hours"
+msgstr "Минимум часов работы оператора"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_operator_stops
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_operator_stops
+msgid "Minimum Stops Per Reason"
+msgstr "Минимум стопов по причине"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__recovery
+msgid "Minutes To Clear A Stop"
+msgstr "Минут на устранение стопа"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__label
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__model
+msgid "Model"
+msgstr "Модель"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__name
+msgid "Model ID"
+msgstr "ID модели"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__models
+msgid "Model List"
+msgstr "Список моделей"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_model
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_model
+msgid "Model Name"
+msgstr "Имя модели"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__module
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__module
+msgid "Module"
+msgstr "Модуль"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_action.py:0
+#, python-format
+msgid "Module %s"
+msgstr "Модуль %s"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__0
+msgid "Monday"
+msgstr "Понедельник"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Morning report for technicians"
+msgstr "Утренний отчёт для техников"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__nvidia
+msgid "NVIDIA Build"
+msgstr "NVIDIA Build"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__name
+msgid "Name"
+msgstr "Название"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__verdict__gap
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Needs Support"
+msgstr "Нужна поддержка"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__peak_level__new
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__level__new
+msgid "New Problem"
+msgstr "Новая проблема"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__no_effect
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__durability__no_effect
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__effect__no_effect
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "No Effect"
+msgstr "Без эффекта"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid "No answer."
+msgstr "Нет ответа."
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_fix_stat
+msgid "No fix record yet"
+msgstr "Каталог решений пока пуст"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_action
+msgid "No fixes read yet"
+msgstr "Ремонты пока не прочитаны"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_operator_insight
+msgid "No operator comparison yet"
+msgstr "Сравнения операторов пока нет"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_incident
+msgid "No problems found yet"
+msgstr "Проблем пока не найдено"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_shift_digest
+msgid "No report yet"
+msgstr "Отчётов пока нет"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__peak_level__normal
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__level__normal
+#: model:ir.model.fields.selection,name:mes_insight.selection__mrp_workcenter__insight_priority__normal
+msgid "Normal"
+msgstr "Норма"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__normal_streak
+msgid "Normal Shifts In A Row"
+msgstr "Смен в норме подряд"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__rate_normal
+msgid "Normal Up To"
+msgstr "Норма до"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mrp_workcenter__insight_priority__idle
+msgid "Normally Not Run"
+msgstr "Обычно не работает"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_event__insight_role__ignore
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_search
+msgid "Not A Problem"
+msgstr "Не проблема"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__none
+msgid "Not Connected"
+msgstr "Не подключено"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__effect__no_data
+msgid "Not Enough Data"
+msgstr "Недостаточно данных"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_action.py:0
+#, python-format
+msgid "Not Identified"
+msgstr "Не определено"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__review_state__auto
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__review_state__auto
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__review_state__auto
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Not Reviewed"
+msgstr "Не проверено"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_replay_state__none
+msgid "Not Started"
+msgstr "Не запускался"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+msgid "Not This Problem"
+msgstr "Не эта проблема"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Nothing changed in this period."
+msgstr "За этот период ничего не изменилось."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__note
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__note
+msgid "Observation Only"
+msgstr "Только наблюдение"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__sequence_no
+msgid "Occurrence"
+msgstr "Эпизод"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_incident_episode
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__episode_ids
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_episode
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_form
+msgid "Occurrences"
+msgstr "Эпизоды"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident__state__open
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__state__open
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Ongoing"
+msgstr "Продолжается"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__machine_ids
+msgid "Only These Machines"
+msgstr "Только эти машины"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__show_tasks
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__section__tasks
+#, python-format
+msgid "Open Tasks"
+msgstr "Открытые задачи"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_operator_insight
+msgid "Operator Compared With Colleagues"
+msgstr "Оператор в сравнении с коллегами"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Operator Comparison"
+msgstr "Сравнение операторов"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_operator_days
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_operator_days
+msgid "Operator Comparison Period (days)"
+msgstr "Период сравнения операторов (дней)"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid ""
+"Operator findings go to every recipient of this subscription. Send them only to people\n"
+"                        who may see them."
+msgstr ""
+"Выводы об операторах получат все адресаты этой подписки. Отправляйте их "
+"только тем, кому их можно видеть."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#: model:ir.actions.act_window,name:mes_insight.action_mes_operator_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__show_operators
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__section__operator
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_operator
+#, python-format
+msgid "Operators"
+msgstr "Операторы"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"Operators are compared only with colleagues on the same machine and only "
+"when both sides have enough data."
+msgstr ""
+"Операторы сравниваются только с коллегами на той же машине и только когда у "
+"обеих сторон достаточно данных."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_operator_hours
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_operator_hours
+msgid "Operators with less run time on a machine are not compared on it."
+msgstr "Операторы с меньшим временем работы на машине по ней не сравниваются."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__origin
+msgid "Origin"
+msgstr "Источник"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__email_to
+msgid "Other Addresses"
+msgstr "Другие адреса"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__other
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__other
+msgid "Other Fix"
+msgstr "Другой ремонт"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_provider__custom
+msgid "Other OpenAI-Compatible API"
+msgstr "Другой OpenAI-совместимый API"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__output_tokens
+msgid "Output Tokens"
+msgstr "Токенов на выходе"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__output
+msgid "Output Vs Ideal (%)"
+msgstr "Выпуск от идеала (%)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__part_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__part_id
+msgid "Part"
+msgstr "Узел"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source__component
+msgid "Part Replacement"
+msgstr "Замена детали"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__period_days
+msgid "Period (days)"
+msgstr "Период (дней)"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__period_hours
+msgid "Period (h)"
+msgstr "Период (ч)"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_incident_episode
+msgid "Period When A Problem Was Active"
+msgstr "Период, когда проблема была активна"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__piece_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__piece_id
+msgid "Piece"
+msgstr "Деталь"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__rate
+msgid "Pieces / Run Hour"
+msgstr "Штук / час работы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__rate_base
+msgid "Pieces / Run Hour (Usual)"
+msgstr "Штук / час работы (обычно)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source_ref__mes_planned_downtime
+msgid "Planned Downtime"
+msgstr "Плановый простой"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__pm
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source__pm
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__pm
+msgid "Planned Maintenance"
+msgstr "Плановое обслуживание"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__channel_ids
+msgid "Post In Channels"
+msgstr "Публиковать в каналах"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_model_id
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_model_id
+msgid ""
+"Press Load Models after entering the key to see the models your account can "
+"use."
+msgstr ""
+"После ввода ключа нажмите «Загрузить модели», чтобы увидеть модели, "
+"доступные вашему аккаунту."
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__previous_id
+msgid "Previous Occurrence"
+msgstr "Предыдущий эпизод"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__incident_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__incident_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__incident_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__incident_id
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_event__insight_role__problem
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_search
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+msgid "Problem"
+msgstr "Проблема"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__effect__not_active
+msgid "Problem Not Active Before"
+msgstr "Проблемы перед этим не было"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_event__insight_role
+msgid ""
+"Problem: judged like any fault. Routine: cleaning and similar planned work, "
+"judged only when it happens more often per run hour than the routine limit "
+"in the MES settings. Not A Problem: bobbin change, production start and the "
+"like, never shown as a problem or a change."
+msgstr ""
+"Проблема: оценивается как любая неисправность. Рутина: чистка и подобные "
+"плановые работы, оцениваются только если случаются чаще за час работы, чем "
+"лимит рутины в настройках MES. Не проблема: замена бобины, старт "
+"производства и подобное, никогда не показываются как проблема или изменение."
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_incident
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_incident
+msgid "Problems"
+msgstr "Проблемы"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Problems And Fixes"
+msgstr "Проблемы и ремонты"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"Problems, occurrences and links of this company are built again in the "
+"background from the shift reports of the last 60 days. Fixes people "
+"confirmed are kept. Continue?"
+msgstr ""
+"Проблемы, случаи и связи этой компании будут заново построены в фоне по "
+"сменным отчётам за последние 60 дней. Подтверждённые людьми исправления "
+"сохраняются. Продолжить?"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_shift_digest
+msgid "Production Report"
+msgstr "Производственный отчёт"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__prompt_version
+msgid "Prompt Version"
+msgstr "Версия промпта"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_model__provider
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__provider
+msgid "Provider"
+msgstr "Провайдер"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__purpose
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_search
+msgid "Purpose"
+msgstr "Назначение"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_ask__question
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__question
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__ask
+msgid "Question"
+msgstr "Вопрос"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__message_id
+msgid "Question Message"
+msgstr "Сообщение с вопросом"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_insight_chat_request
+msgid "Question To The MES Assistant"
+msgstr "Вопрос к MES Assistant"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__rate_after
+msgid "Rate After"
+msgstr "Уровень после"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__rate_before
+msgid "Rate Before"
+msgstr "Уровень до"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__origin
+msgid "Read By"
+msgstr "Прочитано"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+msgid "Read From"
+msgstr "Прочитано из"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__subject
+msgid "Reason"
+msgstr "Причина"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__partner_ids
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Recipients"
+msgstr "Получатели"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_incident
+msgid "Recurring Machine Problem"
+msgstr "Повторяющаяся проблема машины"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__state__invalid
+msgid "Rejected By Check"
+msgstr "Отклонено проверкой"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_action
+msgid "Repair Or Adjustment Done On A Machine"
+msgstr "Ремонт или регулировка на машине"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__replace
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__replace
+msgid "Replace"
+msgstr "Замена"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_form
+msgid "Replaced"
+msgstr "Заменено"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+msgid "Replaced By A Replay"
+msgstr "Заменено пересчётом"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_action_link__superseded_at
+msgid "Replaced when the history was replayed."
+msgstr "Заменено при пересчёте истории."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_replay_state
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_replay_state
+msgid "Replay"
+msgstr "Пересчёт"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_replay_finished
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_replay_finished
+msgid "Replay Finished"
+msgstr "Пересчёт завершён"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_replay_from
+msgid "Replay From"
+msgstr "Пересчёт с"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Replay The Last 60 Days"
+msgstr "Пересчитать последние 60 дней"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__period
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__name
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__digest_id
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_llm_run__purpose__digest
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Report"
+msgstr "Отчёт"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__report_date
+msgid "Report Date"
+msgstr "Дата отчёта"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mrp_workcenter__insight_priority
+msgid "Report Priority"
+msgstr "Приоритет в отчёте"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_insight_subscription
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_subscription
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Report Subscriptions"
+msgstr "Подписки на отчёты"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__body
+msgid "Report Text"
+msgstr "Текст отчёта"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_subscription.py:0
+#: model:ir.actions.act_window,name:mes_insight.action_mes_shift_digest
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_digest
+#, python-format
+msgid "Reports"
+msgstr "Отчёты"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid "Reports And Chat"
+msgstr "Отчёты и чат"
+
+#. module: mes_insight
+#: model_terms:ir.actions.act_window,help:mes_insight.action_mes_shift_digest
+msgid ""
+"Reports are written for the report subscriptions: what got worse or better on each machine,\n"
+"                problems that came back with the fixes tried before, and operator findings."
+msgstr ""
+"Отчёты пишутся по подпискам: что стало хуже или лучше на каждой машине, "
+"вернувшиеся проблемы с прежними ремонтами и выводы по операторам."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__action_type__reset
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_fix_stat__action_type__reset
+msgid "Reset"
+msgstr "Сброс"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__state
+msgid "Result"
+msgstr "Результат"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__review_state
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__review_state
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__review_state
+msgid "Review"
+msgstr "Проверка"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_replay_reviewed
+msgid "Reviewed Links To Restore"
+msgstr "Проверенные связи для восстановления"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_replay_lost
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_replay_lost
+msgid "Reviewed Links Without Occurrence"
+msgstr "Проверенные связи без случая"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Rose against the previous 7 days: %s"
+msgstr "Выросло к предыдущим 7 дням: %s"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_search
+msgid "Routine"
+msgstr "Рутина"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_routine_per_hour
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_routine_per_hour
+msgid "Routine Stops Count From (per run hour)"
+msgstr "Рутинные остановки учитывать от (в час работы)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_event__insight_role__routine
+msgid "Routine, Only When Frequent"
+msgstr "Рутина, только если часто"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__run_days
+msgid "Run Days Without Return"
+msgstr "Дней работы без возврата"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_replay_state__running
+msgid "Running"
+msgstr "Выполняется"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__runtime_hours
+msgid "Runtime (h)"
+msgstr "Время работы (ч)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__5
+msgid "Saturday"
+msgstr "Суббота"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__section
+msgid "Section"
+msgstr "Раздел"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_subscription__send_hour
+msgid "Send At (Hour)"
+msgstr "Отправлять в (час)"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "Send Now"
+msgstr "Отправить сейчас"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__sequence
+msgid "Sequence"
+msgstr "Порядок"
+
+#. module: mes_insight
+#: model:res.groups,comment:mes_insight.group_mes_ai_assistant
+msgid ""
+"Set automatically from the MES settings and the MES Assistant field of the "
+"user."
+msgstr ""
+"Выставляется автоматически по настройкам MES и полю MES Assistant "
+"пользователя."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__level
+msgid "Severity"
+msgstr "Серьёзность"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__shift_id
+msgid "Shift"
+msgstr "Смена"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__shift_date
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_observation_search
+msgid "Shift Date"
+msgstr "Дата смены"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__window_end
+msgid "Shift End"
+msgstr "Конец смены"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__performance_id
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source_ref__mes_machine_performance
+msgid "Shift Report"
+msgstr "Сменный отчёт"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_incident_observation
+msgid "Shift Result Of A Problem Metric"
+msgstr "Результат смены по показателю проблемы"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_incident_observation
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_observation
+msgid "Shift Results"
+msgstr "Результаты смен"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__window_start
+msgid "Shift Start"
+msgstr "Начало смены"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__observation_ids
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_form
+msgid "Shifts"
+msgstr "Смены"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_effect_shifts
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_effect_shifts
+msgid "Shifts Compared Before And After A Fix"
+msgstr "Смен для сравнения до и после ремонта"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_company__mes_insight_close_shifts
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_close_shifts
+msgid "Shifts In Norm To Close An Episode"
+msgstr "Смен в норме для закрытия эпизода"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__bad_shifts
+msgid "Shifts Out Of Norm"
+msgstr "Смен вне нормы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_res_config_settings__mes_insight_assistant_default
+msgid "Show MES Assistant By Default"
+msgstr "Показывать MES Assistant по умолчанию"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_users__mes_assistant_access__allow
+msgid "Shown"
+msgstr "Показан"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_users__mes_assistant_access
+msgid ""
+"Shown or hidden for this user whatever the MES setting says. The assistant "
+"is available only to MES technicians and managers."
+msgstr ""
+"Показан или скрыт для этого пользователя независимо от настройки MES. "
+"Ассистент доступен только техникам и менеджерам MES."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident__state__closed
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__state__closed
+msgid "Solved"
+msgstr "Решено"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__source
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Source"
+msgstr "Источник"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__source_hash
+msgid "Source Hash"
+msgstr "Хэш источника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__res_id
+msgid "Source ID"
+msgstr "ID источника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__source_key
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_source__source_key
+msgid "Source Key"
+msgstr "Ключ источника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_llm_run__res_model
+msgid "Source Model"
+msgstr "Модель источника"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__source_ref
+msgid "Source Record"
+msgstr "Запись-источник"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__source_hash
+msgid "Source Version"
+msgstr "Версия источника"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__date_end
+msgid "Start of the first shift of the normal streak that closed the episode."
+msgstr "Начало первой смены из серии смен в норме, закрывшей эпизод."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__date_start
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_episode_search
+msgid "Started"
+msgstr "Началось"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__state
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__state
+#: model:ir.model.fields,field_description:mes_insight.field_mes_insight_chat_request__state
+msgid "Status"
+msgstr "Статус"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source__alarm
+msgid "Stop Comment"
+msgstr "Комментарий к стопу"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__event_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__loss_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__loss_id
+msgid "Stop Reason"
+msgstr "Причина стопа"
+
+#. module: mes_insight
+#: model:ir.actions.act_window,name:mes_insight.action_mes_insight_event_roles
+#: model:ir.ui.menu,name:mes_insight.menu_mes_insight_event_roles
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_event_insight_tree
+msgid "Stop Reasons In Insights"
+msgstr "Причины остановок в аналитике"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_routine_per_hour
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_routine_per_hour
+msgid ""
+"Stop reasons marked Routine, such as cleaning, are judged only when they "
+"happen at least this often per run hour."
+msgstr ""
+"Причины с отметкой «Рутина», например чистка, оцениваются только если "
+"случаются не реже этого за час работы."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident__kind__stop
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__kind__stop
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Stops"
+msgstr "Стопы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__stops_per_hour
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__stops
+msgid "Stops / Run Hour"
+msgstr "Стопов / час работы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__stops_per_hour_base
+msgid "Stops / Run Hour (Usual)"
+msgstr "Стопов / час работы (обычно)"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__frequency
+msgid "Stops / Run Hour For A Reason"
+msgstr "Стопов / час работы по причине"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__verdict__strength
+msgid "Strength"
+msgstr "Сильная сторона"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_operator_insight_search
+msgid "Strengths"
+msgstr "Сильные стороны"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__origin__rule
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_source__origin__rule
+msgid "Structured Data"
+msgstr "Структурированные данные"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__summaries
+msgid "Summaries"
+msgstr "Итоги"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__6
+msgid "Sunday"
+msgstr "Воскресенье"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__superseded_at
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__superseded_at
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__superseded_at
+msgid "Superseded"
+msgstr "Заменено"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__target_label
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__target_label
+msgid "Target"
+msgstr "Цель"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__target_key
+msgid "Target Key"
+msgstr "Ключ цели"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__target_score
+msgid "Target Match"
+msgstr "Совпадение цели"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__source_ref__mes_task
+msgid "Task"
+msgstr "Задача"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest__origin__template
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__origin__template
+msgid "Template"
+msgstr "Шаблон"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__temporary
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__durability__temporary
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Temporary"
+msgstr "Временный"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__text_display
+msgid "Text"
+msgstr "Текст"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_action_source
+msgid "Text Already Read For Fixes"
+msgstr "Текст, уже прочитанный на ремонты"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__texts
+msgid "Texts"
+msgstr "Тексты"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid "The AI answered in %(seconds)s s: %(answer)s"
+msgstr "ИИ ответил за %(seconds)s с: %(answer)s"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_assistant.py:0
+#, python-format
+msgid ""
+"The AI did not answer. Try again in a minute or ask an MES administrator to "
+"check the AI settings."
+msgstr ""
+"ИИ не ответил. Повторите через минуту или попросите администратора MES "
+"проверить настройки ИИ."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_llm_run.py:0
+#: code:addons/mes_insight/models/mes_llm_run.py:0
+#, python-format
+msgid "The AI provider is not set up."
+msgstr "Провайдер ИИ не настроен."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_insight_chat_request__answer
+msgid "The answer as the AI wrote it, with people as codes."
+msgstr "Ответ в том виде, как его написал ИИ, с кодами вместо людей."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_assistant.py:0
+#, python-format
+msgid ""
+"The answer to your last question was stopped by the server time limit. Ask "
+"again, or ask an administrator to raise limit_time_real_cron."
+msgstr ""
+"Ответ на последний вопрос был остановлен лимитом времени сервера. Спросите "
+"ещё раз или попросите администратора увеличить limit_time_real_cron."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_assistant.py:0
+#, python-format
+msgid ""
+"The answer was cut off by the length limit. Ask for the rest or a narrower "
+"question."
+msgstr ""
+"Ответ обрезан по лимиту длины. Попросите продолжение или задайте вопрос уже."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__superseded_at
+msgid ""
+"The history was replayed at this time and this occurrence was replaced by "
+"the new result. It is kept to show what was known before."
+msgstr ""
+"В это время история была пересчитана, и эпизод заменён новым результатом. Он"
+" сохранён, чтобы было видно, что было известно раньше."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_subscription.py:0
+#, python-format
+msgid "The hour must be between 0 and 23."
+msgstr "Час должен быть от 0 до 23."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_shift_digest_line__texts
+msgid "The line in every language of the report."
+msgstr "Строка на каждом языке отчёта."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_llm_run.py:0
+#, python-format
+msgid "The model list could not be loaded: %s"
+msgstr "Не удалось загрузить список моделей: %s"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_rpm
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_rpm
+msgid ""
+"The most requests sent to the AI provider in one minute, by all users and "
+"jobs together. Every round of a chat answer is one request. Requests over "
+"the limit wait for a free slot. 0 means no limit. NVIDIA Build allows 40."
+msgstr ""
+"Максимум запросов к провайдеру ИИ за минуту от всех пользователей и заданий "
+"вместе. Каждый раунд ответа в чате — один запрос. Запросы сверх лимита ждут "
+"свободного места. 0 — без ограничения. NVIDIA Build разрешает 40."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_calls_per_run
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_calls_per_run
+msgid ""
+"The most texts sent for extraction in one hourly run; the rest wait for the "
+"next run."
+msgstr ""
+"Сколько текстов максимум отправляется на разбор за один ежечасный запуск; "
+"остальные ждут следующего."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/res_config_settings.py:0
+#, python-format
+msgid ""
+"The replay of %s runs in the background and can take several minutes. Its "
+"state is shown here under Replay."
+msgstr ""
+"Пересчёт %s идёт в фоне и может занять несколько минут. Его состояние "
+"показано здесь в поле «Пересчёт»."
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid ""
+"The report is written now and sent to all recipients of this subscription. "
+"Continue?"
+msgstr ""
+"Отчёт будет написан сейчас и отправлен всем получателям этой подписки. "
+"Продолжить?"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_subscription.py:0
+#, python-format
+msgid "The report was sent."
+msgstr "Отчёт отправлен."
+
+#. module: mes_insight
+#: model:ir.model.constraint,message:mes_insight.constraint_mes_action_source_source_key_uniq
+msgid "The source is already listed."
+msgstr "Источник уже есть в списке."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_action__evidence
+msgid "The text the fix was read from."
+msgstr "Текст, из которого прочитан ремонт."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_action__moment_known
+msgid ""
+"The time was taken from the comment that describes the work. Otherwise it is"
+" the time of the task or report."
+msgstr ""
+"Время взято из комментария, описывающего работу. Иначе это время задачи или "
+"отчёта."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_action_link__rate_normal
+msgid ""
+"The top of the usual level before the problem; above it the problem shows."
+msgstr ""
+"Верхняя граница обычного уровня до проблемы; выше неё проблема проявляется."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_incident_episode__baseline
+msgid ""
+"The usual level when the episode started. The episode is judged against it "
+"until it closes, so a long problem does not become the new normal."
+msgstr ""
+"Обычный уровень на момент начала эпизода. До закрытия эпизод сравнивается с "
+"ним, чтобы долгая проблема не стала новой нормой."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_assistant.py:0
+#, python-format
+msgid "These numbers were not found in the data and may be wrong: %s"
+msgstr "Эти числа не найдены в данных и могут быть неверны: %s"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+msgid "This Is The Problem"
+msgstr "Это та проблема"
+
+#. module: mes_insight
+#: model:ir.model.constraint,message:mes_insight.constraint_mes_action_link_action_episode_uniq
+msgid "This fix is already linked to the episode."
+msgstr "Этот ремонт уже привязан к эпизоду."
+
+#. module: mes_insight
+#: model:ir.model.constraint,message:mes_insight.constraint_mes_incident_machine_key_uniq
+msgid "This problem is already listed for the machine."
+msgstr "Эта проблема уже есть у машины."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__3
+msgid "Thursday"
+msgstr "Четверг"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__moment_known
+msgid "Time From Text"
+msgstr "Время из текста"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__time_score
+msgid "Time Match"
+msgstr "Совпадение по времени"
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_mes_operator_insight__two_machine_hours
+msgid ""
+"Time the employee was logged in on another machine at the same time; it is "
+"left out of the comparison."
+msgstr ""
+"Время, когда сотрудник одновременно был залогинен на другой машине; в "
+"сравнении не учитывается."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__attempts
+msgid "Times Done"
+msgstr "Сколько раз"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__episode_count
+msgid "Times Occurred"
+msgstr "Сколько раз было"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_fix_stat__pending
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__durability__pending
+msgid "Too Early"
+msgstr "Рано судить"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_llm_run_tree
+msgid "Total"
+msgstr "Итого"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__1
+msgid "Tuesday"
+msgstr "Вторник"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__action_type
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__action_type
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_search
+msgid "Type"
+msgstr "Тип"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident__kind__unaccounted
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__kind__unaccounted
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Unaccounted Loss"
+msgstr "Неучтённые потери"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__verdict__unique
+msgid "Unique Skill"
+msgstr "Уникальный навык"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action_link__rate_unit
+msgid "Unit"
+msgstr "Ед."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__date_to
+msgid "Until"
+msgstr "По"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"Used to read fixes from texts and to write the daily report. Employee names "
+"are never sent: people go out as codes and get their names back in Odoo."
+msgstr ""
+"Используется для чтения ремонтов из текстов и написания отчётов. Имена "
+"сотрудников не отправляются: люди уходят кодами и получают имена обратно уже"
+" в Odoo."
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__review_state__useful
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Useful"
+msgstr "Полезно"
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_res_users
+msgid "User"
+msgstr "Пользователь"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__verdict__neutral
+msgid "Usual"
+msgstr "Обычно"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__baseline
+msgid "Usual Level At Start"
+msgstr "Обычный уровень на старте"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__verdict_rank
+msgid "Verdict Rank"
+msgstr "Ранг вывода"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_chat_request__state__pending
+msgid "Waiting"
+msgstr "Ожидает"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__effect__pending
+msgid "Waiting For Data"
+msgstr "Ждём данных"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__res_company__mes_insight_replay_state__requested
+msgid "Waiting For The Next Run"
+msgstr "Ждёт следующего запуска"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_episode__peak_level__warning
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__level__warning
+msgid "Warning"
+msgstr "Предупреждение"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_search
+msgid "Waste"
+msgstr "Брак"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_operator_insight__metric__waste
+msgid "Waste / Run Hour"
+msgstr "Брак / час работы"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__count_id
+#: model:ir.model.fields,field_description:mes_insight.field_mes_operator_insight__count_id
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident__kind__waste
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_incident_observation__kind__waste
+msgid "Waste Count"
+msgstr "Счётчик брака"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__weekday__2
+msgid "Wednesday"
+msgstr "Среда"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_subscription.py:0
+#, python-format
+msgid "Weekly production report"
+msgstr "Недельный производственный отчёт"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Weekly report %s"
+msgstr "Недельный отчёт %s"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_insight_subscription__period__168
+msgid "Weekly, Last 7 Days"
+msgstr "Недельный, последние 7 дней"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__name
+msgid "What Was Done"
+msgstr "Что сделано"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_ask_form
+msgid ""
+"What got worse on M8 since yesterday? Has the Wheel 8 problem on M11 been "
+"fixed before?"
+msgstr ""
+"Что ухудшилось на M8 со вчера? Чинили ли раньше проблему Wheel 8 на M11?"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_action__wheel
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident__wheel
+msgid "Wheel"
+msgstr "Колесо"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_action.py:0
+#, python-format
+msgid "Wheel %s"
+msgstr "Колесо %s"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"When a problem counts as solved, how long a fix must hold and how fixes are "
+"linked to problems."
+msgstr ""
+"Когда проблема считается решённой, сколько должен держаться ремонт и как "
+"ремонты привязываются к проблемам."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_assistant_default
+msgid ""
+"When on, every MES technician and manager sees MES Assistant: the chat in "
+"Discuss and Ask About Production. When off, only users whose MES Assistant "
+"field is Shown see it. Users with Hidden never see it."
+msgstr ""
+"Если включено, MES Assistant видят все техники и менеджеры MES: чат в "
+"Discuss и «Спросить о производстве». Если выключено, его видят только "
+"пользователи, у которых в поле MES Assistant выбрано «Показан». Пользователи"
+" с «Скрыт» не видят его никогда."
+
+#. module: mes_insight
+#: model:ir.model.fields,help:mes_insight.field_res_company__mes_insight_chat_token_budget
+#: model:ir.model.fields,help:mes_insight.field_res_config_settings__mes_insight_chat_token_budget
+msgid ""
+"When the input tokens of one question pass this amount, the model has to "
+"answer with the data it already has. 0 means no limit."
+msgstr ""
+"Когда входные токены одного вопроса превышают это число, модель должна "
+"ответить по уже полученным данным. 0 — без ограничения."
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mes_insight_subscription
+msgid "Who Gets Which Report"
+msgstr "Кто получает какой отчёт"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.res_config_settings_view_form_mes_insight
+msgid ""
+"Who gets which report, in which languages, is set in Report Subscriptions. "
+"Managers and technicians can also chat with MES Assistant in Discuss."
+msgstr ""
+"Кто получает какой отчёт и на каких языках, задаётся в подписках на отчёты. "
+"Менеджеры и техники могут также общаться с MES Assistant в Discuss."
+
+#. module: mes_insight
+#: model:ir.model,name:mes_insight.model_mrp_workcenter
+msgid "Work Center"
+msgstr "Рабочий центр"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_incident_observation_search
+msgid "Worse Than Usual"
+msgstr "Хуже обычного"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid ""
+"Worse than usual: %(worse)s, better than usual: %(better)s, problems that "
+"came back: %(returned)s."
+msgstr ""
+"Хуже обычного: %(worse)s, лучше обычного: %(better)s, вернувшихся проблем: "
+"%(returned)s."
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "Worse: %s"
+msgstr "Хуже: %s"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__peak_excess
+msgid "Worst Excess"
+msgstr "Наибольшее превышение"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__peak_level
+msgid "Worst Severity"
+msgstr "Наибольшая серьёзность"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__peak_performance_id
+msgid "Worst Shift"
+msgstr "Худшая смена"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_episode__peak_z
+msgid "Worst Z-Score"
+msgstr "Наибольший Z-показатель"
+
+#. module: mes_insight
+#: model:ir.actions.server,name:mes_insight.action_mes_shift_digest_now
+msgid "Write A Report Now"
+msgstr "Написать отчёт сейчас"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Write Again"
+msgstr "Написать заново"
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest__origin
+#: model:ir.model.fields,field_description:mes_insight.field_mes_shift_digest_line__origin
+msgid "Written By"
+msgstr "Кем написано"
+
+#. module: mes_insight
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action__review_state__wrong
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_action_link__review_state__wrong
+#: model:ir.model.fields.selection,name:mes_insight.selection__mes_shift_digest_line__review_state__wrong
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_form
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_link_tree
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_action_tree
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_shift_digest_form
+msgid "Wrong"
+msgstr "Неверно"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_insight_assistant.py:0
+#, python-format
+msgid ""
+"You do not have access to MES insights. Ask an MES manager to give you the "
+"technician or manager role."
+msgstr ""
+"У вас нет доступа к аналитике MES. Попросите менеджера MES выдать вам роль "
+"техника или менеджера."
+
+#. module: mes_insight
+#: model:ir.model.fields,field_description:mes_insight.field_mes_incident_observation__z_score
+msgid "Z-Score"
+msgstr "Z-показатель"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "[%(ref)s] %(title)s (%(machine)s, %(age)s days)"
+msgstr "[%(ref)s] %(title)s (%(machine)s, дней: %(age)s)"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "came back"
+msgstr "вернулась"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "did not help"
+msgstr "не помогло"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "held"
+msgstr "держится"
+
+#. module: mes_insight
+#: model_terms:ir.ui.view,arch_db:mes_insight.view_mes_insight_subscription_form
+msgid "manager@example.com, tech@example.com"
+msgstr "manager@example.com, tech@example.com"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "needs support"
+msgstr "нужна поддержка"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "strength"
+msgstr "сильная сторона"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "too early to tell"
+msgstr "рано судить"
+
+#. module: mes_insight
+#. odoo-python
+#: code:addons/mes_insight/models/mes_shift_digest.py:0
+#, python-format
+msgid "unique skill"
+msgstr "уникальный навык"

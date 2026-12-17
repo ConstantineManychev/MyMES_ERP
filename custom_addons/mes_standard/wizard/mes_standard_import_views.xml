@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_standard_import_form" model="ir.ui.view">
+        <field name="name">mes.standard.import.form</field>
+        <field name="model">mes.standard.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Machine Standards">
+                <field name="state" invisible="1"/>
+                <div invisible="state == 'done'">
+                    <p>
+                        Upload the Excel file with the machine profiles. A sheet with the columns Title, System,
+                        Position Name, Item Name, Item Description, P/N and S/N fills the components of each
+                        machine; a sheet with Title, System, MetricName, Location, MetricValue and Unit fills the
+                        standard settings. Title is the machine name as it is in Odoo.
+                    </p>
+                    <p class="text-muted">
+                        Running the import again updates what is already there. It changes the component
+                        installed now and never records a replacement: replacements are entered in Odoo.
+                    </p>
+                    <group>
+                        <field name="file" filename="filename"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="use_installed_as_standard"/>
+                    </group>
+                </div>
+                <field name="result" invisible="state != 'done'" nolabel="1"/>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_import" model="ir.actions.act_window">
+        <field name="name">Import Machine Standards</field>
+        <field name="res_model">mes.standard.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

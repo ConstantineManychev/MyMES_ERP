@@ -63,7 +63,7 @@ class MesKioskController(http.Controller):
         })
 
     @http.route('/mes/kiosk/auth/login', type='json', auth='user')
-    def kiosk_login(self, workcenter_id, login=None, pin=None, password=None, fob_uid=None, force_role=None):
+    def kiosk_login(self, workcenter_id, login=None, pin=None, password=None, fob_uid=None, **_kwargs):
         Session = request.env['mes.kiosk.session'].sudo()
         wc = self._validate_workcenter_access(workcenter_id)
         pin_value = pin if pin is not None else password
@@ -75,9 +75,8 @@ class MesKioskController(http.Controller):
             method = 'manual'
         if not employee:
             return {'ok': False, 'error': 'Wrong PIN.'}
-        force_role_clean = force_role if isinstance(force_role, str) else None
         try:
-            session = Session.login(wc.id, employee, login_method=method, force_role=force_role_clean)
+            session = Session.login(wc.id, employee, login_method=method)
         except Exception as e:
             _logger.exception("kiosk_login failed wc=%s employee=%s", workcenter_id, employee.name)
             return {'ok': False, 'error': f'{type(e).__name__}: {e}'}
@@ -129,9 +128,10 @@ class MesKioskController(http.Controller):
 
     @http.route('/mes/kiosk/auth/logout', type='json', auth='user')
     def kiosk_logout(self, session_id):
-        session = request.env['mes.kiosk.session'].sudo().browse(session_id)
-        if not session.exists():
+        session = request.env['mes.kiosk.session'].sudo().browse(self._safe_int(session_id)).exists()
+        if not session:
             return {'ok': False, 'error': 'Unknown session.'}
+        self._validate_workcenter_access(session.workcenter_id.id)
         session.action_logout()
         return {'ok': True}
 
@@ -184,42 +184,11 @@ class MesKioskController(http.Controller):
             return {'ok': False, 'error': 'No machine settings'}
 
         if kind == 'waste':
-            Stat = request.env['mes.waste.loss.stat'].sudo()
-            Stat.search([('machine_id', '=', mac.id)]).unlink()
-            Stat._generate_stats(mac.id)
-            rows = Stat.search([('machine_id', '=', mac.id)], order='waste_sum desc')
-            counts_by_name = {c.name: c for c in request.env['mes.counts'].sudo().search([])}
-            items = []
-            for r in rows:
-                count = counts_by_name.get(r.name)
-                items.append({
-                    'name': r.name,
-                    'count_id': count.id if count else False,
-                    'wheel': count.wheel if count else 0,
-                    'module': count.module if count else 0,
-                    'is_module_count': count.is_module_count if count else False,
-                    'total': r.waste_sum,
-                    'per_hour': r.waste_per_hour,
-                })
-            return {'ok': True, 'kind': 'waste', 'items': items}
+            items, related = mac._current_waste_breakdown()
+            return {'ok': True, 'kind': 'waste', 'items': items, 'related': related}
 
         if kind == 'downtime':
-            Stat = request.env['mes.downtime.loss.stat'].sudo()
-            Stat.search([('machine_id', '=', mac.id)]).unlink()
-            Stat._generate_stats(mac.id)
-            rows = Stat.search([('machine_id', '=', mac.id)], order='total_time desc')
-            return {
-                'ok': True,
-                'kind': 'downtime',
-                'items': [{
-                    'name': r.name,
-                    'frequency': r.frequency,
-                    'freq_per_hour': r.freq_per_hour,
-                    'duration_min': r.total_time,
-                    'duration_per_hour': r.time_per_hour,
-                    'avg_duration_per_stop': r.avg_duration,
-                } for r in rows],
-            }
+            return {'ok': True, 'kind': 'downtime', 'items': mac._current_downtime_breakdown()}
 
         return {'ok': False, 'error': f'Unknown kind: {kind}'}
 
@@ -276,9 +245,10 @@ class MesKioskController(http.Controller):
             return {'ok': True, 'kind': 'downtime', 'current': current, 'previous': previous}
 
         if kind == 'waste':
-            current = mac._shift_waste_list(cs_loc, ce_loc) if cs_loc else []
-            previous = mac._shift_waste_list(ps_loc, pe_loc) if ps_loc else []
-            return {'ok': True, 'kind': 'waste', 'current': current, 'previous': previous}
+            current, current_related = mac._shift_waste_breakdown(cs_loc, ce_loc) if cs_loc else ([], {})
+            previous, previous_related = mac._shift_waste_breakdown(ps_loc, pe_loc) if ps_loc else ([], {})
+            return {'ok': True, 'kind': 'waste', 'current': current, 'previous': previous,
+                    'related': {**previous_related, **current_related}}
 
         return {'ok': False, 'error': f'Unknown kind: {kind}'}
 
@@ -371,6 +341,10 @@ class MesKioskController(http.Controller):
         task = request.env['mes.task'].sudo().browse(int(task_id))
         if not task.exists():
             return {'ok': False, 'error': 'Task not found.'}
+        machine = task.machine_id or task.parent_id.machine_id
+        if not machine:
+            raise Forbidden()
+        self._validate_workcenter_access(machine.id)
         try:
             result = getattr(task, method)(*args)
         except (UserError, AccessError) as exc:
@@ -664,10 +638,10 @@ class MesKioskController(http.Controller):
         }
 
     def _serialize_task_summary(self, task):
-        active_subtask = task.child_ids.filtered(
-            lambda t: t.state not in ('done', 'cancel')
-        ).sorted('id')[-1:]
-        current = active_subtask or task
+        live_subtask = task._current_cycle_subtasks().filtered(
+            lambda t: t.state in task._TECH_TRANSITIONABLE_STATES
+        )[-1:]
+        current = live_subtask if task.state == 'help_tech_requested' and live_subtask else task
         return {
             'id': task.id,
             'name': task.name,
@@ -679,7 +653,7 @@ class MesKioskController(http.Controller):
         }
 
     def _serialize_task(self, task):
-        subtasks = task.child_ids.sorted('id')
+        subtasks = task._current_cycle_subtasks()[::-1]
         return {
             'id': task.id,
             'name': task.name,

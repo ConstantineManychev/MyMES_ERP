@@ -1,0 +1,208 @@
+.o_mes_split_oee {
+    position: relative;
+    display: block;
+    min-width: 5.5rem;
+    height: 2.4rem;
+    background: linear-gradient(to top left, transparent calc(50% - 1px), currentColor 50%, transparent calc(50% + 1px));
+    color: #adb5bd;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.o_mes_split_oee_top,
+.o_mes_split_oee_bottom {
+    position: absolute;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.o_mes_split_oee_top {
+    top: 0.1rem;
+    left: 0.1rem;
+}
+
+.o_mes_split_oee_bottom {
+    right: 0.1rem;
+    bottom: 0.1rem;
+}
+
+td .o_mes_split_oee {
+    width: 6.5rem;
+    margin-left: auto;
+}
+
+.o_mes_packing_summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        padding: 0.4rem 0.6rem;
+        background: #f8f9fa;
+        border-radius: 0.3rem;
+
+        span {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        strong {
+            font-size: 1.15rem;
+        }
+    }
+}
+
+.o_mes_packing_trend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.4rem;
+}
+
+.o_mes_packing_trend_controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_mes_packing_trend_title {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.o_mes_packing_trend_select {
+    width: auto;
+    max-width: 18rem;
+}
+
+.o_mes_packing_trend_total {
+    margin-left: auto;
+}
+
+.o_mes_packing_trend_canvas {
+    position: relative;
+    height: 220px;
+}
+
+.o_mes_packing_trend_note {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    pointer-events: none;
+}
+
+.o_mes_packing_trend_kiosk {
+    border-color: transparent;
+    background: var(--mes-kiosk-surface, #1e293b);
+    border-radius: 12px;
+    color: var(--mes-kiosk-text, #e2e8f0);
+
+    .o_mes_packing_trend_note {
+        color: var(--mes-kiosk-muted, #94a3b8);
+    }
+
+    .form-select {
+        background-color: var(--mes-kiosk-surface-2, #273449);
+        color: var(--mes-kiosk-text, #e2e8f0);
+        border-color: transparent;
+    }
+}
+
+.o_mes_kiosk_packing_toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+
+    .o_mes_kiosk_label {
+        white-space: nowrap;
+    }
+}
+
+.o_mes_kiosk_packing_select {
+    max-width: 14rem;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+.o_mes_metric_split {
+    margin: 0 0.2em;
+    opacity: 0.45;
+    font-weight: 400;
+}
+
+.o_mes_metric_packed_part {
+    font-size: 0.8em;
+    color: #c4b5fd;
+}
+
+.o_mes_metric_packed .o_mes_metric_value,
+.o_mes_metric_top_defect .o_mes_metric_value {
+    color: #c4b5fd;
+}
+
+.o_mes_prev_shift_grid.o_mes_prev_shift_grid_packed {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+
+    .o_mes_prev_lbl {
+        display: inline-block;
+        min-width: 6.2em;
+    }
+}
+
+@media (orientation: portrait) {
+
+    .o_mes_prev_shift_grid.o_mes_prev_shift_grid_packed {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.15rem 0.6rem;
+
+        .o_mes_prev_lbl {
+            min-width: 0;
+        }
+    }
+}
+
+.o_mes_kiosk_packing_modal {
+    width: 92vw;
+    max-width: 60rem;
+
+    .o_mes_packing_summary > div {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .badge.text-bg-light {
+        color: #0f172a;
+    }
+}
+
+.o_mes_kiosk_packing_since {
+    color: var(--mes-kiosk-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.o_mes_kiosk_packing_axis {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0 0 0 0.25rem;
+    font-size: 0.8rem;
+    color: var(--mes-kiosk-muted);
+    white-space: nowrap;
+    cursor: pointer;
+
+    input {
+        cursor: pointer;
+    }
+}

@@ -73,15 +73,8 @@ class MesOeeBreakdown(models.AbstractModel):
         if not signals:
             return []
 
-        machine_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
-        to_local = lambda dt: pytz.utc.localize(dt).astimezone(machine_tz).replace(tzinfo=None)
-        rows = self._fetch_count_totals(
-            machine.name, sorted({sig.tag_name for sig in signals}),
-            to_local(start_utc), to_local(end_utc))
-
-        by_tag = {}
-        for tag_name, sum_val, cum_val in rows:
-            by_tag[tag_name] = (float(sum_val or 0), float(cum_val or 0))
+        by_tag = self._working_count_totals(
+            workcenter, sorted({sig.tag_name for sig in signals}), start_utc, end_utc)
 
         collected = []
         for sig in signals:
@@ -101,6 +94,21 @@ class MesOeeBreakdown(models.AbstractModel):
                 'piece': sig.count_id.piece_id,
             })
         return collected
+
+    @api.model
+    def _working_count_totals(self, workcenter, tag_names, start_utc, end_utc):
+        active, _planned = self.env['mes.machine.settings']._get_planned_working_intervals(
+            start_utc, end_utc, workcenter)
+        machine_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
+        to_local = lambda dt: pytz.utc.localize(dt).astimezone(machine_tz).replace(tzinfo=None)
+        totals = {}
+        for span_start, span_end in active:
+            rows = self._fetch_count_totals(
+                workcenter.machine_settings_id.name, tag_names, to_local(span_start), to_local(span_end))
+            for tag_name, sum_val, cum_val in rows:
+                sums, cums = totals.get(tag_name, (0.0, 0.0))
+                totals[tag_name] = (sums + float(sum_val or 0), cums + float(cum_val or 0))
+        return totals
 
     def _fetch_count_totals(self, machine_name, tag_names, start_local, end_local):
         try:
@@ -182,12 +190,8 @@ class MesOeeBreakdown(models.AbstractModel):
         if not signals:
             return 0.0
 
-        machine_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
-        to_local = lambda dt: pytz.utc.localize(dt).astimezone(machine_tz).replace(tzinfo=None)
-        rows = self._fetch_count_totals(
-            machine.name, sorted({sig.tag_name for sig in signals}),
-            to_local(start_utc), to_local(end_utc))
-        by_tag = {row[0]: (float(row[1] or 0), float(row[2] or 0)) for row in rows}
+        by_tag = self._working_count_totals(
+            workcenter, sorted({sig.tag_name for sig in signals}), start_utc, end_utc)
 
         total = 0.0
         for sig in signals:
@@ -219,13 +223,16 @@ class MesOeeBreakdown(models.AbstractModel):
             key = row['count'].id
             entry = by_count.setdefault(key, {
                 'kind': 'count', 'name': row['name'],
+                'related_ids': (row['count'].related_count_ids - row['count']).ids,
                 'calculable': row['calculable'], 'qty': 0.0})
             entry['qty'] += row['qty']
-        for entry in by_count.values():
+        for key, entry in by_count.items():
             if entry['qty'] <= 0:
                 continue
             items.append({
                 'kind': 'count',
+                'count_id': key,
+                'related_ids': entry['related_ids'],
                 'name': entry['name'],
                 'calculable': entry['calculable'],
                 'qty': round(entry['qty']),

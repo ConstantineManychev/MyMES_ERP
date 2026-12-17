@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mrp_workcenter_form_standard" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.mes.standard</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Standard" name="mes_standard" groups="mes_core.group_mes_operator">
+                    <div class="mb-2">
+                        <button name="action_open_standard_preview" type="object" string="Standard By Product"
+                                icon="fa-sliders" class="btn-secondary"/>
+                    </div>
+                    <field name="standard_now_html" readonly="1" nolabel="1"/>
+                    <separator string="Settings"/>
+                    <field name="standard_setting_ids" context="{'default_workcenter_id': id}">
+                        <tree editable="bottom" decoration-warning="limits_conflict">
+                            <field name="system_id" optional="show"/>
+                            <field name="parameter_id" options="{'no_create': True}"/>
+                            <field name="position_id" options="{'no_create': True}"/>
+                            <field name="value_type" column_invisible="True"/>
+                            <field name="value_number" invisible="value_type != 'number'"/>
+                            <field name="value_text" invisible="value_type != 'text'"/>
+                            <field name="unit" optional="show"/>
+                            <field name="limit_type" optional="show" invisible="value_type != 'number'"/>
+                            <field name="limit_deviation" optional="hide" invisible="limit_type != 'deviation'"/>
+                            <field name="limit_min" optional="hide" invisible="limit_type != 'range'"/>
+                            <field name="limit_max" optional="hide" invisible="limit_type != 'range'"/>
+                            <field name="limits_display" optional="show" invisible="value_type != 'number'"/>
+                            <field name="limits_conflict" column_invisible="True"/>
+                            <field name="product_tmpl_id" optional="show" options="{'no_create': True}"/>
+                            <field name="attribute_value_ids" optional="show" widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                            <field name="note" optional="show"/>
+                        </tree>
+                    </field>
+                    <separator string="Components"/>
+                    <field name="standard_slot_ids" context="{'default_workcenter_id': id}">
+                        <tree decoration-danger="status == 'mismatch'" decoration-warning="status == 'unknown'"
+                              decoration-muted="status == 'empty'">
+                            <field name="system_id" optional="show"/>
+                            <field name="component_type_id"/>
+                            <field name="position_id"/>
+                            <field name="description" optional="hide"/>
+                            <field name="expected_part_number"/>
+                            <field name="accepted_part_numbers" optional="hide"/>
+                            <field name="current_part_number"/>
+                            <field name="current_serial_number"/>
+                            <field name="status" widget="badge" decoration-success="status == 'ok'"
+                                   decoration-danger="status == 'mismatch'" decoration-warning="status == 'unknown'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

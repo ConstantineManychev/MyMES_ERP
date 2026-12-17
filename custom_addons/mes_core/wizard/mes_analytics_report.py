@@ -95,7 +95,7 @@ class MesAnalyticsWizard(models.TransientModel):
         end_global = context_data['end_global']
         
         query = """
-            SELECT id, machine_id, date, shift_id 
+            SELECT id, machine_id, date, shift_id, state, counts_working_only
             FROM mes_machine_performance 
             WHERE machine_id IN %s 
             AND date >= %s AND date <= %s
@@ -123,84 +123,69 @@ class MesAnalyticsWizard(models.TransientModel):
             e_u = tz.localize(e_t, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
             
             if e_u > start_global and s_u < end_global:
-                doc_bounds.append({'id': row['id'], 'm_id': wc.machine_settings_id.id, 's': s_u, 'e': e_u})
+                doc_bounds.append({'id': row['id'], 'm_id': wc.machine_settings_id.id, 's': s_u, 'e': e_u,
+                                   'done': row['state'] == 'done',
+                                   'working_only': bool(row['counts_working_only'])})
 
         return sorted(doc_bounds, key=lambda x: x['s'])
 
     def _build_time_blocks(self, machines, doc_bounds, context_data):
         b_p_names, b_m_ids, b_doc_ids, b_t_ss, b_t_es = [], [], [], [], []
-        g_p_names, g_m_names, g_t_ss, g_t_es = [], [], [], []
+        added_windows, planned_windows = [], []
         doc_ids_to_fetch = set()
         doc_p_map = {}
+        now_utc = context_data['now_utc']
 
         for machine in machines:
             wc_id = context_data['mac_to_wc'].get(machine.id)
             if not wc_id:
                 continue
-                
+
             wc = context_data['wc_dict'][wc_id]
             tz_name = wc.company_id.tz or 'UTC'
             mac_tz = pytz.timezone(tz_name)
             mac_shifts = context_data['shifts'].filtered(lambda x: x.company_id.id == wc.company_id.id)
-            
+
             periods_dict = self._get_logical_periods(context_data['start_global'], context_data['end_global'], mac_shifts, tz_name)
-            global_act_int, _ = machine._get_planned_working_intervals(context_data['start_global'], context_data['end_global'], wc)
-            global_act_int = self._merge_intervals(global_act_int)
-            
             m_docs = [d for d in doc_bounds if d['m_id'] == machine.id]
-            
+
             for p_name, t_blocks in periods_dict.items():
                 if not t_blocks:
                     continue
-                    
+
                 p_s = min(t[0] for t in t_blocks)
-                p_e = min(max(t[1] for t in t_blocks), context_data['now_utc'])
+                p_e = min(max(t[1] for t in t_blocks), now_utc)
                 if p_s >= p_e:
                     continue
 
+                working = self._working_intervals(machine, wc, t_blocks)
                 p_docs = [d for d in m_docs if d['e'] > p_s and d['s'] < p_e]
-                
-                for t_s, t_e in t_blocks:
-                    for g_s, g_e in global_act_int:
-                        i_s = max(t_s, g_s)
-                        i_e = min(t_e, g_e, context_data['now_utc'])
-                        if i_s < i_e:
-                            overlapping_docs = [d for d in p_docs if d['e'] > i_s and d['s'] < i_e]
-                            for d in overlapping_docs:
-                                b_p_names.append(p_name)
-                                b_m_ids.append(machine.id)
-                                b_doc_ids.append(d['id'])
-                                b_t_ss.append(i_s)
-                                b_t_es.append(i_e)
 
-                if p_docs:
+                for i_s, i_e in working:
                     for d in p_docs:
-                        doc_ids_to_fetch.add(d['id'])
-                        doc_p_map[d['id']] = (machine.id, p_name)
-                        
-                    f_s = min(d['s'] for d in p_docs)
-                    l_e = max(d['e'] for d in p_docs)
-                    tails = []
-                    if p_s < f_s: tails.append((p_s, f_s))
-                    if l_e < p_e: tails.append((l_e, p_e))
-                else:
-                    tails = [(p_s, p_e)]
+                        if d['e'] > i_s and d['s'] < i_e:
+                            b_p_names.append(p_name)
+                            b_m_ids.append(machine.id)
+                            b_doc_ids.append(d['id'])
+                            b_t_ss.append(i_s)
+                            b_t_es.append(i_e)
 
-                for tail_s, tail_e in tails:
-                    for g_s, g_e in global_act_int:
-                        a_s = max(tail_s, g_s)
-                        a_e = min(tail_e, g_e)
-                        if a_s < a_e:
-                            s_loc = pytz.utc.localize(a_s).astimezone(mac_tz).replace(tzinfo=None)
-                            e_loc = pytz.utc.localize(a_e).astimezone(mac_tz).replace(tzinfo=None)
-                            g_p_names.append(p_name)
-                            g_m_names.append(machine.name)
-                            g_t_ss.append(s_loc.strftime('%Y-%m-%d %H:%M:%S.%f'))
-                            g_t_es.append(e_loc.strftime('%Y-%m-%d %H:%M:%S.%f'))
+                closed_docs = [d for d in p_docs if d['done'] and d['s'] >= p_s and d['e'] <= p_e]
+                for d in closed_docs:
+                    doc_ids_to_fetch.add(d['id'])
+                    doc_p_map[d['id']] = (machine.id, p_name)
+                    if d['working_only']:
+                        continue
+                    for gap in self._uncovered(d['s'], d['e'], self._intersect(working, d['s'], d['e'])):
+                        planned_windows.append((p_name, machine.name) + self._local_window(mac_tz, *gap))
+
+                for tail in self._uncovered(p_s, p_e, [(d['s'], d['e']) for d in closed_docs]):
+                    for span in self._intersect(working, *tail):
+                        added_windows.append((p_name, machine.name) + self._local_window(mac_tz, *span))
 
         return {
             'b_p_names': b_p_names, 'b_m_ids': b_m_ids, 'b_doc_ids': b_doc_ids, 'b_t_ss': b_t_ss, 'b_t_es': b_t_es,
-            'g_p_names': g_p_names, 'g_m_names': g_m_names, 'g_t_ss': g_t_ss, 'g_t_es': g_t_es,
+            'added_windows': added_windows, 'planned_windows': planned_windows,
             'doc_ids_to_fetch': doc_ids_to_fetch, 'doc_p_map': doc_p_map
         }
 
@@ -277,66 +262,25 @@ class MesAnalyticsWizard(models.TransientModel):
 
     def _process_timescale_metrics(self, report_data, blocks_data, context_data):
         valid_tags = list(set(k[1] for k in context_data['tag_info'].keys()))
-        if not blocks_data['g_t_ss'] or not valid_tags:
-            return report_data
-
-        gaps_by_key = {}
-        for p_name, m_name, g_s, g_e in zip(
-                blocks_data['g_p_names'], blocks_data['g_m_names'],
-                blocks_data['g_t_ss'], blocks_data['g_t_es']):
-            gaps_by_key.setdefault((p_name, m_name), []).append((g_s, g_e))
-        g_p_names, g_m_names, g_t_ss, g_t_es = [], [], [], []
-        for (p_name, m_name), ivals in gaps_by_key.items():
-            for g_s, g_e in self._merge_intervals(ivals):
-                g_p_names.append(p_name)
-                g_m_names.append(m_name)
-                g_t_ss.append(g_s)
-                g_t_es.append(g_e)
-
-        global_s, global_e = min(g_t_ss), max(g_t_es)
-
-        with self.env['mes.timescale.base']._connection() as conn:
-            with conn.cursor() as cur:
-                query = """
-                    SELECT g.p_name, g.m_name, t.tag_name,
-                           SUM(t.sum_val), SUM(t.cum_val)
-                    FROM unnest(%s::varchar[], %s::varchar[],
-                                %s::timestamp[], %s::timestamp[])
-                         AS g(p_name, m_name, start_t, end_t)
-                    JOIN LATERAL (
-                        SELECT tc.tag_name,
-                               COALESCE(SUM(tc.value), 0) AS sum_val,
-                               COALESCE(MAX(tc.value) - MIN(tc.value), 0) AS cum_val
-                        FROM telemetry_count tc
-                        WHERE tc.machine_name = g.m_name
-                          AND tc.tag_name = ANY(%s::varchar[])
-                          AND tc.time >= g.start_t AND tc.time < g.end_t
-                          AND tc.time >= %s::timestamp AND tc.time < %s::timestamp
-                        GROUP BY tc.tag_name
-                    ) t ON TRUE
-                    GROUP BY g.p_name, g.m_name, t.tag_name
-                """
-                params = (
-                    g_p_names, g_m_names, g_t_ss, g_t_es,
-                    valid_tags, global_s, global_e,
-                )
-                cur.execute(query, params)
-
-                mac_name_to_id = {m.name: m.id for m in context_data['machines']}
-                for p_name, m_name, t_name, sum_val, cum_val in cur.fetchall():
-                    ti = context_data['tag_info'].get((m_name, t_name))
-                    m_id = mac_name_to_id.get(m_name)
-                    if ti and m_id:
-                        qty = cum_val if ti['is_cum'] else sum_val
-                        if qty > 0:
-                            d = self._get_empty_data_node(report_data, m_id, p_name)
-                            if ti['is_prod']:
-                                d['prod_qty'] += float(qty)
-                            else:
-                                d['rej_qty'] += float(qty)
-                                r_id = ti['r_id']
-                                d['rejects'][r_id] = d['rejects'].get(r_id, 0) + float(qty)
-
+        mac_name_to_id = {m.name: m.id for m in context_data['machines']}
+        for windows, sign in ((blocks_data['added_windows'], 1.0), (blocks_data['planned_windows'], -1.0)):
+            for p_name, m_name, t_name, sum_val, cum_val in self._fetch_window_counts(windows, valid_tags):
+                ti = context_data['tag_info'].get((m_name, t_name))
+                m_id = mac_name_to_id.get(m_name)
+                if not ti or not m_id:
+                    continue
+                qty = float(cum_val if ti['is_cum'] else sum_val)
+                if qty <= 0 or (sign < 0 and (m_id, p_name) not in report_data):
+                    continue
+                d = self._get_empty_data_node(report_data, m_id, p_name)
+                if ti['is_prod']:
+                    d['prod_qty'] = max(d['prod_qty'] + sign * qty, 0.0)
+                else:
+                    r_id = ti['r_id']
+                    current = d['rejects'].get(r_id, 0.0)
+                    updated = max(current + sign * qty, 0.0)
+                    d['rejects'][r_id] = updated
+                    d['rej_qty'] = max(d['rej_qty'] + updated - current, 0.0)
         return report_data
 
     def _create_report_lines(self, report_data, context_data):

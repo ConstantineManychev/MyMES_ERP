@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_operator_insight_tree" model="ir.ui.view">
+        <field name="name">mes.operator.insight.tree</field>
+        <field name="model">mes.operator.insight</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" decoration-danger="verdict == 'gap'"
+                  decoration-success="verdict in ('strength', 'unique')" decoration-muted="confidence == 'low'">
+                <field name="employee_id"/>
+                <field name="machine_id"/>
+                <field name="metric"/>
+                <field name="subject"/>
+                <field name="own_value"/>
+                <field name="peer_value"/>
+                <field name="own_n" optional="show"/>
+                <field name="peer_n" optional="show"/>
+                <field name="own_hours"/>
+                <field name="peer_hours" optional="show"/>
+                <field name="excess"/>
+                <field name="verdict" widget="badge" decoration-danger="verdict == 'gap'"
+                       decoration-success="verdict in ('strength', 'unique')"/>
+                <field name="confidence"/>
+                <field name="two_machine_hours" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_operator_insight_search" model="ir.ui.view">
+        <field name="name">mes.operator.insight.search</field>
+        <field name="model">mes.operator.insight</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="machine_id"/>
+                <field name="subject"/>
+                <filter name="findings" string="Findings" domain="[('verdict', '!=', 'neutral')]"/>
+                <filter name="gaps" string="Needs Support" domain="[('verdict', '=', 'gap')]"/>
+                <filter name="strengths" string="Strengths" domain="[('verdict', 'in', ('strength', 'unique'))]"/>
+                <filter name="enough" string="Enough Data" domain="[('confidence', '=', 'high')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_metric" string="Metric" context="{'group_by': 'metric'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_operator_insight" model="ir.actions.act_window">
+        <field name="name">Operators</field>
+        <field name="res_model">mes.operator.insight</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_group_employee': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No operator comparison yet</p>
+            <p>Each operator is compared with colleagues on the same machine over the same period: stops and
+                waste per run hour, minutes to clear each kind of stop and fixes nobody else has done. Time
+                logged in on two machines at once and time shared with another operator are left out. These
+                are hints for a conversation, not an assessment.</p>
+        </field>
+    </record>
+
+</odoo>

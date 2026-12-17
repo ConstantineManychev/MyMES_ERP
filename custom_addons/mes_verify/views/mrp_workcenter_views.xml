@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_workcenter_form_verify" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.mes.verify</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="verify_line_code" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_workcenter_form_verify_live" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.mes.verify.live</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mes_core.mes_workcenter_oee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-dropbox" name="action_open_packing_waste" type="object"
+                        invisible="not verify_line_ids" groups="mes_verify.group_mes_verify">
+                    <div class="o_stat_info text-danger">
+                        <span class="o_stat_value"><field name="current_packing_waste_pct" nolabel="1"/> %</span>
+                        <span class="o_stat_text">Packing Waste</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-pie-chart" style="pointer-events: none;"
+                        invisible="not verify_line_ids" groups="mes_verify.group_mes_verify">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="current_packed_oee" nolabel="1"/> %</span>
+                        <span class="o_stat_text">Packed OEE</span>
+                    </div>
+                </button>
+                <field name="verify_line_ids" invisible="1"/>
+            </xpath>
+            <xpath expr="//widget[@name='machine_live_charts']" position="after">
+                <widget name="packing_defect_trend" invisible="not verify_line_ids" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_workcenter_live_tree_verify" model="ir.ui.view">
+        <field name="name">mrp.workcenter.live.tree.mes.verify</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mes_core.mrp_workcenter_tree_view_mes_override"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_oee_breakdown']" position="after">
+                <field name="current_packed_oee" string="Packed OEE (%)" avg="Avg. Packed OEE" class="text-center"
+                       optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="current_packed" string="Packed" sum="Total Packed" class="text-center" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="current_packing_waste_pct" string="Packing Waste (%)" avg="Avg. Packing Waste"
+                       class="text-center" optional="show" groups="mes_verify.group_mes_verify"/>
+                <button name="action_open_packing_waste" type="object" icon="fa-list" title="Packing Waste Details"
+                        class="btn btn-sm btn-link" invisible="not verify_line_ids" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_line_ids" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_workcenter_tree_verify" model="ir.ui.view">
+        <field name="name">mrp.workcenter.tree.mes.verify</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="verify_line_code" optional="hide" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

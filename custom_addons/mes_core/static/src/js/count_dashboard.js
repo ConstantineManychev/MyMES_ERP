@@ -53,6 +53,14 @@ export class MesCountDashboard extends Component
             windowStart: "",
             windowEnd: "",
             lastUpdate: "",
+            shifts: [],
+            shiftId: false,
+            shiftDate: "",
+            shiftPinned: false,
+            rangeStart: "",
+            rangeEnd: "",
+            rangeAnchor: null,
+            live: true,
         });
 
         onWillStart(async () =>
@@ -100,6 +108,7 @@ export class MesCountDashboard extends Component
         this.state.selectedCountIds = config.selected_count_ids || [];
         this.state.intervalOptions = config.interval_options || [];
         this.state.periodHoursRange = config.period_hours_range || [];
+        this.state.shifts = config.shifts || [];
         this.state.activeCountId = config.active_count_id || false;
         this.state.periodMode = config.period_mode || "shift";
         this.state.periodHours = config.period_hours || 8;
@@ -123,7 +132,22 @@ export class MesCountDashboard extends Component
         this.state.effectiveMode = result.effective_mode || this.state.effectiveMode;
         this.state.windowStart = result.window_start || "";
         this.state.windowEnd = result.window_end || "";
+        this.applySelection(result);
         this.state.lastUpdate = new Date().toLocaleTimeString();
+    }
+
+    applySelection(result)
+    {
+        this.state.live = result.live !== false;
+        this.state.shiftId = result.shift_id || this.state.shiftId || this.state.shifts[0]?.id || false;
+        this.state.shiftDate = result.shift_date || this.state.shiftDate;
+        this.state.rangeStart = result.range_start || this.state.rangeStart;
+        this.state.rangeEnd = result.range_end || this.state.rangeEnd;
+    }
+
+    get pinned()
+    {
+        return this.state.periodMode === "shift" ? this.state.shiftPinned : Boolean(this.state.rangeAnchor);
     }
 
     failPayload(message)
@@ -138,12 +162,26 @@ export class MesCountDashboard extends Component
 
     requestParams(extra)
     {
-        return Object.assign({
+        const params = {
             count_id: this.state.activeCountId,
             period_mode: this.state.periodMode,
             period_hours: this.state.periodHours,
             interval_minutes: this.state.intervalMinutes,
-        }, extra || {});
+        };
+        if (this.state.periodMode === "shift" && this.state.shiftPinned)
+        {
+            params.shift_id = this.state.shiftId;
+            params.shift_date = this.state.shiftDate;
+        }
+        if (this.state.periodMode === "hours" && this.state.rangeAnchor === "start")
+        {
+            params.range_start = this.state.rangeStart;
+        }
+        if (this.state.periodMode === "hours" && this.state.rangeAnchor === "end")
+        {
+            params.range_end = this.state.rangeEnd;
+        }
+        return Object.assign(params, extra || {});
     }
 
     async loadData()
@@ -173,6 +211,10 @@ export class MesCountDashboard extends Component
 
     async refreshTail()
     {
+        if (!this.state.live || this.state.loading)
+        {
+            return;
+        }
         if (this.state.error || this.state.emptyMessage || !this.state.buckets.length)
         {
             await this.loadData();
@@ -220,6 +262,7 @@ export class MesCountDashboard extends Component
         this.state.columnTotals[index] = result.column_total;
         this.state.grandTotal = roundValue(this.state.grandTotal - previousColumn + result.column_total);
         this.state.windowEnd = result.window_end || this.state.windowEnd;
+        this.state.live = result.live !== false;
         this.state.lastUpdate = new Date().toLocaleTimeString();
     }
 
@@ -285,8 +328,62 @@ export class MesCountDashboard extends Component
             return;
         }
         this.state.periodMode = mode;
+        this.state.shiftPinned = false;
+        this.state.rangeAnchor = null;
         await this.loadData();
         await this.savePrefs({ period_mode: mode });
+    }
+
+    async onShiftDateChange(event)
+    {
+        if (!event.target.value)
+        {
+            return;
+        }
+        this.state.shiftDate = event.target.value;
+        this.state.shiftPinned = true;
+        await this.loadData();
+    }
+
+    async onShiftChange(event)
+    {
+        const shiftId = parseInt(event.target.value, 10);
+        if (!shiftId)
+        {
+            return;
+        }
+        this.state.shiftId = shiftId;
+        this.state.shiftPinned = true;
+        await this.loadData();
+    }
+
+    async onRangeStartChange(event)
+    {
+        if (!event.target.value)
+        {
+            return;
+        }
+        this.state.rangeStart = event.target.value;
+        this.state.rangeAnchor = "start";
+        await this.loadData();
+    }
+
+    async onRangeEndChange(event)
+    {
+        if (!event.target.value)
+        {
+            return;
+        }
+        this.state.rangeEnd = event.target.value;
+        this.state.rangeAnchor = "end";
+        await this.loadData();
+    }
+
+    async resetToNow()
+    {
+        this.state.shiftPinned = false;
+        this.state.rangeAnchor = null;
+        await this.loadData();
     }
 
     async onPeriodHoursChange(event)

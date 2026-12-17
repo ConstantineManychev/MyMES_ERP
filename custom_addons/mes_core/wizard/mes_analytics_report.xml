@@ -60,22 +60,30 @@
         <field name="name">mes.analytics.report.line.pivot</field>
         <field name="model">mes.analytics.report.line</field>
         <field name="arch" type="xml">
-            <pivot>
+            <pivot string="Shift Analytics Matrix" js_class="mes_report_pivot">
                 <field name="machine_id" type="row"/>
                 <field name="period_name" type="col"/>
-                
                 <field name="produced" type="measure"/>
-                
                 <field name="runtime_hours" type="measure"/>
-                
                 <field name="waste_losses" type="measure"/>
                 <field name="downtime_losses" type="measure"/>
                 <field name="oee" type="measure"/>
-                
-                </pivot>
+            </pivot>
         </field>
     </record>
 
+
+    <record id="view_mes_analytics_report_line_graph" model="ir.ui.view">
+        <field name="name">mes.analytics.report.line.graph</field>
+        <field name="model">mes.analytics.report.line</field>
+        <field name="arch" type="xml">
+            <graph string="Shift Analytics Trend" type="line" js_class="mes_report_graph">
+                <field name="period_name"/>
+                <field name="machine_id"/>
+                <field name="produced" type="measure"/>
+            </graph>
+        </field>
+    </record>
 
     <record id="action_mes_analytics_wizard" model="ir.actions.act_window">
         <field name="name">Shift Analytics Dashboard</field>

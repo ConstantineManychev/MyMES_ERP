@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rule_mes_process_event_multi_company" model="ir.rule">
+        <field name="name">Process Event: multi-company</field>
+        <field name="model_id" ref="model_mes_process_event"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="view_mes_process_form_analysis" model="ir.ui.view">
+        <field name="name">mes.process.form.analysis</field>
+        <field name="model">mes.process</field>
+        <field name="inherit_id" ref="mes_core.view_mes_process_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Analysis" name="analysis">
+                    <group>
+                        <group>
+                            <field name="analysis_mode"/>
+                        </group>
+                    </group>
+                    <group invisible="analysis_mode != 'level'">
+                        <group string="Refill">
+                            <label for="analysis_jump"/>
+                            <div class="o_row">
+                                <field name="analysis_jump"/>
+                                <span>within</span>
+                                <field name="analysis_window_min"/>
+                                <span>min</span>
+                            </div>
+                            <field name="analysis_use_valid_min"/>
+                            <field name="analysis_valid_min" invisible="not analysis_use_valid_min"/>
+                            <field name="analysis_use_valid_max"/>
+                            <field name="analysis_valid_max" invisible="not analysis_use_valid_max"/>
+                        </group>
+                        <group string="Length (mm)">
+                            <field name="analysis_measure"/>
+                            <field name="analysis_thickness"/>
+                            <field name="analysis_core"/>
+                        </group>
+                    </group>
+                    <group invisible="analysis_mode != 'state'">
+                        <group>
+                            <field name="analysis_values" placeholder="1, White"/>
+                        </group>
+                    </group>
+                    <group invisible="analysis_mode != 'cycle'">
+                        <group>
+                            <field name="analysis_first"/>
+                            <field name="analysis_last"/>
+                        </group>
+                    </group>
+                    <p class="text-muted" invisible="analysis_mode == 'none'">
+                        Events are built for every machine that logs this process, for the running shift every 15
+                        minutes and once more when the shift is closed. See Analytics / Process Events.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_process_event_tree" model="ir.ui.view">
+        <field name="name">mes.process.event.tree</field>
+        <field name="model">mes.process.event</field>
+        <field name="arch" type="xml">
+            <tree string="Process Events" create="0" edit="0">
+                <field name="machine_id"/>
+                <field name="date"/>
+                <field name="shift_id"/>
+                <field name="process_id"/>
+                <field name="kind"/>
+                <field name="start_time"/>
+                <field name="end_time" optional="hide"/>
+                <field name="duration" sum="Total" optional="show"/>
+                <field name="value_before" optional="show"/>
+                <field name="value_after" optional="show"/>
+                <field name="value_text" optional="show"/>
+                <field name="used" optional="hide"/>
+                <field name="left_length" optional="hide" sum="Total"/>
+                <field name="used_length" optional="hide" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_process_event_pivot" model="ir.ui.view">
+        <field name="name">mes.process.event.pivot</field>
+        <field name="model">mes.process.event</field>
+        <field name="arch" type="xml">
+            <pivot string="Process Events" js_class="mes_report_pivot" sample="1">
+                <field name="machine_id" type="row"/>
+                <field name="process_id" type="row"/>
+                <field name="kind" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_mes_process_event_graph" model="ir.ui.view">
+        <field name="name">mes.process.event.graph</field>
+        <field name="model">mes.process.event</field>
+        <field name="arch" type="xml">
+            <graph string="Process Events" js_class="mes_report_graph" type="bar" sample="1">
+                <field name="date" interval="day"/>
+                <field name="machine_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_mes_process_event_search" model="ir.ui.view">
+        <field name="name">mes.process.event.search</field>
+        <field name="model">mes.process.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="machine_id"/>
+                <field name="process_id"/>
+                <field name="value_text"/>
+                <filter name="refill" string="Refills" domain="[('kind', '=', 'refill')]"/>
+                <filter name="interval" string="Values Held" domain="[('kind', '=', 'interval')]"/>
+                <filter name="cycle" string="Cycle Breaks" domain="[('kind', 'in', ('skip', 'reset', 'back'))]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_process" string="Process" context="{'group_by': 'process_id'}"/>
+                    <filter name="group_kind" string="Event" context="{'group_by': 'kind'}"/>
+                    <filter name="group_value" string="Value" context="{'group_by': 'value_text'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_shift" string="Shift" context="{'group_by': 'shift_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_process_event" model="ir.actions.act_window">
+        <field name="name">Process Events</field>
+        <field name="res_model">mes.process.event</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="search_view_id" ref="view_mes_process_event_search"/>
+        <field name="context">{'pivot_measures': ['__count', 'value_before', 'duration']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No process events yet</p>
+            <p>Choose an analysis on a process in Master Data / Processes, for example Level for a bobbin radius.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_process_event_rebuild_form" model="ir.ui.view">
+        <field name="name">mes.process.event.rebuild.form</field>
+        <field name="model">mes.process.event.rebuild</field>
+        <field name="arch" type="xml">
+            <form string="Build Process Events Again">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="machine_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_rebuild" type="object" string="Build" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_process_event_rebuild" model="ir.actions.act_window">
+        <field name="name">Build Process Events Again</field>
+        <field name="res_model">mes.process.event.rebuild</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

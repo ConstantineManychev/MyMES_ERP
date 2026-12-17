@@ -89,16 +89,39 @@
                 </t>
             </div>
 
-            <div class="o_mes_cd_window text-muted small">
-                <span t-if="state.windowStart" t-esc="state.windowStart"/>
-                <span t-if="state.windowStart" class="mx-1">-</span>
-                <span t-if="state.windowEnd" t-esc="state.windowEnd"/>
-                <span t-if="state.periodMode === 'shift' &amp;&amp; state.effectiveMode === 'hours'"
-                      class="badge text-bg-warning ms-2">
-                    No active shift, using the hourly window
+            <div class="o_mes_cd_window">
+                <t t-if="state.periodMode === 'shift'">
+                    <input type="date" class="form-control form-control-sm w-auto"
+                           t-att-value="state.shiftDate" t-on-change="onShiftDateChange"/>
+                    <select class="form-select form-select-sm w-auto" t-on-change="onShiftChange">
+                        <t t-foreach="state.shifts" t-as="shift" t-key="shift.id">
+                            <option t-att-value="shift.id" t-att-selected="shift.id === state.shiftId">
+                                <t t-esc="shift.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </t>
+                <t t-else="">
+                    <label class="o_mes_cd_range_label">From</label>
+                    <input type="datetime-local" class="form-control form-control-sm w-auto"
+                           t-att-value="state.rangeStart" t-on-change="onRangeStartChange"/>
+                    <label class="o_mes_cd_range_label">To</label>
+                    <input type="datetime-local" class="form-control form-control-sm w-auto"
+                           t-att-value="state.rangeEnd" t-on-change="onRangeEndChange"/>
+                </t>
+                <button t-if="pinned" type="button" class="btn btn-sm btn-outline-primary"
+                        title="Back to the current period" t-on-click="resetToNow">
+                    Now
+                </button>
+                <span class="text-muted small">
+                    <span t-if="state.periodMode === 'shift' &amp;&amp; state.effectiveMode === 'hours'"
+                          class="badge text-bg-warning">
+                        No active shift, using the hourly window
+                    </span>
+                    <span t-if="!state.live" class="badge text-bg-secondary ms-1">Fixed period, not refreshed</span>
+                    <span t-if="state.lastUpdate" class="ms-2">updated <t t-esc="state.lastUpdate"/></span>
+                    <span t-if="state.loading" class="ms-2">Loading...</span>
                 </span>
-                <span t-if="state.lastUpdate" class="ms-2">updated <t t-esc="state.lastUpdate"/></span>
-                <span t-if="state.loading" class="ms-2">Loading...</span>
             </div>
 
             <div t-if="state.error" class="alert alert-danger mt-2" role="alert">

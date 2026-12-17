@@ -139,3 +139,9 @@ class MesMachinePerformance(models.Model):
 
     product_oee_computed_at = fields.Datetime(string='Product OEE Computed', readonly=True, copy=False)
     product_oee_error = fields.Char(string='Product OEE Error', readonly=True, copy=False)
+
+    def _recount_after_downtime_change(self):
+        result = super()._recount_after_downtime_change()
+        self.env['mes.product.oee'].sudo().search([('performance_id', 'in', self.ids)]).unlink()
+        self.sudo().write({'product_oee_computed_at': False, 'product_oee_error': False})
+        return result

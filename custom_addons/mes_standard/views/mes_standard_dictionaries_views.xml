@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_standard_system_tree" model="ir.ui.view">
+        <field name="name">mes.standard.system.tree</field>
+        <field name="model">mes.standard.system</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_system" model="ir.actions.act_window">
+        <field name="name">Machine Systems</field>
+        <field name="res_model">mes.standard.system</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the systems of the machines</p>
+            <p>For example Hot Glue or Vision. Settings and components are grouped by system.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_position_tree" model="ir.ui.view">
+        <field name="name">mes.standard.position.tree</field>
+        <field name="model">mes.standard.position</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_position" model="ir.actions.act_window">
+        <field name="name">Positions</field>
+        <field name="res_model">mes.standard.position</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the positions on a machine</p>
+            <p>For example Tank, Left, Right, Blank or Flap. The order here is the order on every screen.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_component_type_tree" model="ir.ui.view">
+        <field name="name">mes.standard.component.type.tree</field>
+        <field name="model">mes.standard.component.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="system_id" options="{'no_create': True}"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_component_type" model="ir.actions.act_window">
+        <field name="name">Component Types</field>
+        <field name="res_model">mes.standard.component.type</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the kinds of components</p>
+            <p>For example Hot Glue Unit, Hose, Glue Gun, Nozzle or Module.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_parameter_tree" model="ir.ui.view">
+        <field name="name">mes.standard.parameter.tree</field>
+        <field name="model">mes.standard.parameter</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="system_id"/>
+                <field name="name"/>
+                <field name="value_type"/>
+                <field name="unit"/>
+                <field name="limit_type"/>
+                <field name="limit_deviation" invisible="limit_type != 'deviation'"/>
+                <field name="limit_min" invisible="limit_type != 'range'"/>
+                <field name="limit_max" invisible="limit_type != 'range'"/>
+                <field name="setting_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_parameter_form" model="ir.ui.view">
+        <field name="name">mes.standard.parameter.form</field>
+        <field name="model">mes.standard.parameter</field>
+        <field name="arch" type="xml">
+            <form string="Setting Parameter">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_settings" type="object" class="oe_stat_button" icon="fa-sliders">
+                            <field name="setting_count" widget="statinfo" string="Machine Settings"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="system_id" options="{'no_create': True}"/>
+                            <field name="value_type"/>
+                            <field name="unit" invisible="value_type != 'number'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Default Limits" invisible="value_type != 'number'">
+                            <field name="limit_type"/>
+                            <field name="limit_deviation" invisible="limit_type != 'deviation'"/>
+                            <field name="limit_min" invisible="limit_type != 'range'"/>
+                            <field name="limit_max" invisible="limit_type != 'range'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_parameter_search" model="ir.ui.view">
+        <field name="name">mes.standard.parameter.search</field>
+        <field name="model">mes.standard.parameter</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="system_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_system" string="System" context="{'group_by': 'system_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_parameter" model="ir.actions.act_window">
+        <field name="name">Setting Parameters</field>
+        <field name="res_model">mes.standard.parameter</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the parameters that have a standard value</p>
+            <p>
+                For example Tank Temperature or Hose Temperature. The default limits apply to every machine
+                unless a machine setting sets its own.
+            </p>
+        </field>
+    </record>
+
+</odoo>

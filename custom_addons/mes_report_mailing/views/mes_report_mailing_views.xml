@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_report_mailing_item_tree" model="ir.ui.view">
+        <field name="name">mes.report.mailing.item.tree</field>
+        <field name="model">mes.report.mailing.item</field>
+        <field name="arch" type="xml">
+            <tree string="Mailed Reports">
+                <field name="name"/>
+                <field name="report_type"/>
+                <field name="period"/>
+                <field name="mailing_ids" widget="many2many_tags"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_report_mailing_item_form" model="ir.ui.view">
+        <field name="name">mes.report.mailing.item.form</field>
+        <field name="model">mes.report.mailing.item</field>
+        <field name="arch" type="xml">
+            <form string="Report For Mailings">
+                <header>
+                    <button name="action_edit_filters" type="object" string="Edit Filters" icon="fa-filter"
+                            invisible="not uses_wizard or not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Rejects By Machine"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="report_type"/>
+                            <field name="uses_wizard" invisible="1"/>
+                            <field name="workcenter_ids" widget="many2many_tags" invisible="uses_wizard"/>
+                            <field name="period"/>
+                            <field name="days" invisible="period not in ('last_days', 'days_from')"/>
+                            <field name="offset_days" invisible="period != 'days_from'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="mailing_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group string="Saved Filters" invisible="not uses_wizard">
+                        <div class="text-muted" colspan="2">
+                            The report's start and end dates are not stored: each time the mailing is sent they are
+                            set from the Period counted back from that moment. Everything else is taken from the
+                            report form: press Edit Filters, set the options and press Save For Report Mailing.
+                        </div>
+                        <field name="params_summary" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_report_mailing_item" model="ir.actions.act_window">
+        <field name="name">Mailed Reports</field>
+        <field name="res_model">mes.report.mailing.item</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No saved reports yet</p>
+            <p>Open a report such as Reject Analysis, set its options and press Save For Report Mailing.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_report_mailing_tree" model="ir.ui.view">
+        <field name="name">mes.report.mailing.tree</field>
+        <field name="model">mes.report.mailing</field>
+        <field name="arch" type="xml">
+            <tree string="Report Mailings" decoration-danger="last_error" decoration-muted="not active">
+                <field name="name"/>
+                <field name="item_ids" widget="many2many_tags"/>
+                <field name="period"/>
+                <field name="frequency"/>
+                <field name="send_hour"/>
+                <field name="recipient_ids" widget="many2many_tags"/>
+                <field name="user_id"/>
+                <field name="last_sent_at"/>
+                <field name="last_error" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_report_mailing_form" model="ir.ui.view">
+        <field name="name">mes.report.mailing.form</field>
+        <field name="model">mes.report.mailing</field>
+        <field name="arch" type="xml">
+            <form string="Report Mailing">
+                <header>
+                    <button name="action_send_now" type="object" string="Send Now" class="btn-primary"
+                            icon="fa-paper-plane" invisible="not id"/>
+                    <button name="action_preview" type="object" string="Preview" icon="fa-eye" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Daily Rejects For Managers"/></h1>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <field name="last_error"/>
+                    </div>
+                    <group>
+                        <group string="Reports">
+                            <field name="item_ids" widget="many2many_tags" options="{'no_quick_create': True}"/>
+                            <field name="period"/>
+                            <field name="days" invisible="period not in ('last_days', 'days_from')"/>
+                            <field name="offset_days" invisible="period != 'days_from'"/>
+                            <field name="user_id" readonly="id and not is_admin"/>
+                            <field name="is_admin" invisible="1"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="frequency"/>
+                            <field name="weekday" invisible="frequency != 'weekly'"/>
+                            <field name="month_day" invisible="frequency != 'monthly'"/>
+                            <field name="send_hour"/>
+                            <field name="last_sent_at"/>
+                            <field name="last_attempt_at"/>
+                        </group>
+                        <group string="Recipients">
+                            <field name="recipient_ids" widget="many2many_tags"/>
+                            <field name="email_to"/>
+                        </group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_report_mailing_search" model="ir.ui.view">
+        <field name="name">mes.report.mailing.search</field>
+        <field name="model">mes.report.mailing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="recipient_ids"/>
+                <field name="item_ids"/>
+                <filter name="mine" string="I Receive It" domain="[('recipient_ids', 'in', uid)]"/>
+                <filter name="with_error" string="With Error" domain="[('last_error', '!=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_report_mailing" model="ir.actions.act_window">
+        <field name="name">Report Mailings</field>
+        <field name="res_model">mes.report.mailing</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No report mailings yet</p>
+            <p>Save reports from their forms with Save For Report Mailing, then put them in a mailing with a
+                period, a schedule and recipients.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_report_mailing_preview_form" model="ir.ui.view">
+        <field name="name">mes.report.mailing.preview.form</field>
+        <field name="model">mes.report.mailing.preview</field>
+        <field name="arch" type="xml">
+            <form string="Preview">
+                <group>
+                    <field name="excel" filename="excel_name"/>
+                    <field name="excel_name" invisible="1"/>
+                </group>
+                <field name="body" nolabel="1"/>
+                <footer>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_mes_report_mailing_root"
+              name="Report Mailings"
+              parent="mes_core.menu_mes_analytics"
+              groups="mes_core.group_mes_manager"
+              sequence="90"/>
+    <menuitem id="menu_mes_report_mailing"
+              name="Mailings"
+              parent="menu_mes_report_mailing_root"
+              action="action_mes_report_mailing"
+              sequence="10"/>
+    <menuitem id="menu_mes_report_mailing_item"
+              name="Saved Reports"
+              parent="menu_mes_report_mailing_root"
+              action="action_mes_report_mailing_item"
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="qc_grp_critical_defects" model="mes.defect">
+            <field name="name">Critical Defects</field>
+            <field name="is_group" eval="True"/>
+            <field name="severity">critical</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="qc_grp_critical_defects_paper_defects" model="mes.defect">
+            <field name="name">Paper Defects</field>
+            <field name="parent_id" ref="qc_grp_critical_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">critical</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="qc_def_papertear" model="mes.defect">
+            <field name="name">Paper Tear</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">30</field>
+            <field name="verify_code">PaperTear</field>
+            <field name="code">PaperTear</field>
+        </record>
+        <record id="qc_def_pinhole" model="mes.defect">
+            <field name="name">Pinhole</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">40</field>
+            <field name="verify_code">Pinhole</field>
+            <field name="code">Pinhole</field>
+        </record>
+        <record id="qc_grp_critical_defects_paper_defects_open_cones" model="mes.defect">
+            <field name="name">Open Cones</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">critical</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="qc_def_openbarrelmissingglue" model="mes.defect">
+            <field name="name">Open Along Barrel Of Cone - Missing Glue</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">60</field>
+            <field name="verify_code">OpenBarrelMissingGlue</field>
+            <field name="code">OpenBarrelMissingGlue</field>
+        </record>
+        <record id="qc_def_openbarrelnobond" model="mes.defect">
+            <field name="name">Open Along Barrel Of Cone - Glue Present But No Bond</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">70</field>
+            <field name="verify_code">OpenBarrelNoBond</field>
+            <field name="code">OpenBarrelNoBond</field>
+        </record>
+        <record id="qc_def_openalongtopoftipmissingglue" model="mes.defect">
+            <field name="name">Open Along Top Of Tip - Missing Glue</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">80</field>
+            <field name="verify_code">OpenAlongTopOfTipMissingGlue</field>
+            <field name="code">OpenAlongTopOfTipMissingGlue</field>
+        </record>
+        <record id="qc_def_openalongtopoftipnobond" model="mes.defect">
+            <field name="name">Open Along Top Of Tip - Glue Present But No Bond</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">90</field>
+            <field name="verify_code">OpenAlongTopOfTipNoBond</field>
+            <field name="code">OpenAlongTopOfTipNoBond</field>
+        </record>
+        <record id="qc_def_openalongbottomoftipmissingglue" model="mes.defect">
+            <field name="name">Open Along Bottom Of Tip - Missing Glue</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">100</field>
+            <field name="verify_code">OpenAlongBottomOfTipMissingGlue</field>
+            <field name="code">OpenAlongBottomOfTipMissingGlue</field>
+        </record>
+        <record id="qc_def_openalongbottomoftipnobond" model="mes.defect">
+            <field name="name">Open Along Bottom Of Tip - Glue Present But No Bond</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">110</field>
+            <field name="verify_code">OpenAlongBottomOfTipNoBond</field>
+            <field name="code">OpenAlongBottomOfTipNoBond</field>
+        </record>
+        <record id="qc_def_openconefoldback" model="mes.defect">
+            <field name="name">Open Cone Due To Paper Foldback</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">120</field>
+            <field name="verify_code">OpenConeFoldback</field>
+            <field name="code">OpenConeFoldback</field>
+        </record>
+        <record id="qc_def_openconecreasing" model="mes.defect">
+            <field name="name">Open Cone Due To Creasing Along Glue Line</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects_open_cones"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">130</field>
+            <field name="verify_code">OpenConeCreasing</field>
+            <field name="code">OpenConeCreasing</field>
+        </record>
+        <record id="qc_def_contamination" model="mes.defect">
+            <field name="name">Contamination (Dirt/Oil/Stain/Debris)</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">140</field>
+            <field name="verify_code">Contamination</field>
+            <field name="code">Contamination</field>
+        </record>
+        <record id="qc_grp_critical_defects_glue_line_defects" model="mes.defect">
+            <field name="name">Glue Line Defects</field>
+            <field name="parent_id" ref="qc_grp_critical_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">critical</field>
+            <field name="sequence">150</field>
+        </record>
+        <record id="qc_def_dottedglueline" model="mes.defect">
+            <field name="name">Dotted Glue Line (v large dots)</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">160</field>
+            <field name="verify_code">DottedGlueLine</field>
+            <field name="code">DottedGlueLine</field>
+        </record>
+        <record id="qc_def_brokenglueline" model="mes.defect">
+            <field name="name">Broken Glue Line With No Bond</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">170</field>
+            <field name="verify_code">BrokenGlueLine</field>
+            <field name="code">BrokenGlueLine</field>
+        </record>
+        <record id="qc_def_heavyglueline" model="mes.defect">
+            <field name="name">Heavy Glue Line (&gt;1mm)</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">180</field>
+            <field name="verify_code">HeavyGlueLine</field>
+            <field name="code">HeavyGlueLine</field>
+        </record>
+        <record id="qc_grp_critical_defects_tips_defects" model="mes.defect">
+            <field name="name">Tips Defects</field>
+            <field name="parent_id" ref="qc_grp_critical_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">critical</field>
+            <field name="sequence">190</field>
+        </record>
+        <record id="qc_def_missingtip" model="mes.defect">
+            <field name="name">Missing Tip</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">200</field>
+            <field name="verify_code">MissingTip</field>
+            <field name="code">MissingTip</field>
+        </record>
+        <record id="qc_def_missingm" model="mes.defect">
+            <field name="name">Missing M</field>
+            <field name="parent_id" ref="qc_grp_critical_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">critical</field>
+            <field name="sequence">210</field>
+            <field name="verify_code">MissingM</field>
+            <field name="code">MissingM</field>
+        </record>
+        <record id="qc_grp_major_defects" model="mes.defect">
+            <field name="name">Major Defects</field>
+            <field name="is_group" eval="True"/>
+            <field name="severity">major</field>
+            <field name="sequence">220</field>
+        </record>
+        <record id="qc_grp_major_defects_paper_defects" model="mes.defect">
+            <field name="name">Paper Defects</field>
+            <field name="parent_id" ref="qc_grp_major_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">major</field>
+            <field name="sequence">230</field>
+        </record>
+        <record id="qc_def_missingwatermark" model="mes.defect">
+            <field name="name">Missing Raw Watermark</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">240</field>
+            <field name="verify_code">MissingWatermark</field>
+            <field name="code">MissingWatermark</field>
+        </record>
+        <record id="qc_def_crushedcones" model="mes.defect">
+            <field name="name">Crushed Cones</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">250</field>
+            <field name="verify_code">CrushedCones</field>
+            <field name="code">CrushedCones</field>
+        </record>
+        <record id="qc_def_crushattop" model="mes.defect">
+            <field name="name">Crush At Top Of Cone</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">260</field>
+            <field name="verify_code">CrushAtTop</field>
+            <field name="code">CrushAtTop</field>
+        </record>
+        <record id="qc_def_majormissingcones" model="mes.defect">
+            <field name="name">Missing Cones</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">270</field>
+            <field name="verify_code">MajorMissingCones</field>
+            <field name="code">MajorMissingCones</field>
+        </record>
+        <record id="qc_def_doublecone" model="mes.defect">
+            <field name="name">Double Cone</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">280</field>
+            <field name="verify_code">DoubleCone</field>
+            <field name="code">DoubleCone</field>
+        </record>
+        <record id="qc_def_foldnotopen" model="mes.defect">
+            <field name="name">Paper Fold (Not Open)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">290</field>
+            <field name="verify_code">FoldNotOpen</field>
+            <field name="code">FoldNotOpen</field>
+        </record>
+        <record id="qc_def_ripattop" model="mes.defect">
+            <field name="name">Rip At Top Of Cone</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">300</field>
+            <field name="verify_code">RipAtTop</field>
+            <field name="code">RipAtTop</field>
+        </record>
+        <record id="qc_def_majorcreasebutnotopen" model="mes.defect">
+            <field name="name">Crease Along Glue Line But Not An Open Cone</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">310</field>
+            <field name="verify_code">MajorCreaseButNotOpen</field>
+            <field name="code">MajorCreaseButNotOpen</field>
+        </record>
+        <record id="qc_def_majorlaserburn" model="mes.defect">
+            <field name="name">Laser Burn Along Edge Or Top Of The Paper</field>
+            <field name="parent_id" ref="qc_grp_major_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">320</field>
+            <field name="verify_code">MajorLaserBurn</field>
+            <field name="code">MajorLaserBurn</field>
+        </record>
+        <record id="qc_grp_major_defects_glue_line_defects" model="mes.defect">
+            <field name="name">Glue Line Defects</field>
+            <field name="parent_id" ref="qc_grp_major_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">major</field>
+            <field name="sequence">330</field>
+        </record>
+        <record id="qc_def_dashedglueline" model="mes.defect">
+            <field name="name">Dashed Glue Line With A Bond</field>
+            <field name="parent_id" ref="qc_grp_major_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">340</field>
+            <field name="verify_code">DashedGlueLine</field>
+            <field name="code">DashedGlueLine</field>
+        </record>
+        <record id="qc_def_gluelineposition" model="mes.defect">
+            <field name="name">Glue Line Position (Target Centred at 1.5mm, Tolerance +/- 0.5mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">350</field>
+            <field name="verify_code">GlueLinePosition</field>
+            <field name="code">GlueLinePosition</field>
+        </record>
+        <record id="qc_def_gluemisalignment" model="mes.defect">
+            <field name="name">Glue Misalignment To Paper Edge (Target Centred at 1.5mm, Tolerance +/- 0.5mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">360</field>
+            <field name="verify_code">GlueMisalignment</field>
+            <field name="code">GlueMisalignment</field>
+        </record>
+        <record id="qc_def_unevenglue" model="mes.defect">
+            <field name="name">Uneven Glue Spread (Narrow To Wide Line)(&gt;1mm wide &amp; &lt;1.4mm, KS: 30mm &amp; 114: 20mm length)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">370</field>
+            <field name="verify_code">UnevenGlue</field>
+            <field name="code">UnevenGlue</field>
+        </record>
+        <record id="qc_def_majorpaperoverlap" model="mes.defect">
+            <field name="name">Paper Overlap (Target is 3mm, Tolerance +/- 0.2mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_glue_line_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">380</field>
+            <field name="verify_code">MajorPaperOverlap</field>
+            <field name="code">MajorPaperOverlap</field>
+        </record>
+        <record id="qc_grp_major_defects_tips_defects" model="mes.defect">
+            <field name="name">Tips Defects</field>
+            <field name="parent_id" ref="qc_grp_major_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">major</field>
+            <field name="sequence">390</field>
+        </record>
+        <record id="qc_def_majorprotrudingm" model="mes.defect">
+            <field name="name">Protruding M (Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">400</field>
+            <field name="verify_code">MajorProtrudingM</field>
+            <field name="code">MajorProtrudingM</field>
+        </record>
+        <record id="qc_def_majortipbelowpaper" model="mes.defect">
+            <field name="name">Tip Below Paper (Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">410</field>
+            <field name="verify_code">MajorTipBelowPaper</field>
+            <field name="code">MajorTipBelowPaper</field>
+        </record>
+        <record id="qc_def_majorpaperbelowtip" model="mes.defect">
+            <field name="name">Paper Below Tip (Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">420</field>
+            <field name="verify_code">MajorPaperBelowTip</field>
+            <field name="code">MajorPaperBelowTip</field>
+        </record>
+        <record id="qc_def_doubletip" model="mes.defect">
+            <field name="name">Double Tip</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">430</field>
+            <field name="verify_code">DoubleTip</field>
+            <field name="code">DoubleTip</field>
+        </record>
+        <record id="qc_def_majorwindingmisalignmant" model="mes.defect">
+            <field name="name">Tip Winding Misalignment With Crush (Top or Bottom)(Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">440</field>
+            <field name="verify_code">MajorWindingMisalignmant</field>
+            <field name="code">MajorWindingMisalignmant</field>
+        </record>
+        <record id="qc_def_paperbelowandwinding" model="mes.defect">
+            <field name="name">Paper Below With Tip Winding Misalignment (Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">450</field>
+            <field name="verify_code">PaperBelowAndWinding</field>
+            <field name="code">PaperBelowAndWinding</field>
+        </record>
+        <record id="qc_def_crushedtip" model="mes.defect">
+            <field name="name">Crushed Tip</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">460</field>
+            <field name="verify_code">CrushedTip</field>
+            <field name="code">CrushedTip</field>
+        </record>
+        <record id="qc_def_crushattopoftip" model="mes.defect">
+            <field name="name">Crush At Top Of The Tip</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">470</field>
+            <field name="verify_code">CrushAtTopOfTip</field>
+            <field name="code">CrushAtTopOfTip</field>
+        </record>
+        <record id="qc_def_missinglogo" model="mes.defect">
+            <field name="name">Missing Logo</field>
+            <field name="parent_id" ref="qc_grp_major_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">480</field>
+            <field name="verify_code">MissingLogo</field>
+            <field name="code">MissingLogo</field>
+        </record>
+        <record id="qc_grp_major_defects_packaging_defects" model="mes.defect">
+            <field name="name">Packaging Defects</field>
+            <field name="parent_id" ref="qc_grp_major_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">major</field>
+            <field name="sequence">490</field>
+        </record>
+        <record id="qc_def_missingprint" model="mes.defect">
+            <field name="name">Missing Print Outerbox/Shipper</field>
+            <field name="parent_id" ref="qc_grp_major_defects_packaging_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">500</field>
+            <field name="verify_code">MissingPrint</field>
+            <field name="code">MissingPrint</field>
+        </record>
+        <record id="qc_def_damagedunitbox" model="mes.defect">
+            <field name="name">Damaged Unit Box</field>
+            <field name="parent_id" ref="qc_grp_major_defects_packaging_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">major</field>
+            <field name="sequence">510</field>
+            <field name="verify_code">DamagedUnitBox</field>
+            <field name="code">DamagedUnitBox</field>
+        </record>
+        <record id="qc_grp_minor_defects" model="mes.defect">
+            <field name="name">Minor Defects</field>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">520</field>
+        </record>
+        <record id="qc_grp_minor_defects_paper_defects" model="mes.defect">
+            <field name="name">Paper Defects</field>
+            <field name="parent_id" ref="qc_grp_minor_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">530</field>
+        </record>
+        <record id="qc_def_openattopmissingglue" model="mes.defect">
+            <field name="name">Open At Top Of Cone - Missing Glue (Tolerance &lt;2mm)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">540</field>
+            <field name="verify_code">OpenAtTopMissingGlue</field>
+            <field name="code">OpenAtTopMissingGlue</field>
+        </record>
+        <record id="qc_def_openattopnobond" model="mes.defect">
+            <field name="name">Open At Top Of Cone - Glue Present But No Bond (Tolerance &lt;2mm)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">550</field>
+            <field name="verify_code">OpenAtTopNoBond</field>
+            <field name="code">OpenAtTopNoBond</field>
+        </record>
+        <record id="qc_def_sidecrush" model="mes.defect">
+            <field name="name">Side Crush</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">560</field>
+            <field name="verify_code">SideCrush</field>
+            <field name="code">SideCrush</field>
+        </record>
+        <record id="qc_def_creasingonbody" model="mes.defect">
+            <field name="name">Creasing On Body Of Cone</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">570</field>
+            <field name="verify_code">CreasingOnBody</field>
+            <field name="code">CreasingOnBody</field>
+        </record>
+        <record id="qc_def_whitedots" model="mes.defect">
+            <field name="name">White Dots In The Paper (Tolerance TBC)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">580</field>
+            <field name="verify_code">WhiteDots</field>
+            <field name="code">WhiteDots</field>
+        </record>
+        <record id="qc_def_darkdots" model="mes.defect">
+            <field name="name">Dark Dots In The Paper (Tolerance TBC)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">590</field>
+            <field name="verify_code">DarkDots</field>
+            <field name="code">DarkDots</field>
+        </record>
+        <record id="qc_def_papermisalignment" model="mes.defect">
+            <field name="name">Paper Misalignment at the Top of Cone (&gt; 0.5mm)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">600</field>
+            <field name="verify_code">PaperMisalignment</field>
+            <field name="code">PaperMisalignment</field>
+        </record>
+        <record id="qc_def_circularity" model="mes.defect">
+            <field name="name">Circularity Of The Cone</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_paper_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">610</field>
+            <field name="verify_code">Circularity</field>
+            <field name="code">Circularity</field>
+        </record>
+        <record id="qc_grp_minor_defects_tips_defects" model="mes.defect">
+            <field name="name">Tips Defects</field>
+            <field name="parent_id" ref="qc_grp_minor_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">620</field>
+        </record>
+        <record id="qc_grp_minor_defects_tips_defects_off_centre_small_m" model="mes.defect">
+            <field name="name">Off Centre/Small M</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">630</field>
+        </record>
+        <record id="qc_def_offcentertop" model="mes.defect">
+            <field name="name">Top View</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_off_centre_small_m"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">640</field>
+            <field name="verify_code">OffCenterTop</field>
+            <field name="code">OffCenterTop</field>
+        </record>
+        <record id="qc_def_offcenterbottom" model="mes.defect">
+            <field name="name">Bottom View</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_off_centre_small_m"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">650</field>
+            <field name="verify_code">OffCenterBottom</field>
+            <field name="code">OffCenterBottom</field>
+        </record>
+        <record id="qc_def_minorwindingmisalignmant" model="mes.defect">
+            <field name="name">Tip Winding Misalignment (Tolerance +1mm)</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">660</field>
+            <field name="verify_code">MinorWindingMisalignmant</field>
+            <field name="code">MinorWindingMisalignmant</field>
+        </record>
+        <record id="qc_def_poorlogo" model="mes.defect">
+            <field name="name">Poor Logo Print</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">670</field>
+            <field name="verify_code">PoorLogo</field>
+            <field name="code">PoorLogo</field>
+        </record>
+        <record id="qc_grp_minor_defects_tips_defects_m_shape" model="mes.defect">
+            <field name="name">M Shape</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">680</field>
+        </record>
+        <record id="qc_def_bunnyears" model="mes.defect">
+            <field name="name">Bunny Ears</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_m_shape"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">690</field>
+            <field name="verify_code">BunnyEars</field>
+            <field name="code">BunnyEars</field>
+        </record>
+        <record id="qc_def_highat" model="mes.defect">
+            <field name="name">High @</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_m_shape"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">700</field>
+            <field name="verify_code">HighAt</field>
+            <field name="code">HighAt</field>
+        </record>
+        <record id="qc_def_camel" model="mes.defect">
+            <field name="name">Camel</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_m_shape"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">710</field>
+            <field name="verify_code">Camel</field>
+            <field name="code">Camel</field>
+        </record>
+        <record id="qc_def_offsetleg" model="mes.defect">
+            <field name="name">Offset Leg</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_m_shape"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">720</field>
+            <field name="verify_code">OffsetLeg</field>
+            <field name="code">OffsetLeg</field>
+        </record>
+        <record id="qc_def_minordeformedm" model="mes.defect">
+            <field name="name">Deformed M</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_tips_defects_m_shape"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">730</field>
+            <field name="verify_code">MinorDeformedM</field>
+            <field name="code">MinorDeformedM</field>
+        </record>
+        <record id="qc_grp_minor_defects_packaging_defects" model="mes.defect">
+            <field name="name">Packaging Defects</field>
+            <field name="parent_id" ref="qc_grp_minor_defects"/>
+            <field name="is_group" eval="True"/>
+            <field name="severity">minor</field>
+            <field name="sequence">740</field>
+        </record>
+        <record id="qc_def_outerboxdamage" model="mes.defect">
+            <field name="name">Outer Box or Shipper Damaged</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_packaging_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">750</field>
+            <field name="verify_code">OuterBoxDamage</field>
+            <field name="code">OuterBoxDamage</field>
+        </record>
+        <record id="qc_def_outerboxcolour" model="mes.defect">
+            <field name="name">Outer Box Colour Off Standard</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_packaging_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">760</field>
+            <field name="verify_code">OuterboxColour</field>
+            <field name="code">OuterboxColour</field>
+        </record>
+        <record id="qc_def_unitcontamination" model="mes.defect">
+            <field name="name">Contamination on the Unit box and Outerbox</field>
+            <field name="parent_id" ref="qc_grp_minor_defects_packaging_defects"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">minor</field>
+            <field name="sequence">770</field>
+            <field name="verify_code">UnitContamination</field>
+            <field name="code">UnitContamination</field>
+        </record>
+        <record id="qc_grp_other_waste" model="mes.defect">
+            <field name="name">Other Waste</field>
+            <field name="is_group" eval="True"/>
+            <field name="severity">other</field>
+            <field name="sequence">780</field>
+        </record>
+        <record id="qc_def_noresources" model="mes.defect">
+            <field name="name">No Resources To Check</field>
+            <field name="parent_id" ref="qc_grp_other_waste"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">other</field>
+            <field name="sequence">790</field>
+            <field name="verify_code">NoResources</field>
+            <field name="code">NoResources</field>
+        </record>
+        <record id="qc_def_techwaste" model="mes.defect">
+            <field name="name">Tech Waste</field>
+            <field name="parent_id" ref="qc_grp_other_waste"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">other</field>
+            <field name="sequence">800</field>
+            <field name="verify_code">TechWaste</field>
+            <field name="code">TechWaste</field>
+        </record>
+        <record id="qc_def_incorrectprod" model="mes.defect">
+            <field name="name">Incorrect Product</field>
+            <field name="parent_id" ref="qc_grp_other_waste"/>
+            <field name="is_group" eval="False"/>
+            <field name="severity">other</field>
+            <field name="sequence">810</field>
+            <field name="verify_code">IncorrectProd</field>
+            <field name="code">IncorrectProd</field>
+        </record>
+        <record id="qc_grp_not_classified" model="mes.defect">
+            <field name="name">Not Classified</field>
+            <field name="is_group" eval="True"/>
+            <field name="sequence">900</field>
+            <field name="description">Defects found on a Verify QC form that are not yet placed in a severity group.</field>
+        </record>
+        <function model="mes.defect" name="_ensure_form_defects"/>
+    </data>
+</odoo>

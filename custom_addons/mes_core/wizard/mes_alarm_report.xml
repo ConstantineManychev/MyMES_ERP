@@ -7,16 +7,22 @@
             <tree string="Alarms List" create="false" edit="false" delete="false" default_order="total_time desc">
                 <field name="row_group_label"/>
                 <field name="col_group_label"/>
-                <field name="event_name" optional="hide"/>
-                <field name="stream_name" optional="hide"/>
-                <field name="part_name" optional="hide"/>
-                <field name="piece_name" optional="hide"/>
+                <field name="workcenter_id" optional="hide"/>
+                <field name="performance_id" optional="hide"/>
+                <field name="employee_id" optional="show"/>
+                <field name="login_role" optional="hide"/>
+                <field name="product_id" optional="show"/>
+                <field name="event_id" optional="hide"/>
+                <field name="event_parent_id" optional="hide"/>
+                <field name="event_stream_id" optional="hide"/>
+                <field name="event_part_id" optional="hide"/>
+                <field name="event_piece_id" optional="hide"/>
                 <field name="comment" optional="show"/>
                 <field name="frequency" sum="Total Freq"/>
                 <field name="total_time" sum="Total Time" widget="float_time"/>
-                <field name="freq_per_hour" avg="Avg Freq/H"/>
-                <field name="time_per_hour" avg="Avg Time/H"/>
-                <field name="avg_time_per_stop" avg="Avg Stop Time"/>
+                <field name="freq_per_hour"/>
+                <field name="time_per_hour"/>
+                <field name="avg_time_per_stop"/>
             </tree>
         </field>
     </record>
@@ -26,29 +32,39 @@
         <field name="model">mes.alarm.report.line</field>
         <field name="arch" type="xml">
             <search string="Alarms Matrix">
-                <field name="machine_id"/>
-                <field name="event_name"/>
+                <field name="workcenter_id"/>
+                <field name="performance_id"/>
+                <field name="employee_id"/>
+                <field name="product_id"/>
+                <field name="event_id"/>
                 <field name="comment"/>
-                <field name="stream_name"/>
-                <field name="part_name"/>
-                <field name="piece_name"/>
-                <filter name="with_comment" string="With Comment"
-                        domain="[('comment', 'not in', [False, ''])]"/>
+                <filter name="with_comment" string="With Comment" domain="[('comment', '!=', False)]"/>
+                <filter name="without_comment" string="Without Comment" domain="[('comment', '=', False)]"/>
+                <filter name="manual_stop" string="Manual Stops" domain="[('event_is_manual_stop', '=', True)]"/>
+                <separator/>
+                <filter name="no_employee" string="Nobody Logged In" domain="[('employee_id', '=', False)]"/>
+                <filter name="no_product" string="Without Product" domain="[('product_id', '=', False)]"/>
+                <separator/>
+                <filter name="role_operator" string="Operator" domain="[('login_role', '=', 'operator')]"/>
+                <filter name="role_supervisor" string="Supervisor" domain="[('login_role', '=', 'supervisor')]"/>
+                <filter name="role_technician" string="Technician" domain="[('login_role', '=', 'technician')]"/>
                 <group expand="1" string="Group By">
-                    <filter name="group_machine" string="Machine"
-                            context="{'group_by': 'machine_id'}"/>
-                    <filter name="group_stream" string="Stream"
-                            context="{'group_by': 'stream_name'}"/>
-                    <filter name="group_part" string="Part"
-                            context="{'group_by': 'part_name'}"/>
-                    <filter name="group_piece" string="Piece"
-                            context="{'group_by': 'piece_name'}"/>
-                    <filter name="group_event" string="Alarm / Event"
-                            context="{'group_by': 'event_name'}"/>
-                    <filter name="group_comment" string="Comment"
-                            context="{'group_by': 'comment'}"/>
-                    <filter name="group_period" string="Period"
-                            context="{'group_by': 'period_name'}"/>
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_report" string="Shift Report" context="{'group_by': 'performance_id'}"/>
+                    <filter name="group_shift" string="Shift" context="{'group_by': 'shift_id'}"/>
+                    <filter name="group_shift_date" string="Shift Date" context="{'group_by': 'shift_date:day'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_role" string="Login Role" context="{'group_by': 'login_role'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'employee_department_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_product_categ" string="Product Category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_event" string="Alarm / Event" context="{'group_by': 'event_id'}"/>
+                    <filter name="group_event_parent" string="Event Group" context="{'group_by': 'event_parent_id'}"/>
+                    <filter name="group_stream" string="Stream" context="{'group_by': 'event_stream_id'}"/>
+                    <filter name="group_part" string="Part" context="{'group_by': 'event_part_id'}"/>
+                    <filter name="group_piece" string="Piece" context="{'group_by': 'event_piece_id'}"/>
+                    <filter name="group_comment" string="Comment" context="{'group_by': 'comment'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period_name'}"/>
                 </group>
             </search>
         </field>
@@ -58,18 +74,18 @@
         <field name="name">mes.alarm.report.line.pivot</field>
         <field name="model">mes.alarm.report.line</field>
         <field name="arch" type="xml">
-            <pivot string="Alarms Matrix" disable_linking="True">
+            <pivot string="Alarms Matrix" disable_linking="True" js_class="mes_report_pivot">
                 <field name="row_group_label" type="row"/>
                 <field name="col_group_label" type="col"/>
             </pivot>
         </field>
     </record>
 
-<record id="view_mes_alarm_report_graph" model="ir.ui.view">
+    <record id="view_mes_alarm_report_graph" model="ir.ui.view">
         <field name="name">mes.alarm.report.line.graph</field>
         <field name="model">mes.alarm.report.line</field>
         <field name="arch" type="xml">
-            <graph string="Alarms Trend" type="line" sample="1">
+            <graph string="Alarms Trend" type="line" js_class="mes_report_graph">
                 <field name="period_name"/>
                 <field name="row_group_label"/>
                 <field name="frequency" type="measure"/>
@@ -91,6 +107,8 @@
                 </div>
             </xpath>
             <xpath expr="//group[@name='row_group']" position="inside">
+                <field name="row_by_report" string="Shift Report"/>
+                <field name="row_by_employee" string="Employee"/>
                 <field name="row_by_stream" string="Stream"/>
                 <field name="row_by_part" string="Part"/>
                 <field name="row_by_piece" string="Piece"/>
@@ -98,6 +116,8 @@
                 <field name="row_by_comment" string="Comment"/>
             </xpath>
             <xpath expr="//group[@name='col_group']" position="inside">
+                <field name="col_by_report" string="Shift Report"/>
+                <field name="col_by_employee" string="Employee"/>
                 <field name="col_by_stream" string="Stream"/>
                 <field name="col_by_part" string="Part"/>
                 <field name="col_by_piece" string="Piece"/>

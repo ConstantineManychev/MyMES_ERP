@@ -544,6 +544,8 @@ msgstr "Процессы, определяющие продукт"
 #: model_terms:ir.ui.view,arch_db:mes_product.view_mrp_workcenter_form_product
 #. odoo-javascript
 #: code:addons/mes_product/static/src/kiosk/kiosk_product.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_product.view_mes_alarm_wizard_form_product
+#: model_terms:ir.ui.view,arch_db:mes_product.view_mes_reject_wizard_form_product
 msgid "Product"
 msgstr "Продукт"
 
@@ -1243,4 +1245,3 @@ msgstr "Сохранение..."
 #: code:addons/mes_product/static/src/kiosk/kiosk_product.xml:0
 msgid "OK"
 msgstr "OK"
-

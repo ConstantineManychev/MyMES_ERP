@@ -126,6 +126,7 @@ class MesMachineSettings(models.Model):
         table_map = {
             'runtime': 'mes_performance_running',
             'downtime': 'mes_performance_alarm',
+            'downtime_comments': 'mes_performance_alarm',
             'slowing': 'mes_performance_slowing',
             'first_start': 'mes_performance_running'
         }
@@ -140,6 +141,17 @@ class MesMachineSettings(models.Model):
             return float(self.env.cr.fetchone()[0] or 0.0)
         elif mode == 'downtime':
             query = base_query + "SELECT loss_id, COUNT(DISTINCT id) as freq, COALESCE(SUM(EXTRACT(EPOCH FROM (eff_end - eff_start))), 0) as total_dur FROM intersected WHERE eff_start < eff_end GROUP BY loss_id"
+            self.env.cr.execute(query, interval_params + tail_params)
+            return self.env.cr.fetchall()
+        elif mode == 'downtime_comments':
+            query = base_query + """
+                SELECT i.loss_id, NULLIF(BTRIM(a.comment), '') AS comment, COUNT(DISTINCT i.id) AS freq,
+                       COALESCE(SUM(EXTRACT(EPOCH FROM (i.eff_end - i.eff_start))), 0) AS total_dur
+                FROM intersected i
+                JOIN mes_performance_alarm a ON a.id = i.id
+                WHERE i.eff_start < i.eff_end
+                GROUP BY i.loss_id, NULLIF(BTRIM(a.comment), '')
+            """
             self.env.cr.execute(query, interval_params + tail_params)
             return self.env.cr.fetchall()
         elif mode == 'first_start':
@@ -220,6 +232,20 @@ class MesMachineSettings(models.Model):
             GROUP BY t.tag_name
         """, (self.name, s_str, self.name, s_str, self.name, s_str, e_str))
         return {row[0]: {'sum': float(row[1]), 'cum': float(row[2])} for row in cursor.fetchall()}
+
+    def _fetch_counts_in_intervals(self, cursor, intervals_utc, workcenter):
+        tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
+        totals = {}
+        for span_start, span_end in intervals_utc:
+            raw = self._fetch_waste_stats_raw(
+                cursor,
+                pytz.utc.localize(span_start).astimezone(tz).replace(tzinfo=None),
+                pytz.utc.localize(span_end).astimezone(tz).replace(tzinfo=None))
+            for tag_name, data in raw.items():
+                entry = totals.setdefault(tag_name, {'sum': 0.0, 'cum': 0.0})
+                entry['sum'] += data['sum']
+                entry['cum'] += data['cum']
+        return totals
 
     def _fetch_timeline_raw(self, start_utc, end_utc, wc_id):
         wc = self.env['mrp.workcenter'].browse(wc_id)
@@ -403,31 +429,9 @@ class MesMachineSettings(models.Model):
             if count_tag:
                 with self.env['mes.timescale.base']._connection() as conn:
                     with conn.cursor() as cur:
-                        mac_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
-                        s_wall = pytz.utc.localize(start_loc).astimezone(mac_tz).replace(tzinfo=None)
-                        e_wall = pytz.utc.localize(end_loc).astimezone(mac_tz).replace(tzinfo=None)
-                        
-                        s_str = s_wall.strftime('%Y-%m-%d %H:%M:%S.%f')
-                        e_str = e_wall.strftime('%Y-%m-%d %H:%M:%S.%f')
-                        
-                        if is_cumul:
-                            cur.execute("""
-                                SELECT COALESCE(MAX(value), 0) - COALESCE(
-                                    (SELECT value FROM telemetry_count 
-                                     WHERE machine_name = %s AND tag_name = %s AND time < %s 
-                                     ORDER BY time DESC LIMIT 1), 
-                                    COALESCE(MIN(value), 0)
-                                )
-                                FROM telemetry_count 
-                                WHERE machine_name = %s AND tag_name = %s AND time >= %s AND time < %s
-                            """, (self.name, count_tag, s_str, self.name, count_tag, s_str, e_str))
-                        else:
-                            cur.execute("SELECT COALESCE(SUM(value), 0) FROM telemetry_count WHERE machine_name = %s AND tag_name = %s AND time >= %s AND time < %s", 
-                                        (self.name, count_tag, s_str, e_str))
-                        res = cur.fetchone()
-                        if res and res[0]:
-                            total_produced = float(res[0])
-        
+                        counts = self._fetch_counts_in_intervals(cur, active_intervals_utc, workcenter)
+                total_produced = counts.get(count_tag, {}).get('cum' if is_cumul else 'sum', 0.0)
+
         kpi = self._calculate_kpi(total_running_sec, total_produced, total_planned_sec, workcenter)
         kpi['produced'] = total_produced
         kpi['first_running_time'] = self._fetch_interval_stats(active_intervals_utc, workcenter.id, mode='first_start')
@@ -435,23 +439,13 @@ class MesMachineSettings(models.Model):
 
     def action_open_waste_losses(self):
         self.ensure_one()
-        self.env['mes.waste.loss.stat'].search([('machine_id', '=', self.id), ('create_uid', '=', self.env.uid)]).unlink()
-        self.env['mes.waste.loss.stat']._generate_stats(self.id)
-        return {
-            'name': 'Waste Losses Details', 'type': 'ir.actions.act_window', 'res_model': 'mes.waste.loss.stat',
-            'view_mode': 'tree', 'domain': [('machine_id', '=', self.id), ('create_uid', '=', self.env.uid)],
-            'context': {'default_machine_id': self.id}, 'target': 'new',
-        }
+        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
+        return workcenter.action_open_waste_losses() if workcenter else False
 
     def action_open_downtime_losses(self):
         self.ensure_one()
-        self.env['mes.downtime.loss.stat'].search([('machine_id', '=', self.id), ('create_uid', '=', self.env.uid)]).unlink()
-        self.env['mes.downtime.loss.stat']._generate_stats(self.id)
-        return {
-            'name': 'Downtime Losses Details', 'type': 'ir.actions.act_window', 'res_model': 'mes.downtime.loss.stat',
-            'view_mode': 'tree', 'domain': [('machine_id', '=', self.id), ('create_uid', '=', self.env.uid)],
-            'context': {'default_machine_id': self.id}, 'target': 'new',
-        }
+        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
+        return workcenter.action_open_downtime_losses() if workcenter else False
 
     @api.model
     def get_realtime_oee_batch(self, wcs):
@@ -485,7 +479,7 @@ class MesMachineSettings(models.Model):
             act_ints_utc, plan_sec = mac._get_planned_working_intervals(s_utc, calc_e_utc, wc)
 
             cfgs[wc.id] = {
-                'mac': mac, 'count_tag': count_tag, 'is_cumul': is_cumul,
+                'wc': wc, 'mac': mac, 'count_tag': count_tag, 'is_cumul': is_cumul,
                 'act_ints_utc': act_ints_utc, 'plan_sec': plan_sec, 'count_id': wc.production_count_id.id,
                 's_loc': s_loc, 'calc_e_loc': calc_e_loc
             }
@@ -496,15 +490,13 @@ class MesMachineSettings(models.Model):
         with self.env['mes.timescale.base']._connection() as conn:
             with conn.cursor() as cur:
                 for wc_id, cfg in cfgs.items():
-                    m_name = cfg['mac'].name
-                    if m_name not in c_data:
-                        c_data[m_name] = cfg['mac']._fetch_waste_stats_raw(cur, cfg['s_loc'], cfg['calc_e_loc'])
+                    c_data[wc_id] = cfg['mac']._fetch_counts_in_intervals(cur, cfg['act_ints_utc'], cfg['wc'])
 
         all_rej = self.env['mes.counts'].search([])
 
         for wc_id, cfg in cfgs.items():
             mac = cfg['mac']
-            tot_prod = c_data.get(mac.name, {}).get(cfg['count_tag'], {}).get('cum' if cfg['is_cumul'] else 'sum', 0)
+            tot_prod = c_data.get(wc_id, {}).get(cfg['count_tag'], {}).get('cum' if cfg['is_cumul'] else 'sum', 0)
 
             top_rej_cnt, top_rej_name = 0, "None"
             for r_cnt in all_rej:
@@ -512,7 +504,7 @@ class MesMachineSettings(models.Model):
                 r_tag, r_is_cum = r_cnt.get_count_config_for_machine(mac)
                 if not r_tag: continue
                     
-                r_amt = c_data.get(mac.name, {}).get(r_tag, {}).get('cum' if r_is_cum else 'sum', 0)
+                r_amt = c_data.get(wc_id, {}).get(r_tag, {}).get('cum' if r_is_cum else 'sum', 0)
                 if r_amt > top_rej_cnt:
                     top_rej_cnt, top_rej_name = r_amt, r_cnt.name
 
@@ -587,7 +579,6 @@ class MesMachineSettings(models.Model):
         s_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         e_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         calc_end_utc = min(now_utc, e_utc)
-        calc_e_loc = min(pytz.utc.localize(now_utc).astimezone(mac_tz).replace(tzinfo=None), e_loc)
 
         active_ints, planned_sec = self._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
         run_sec = self._fetch_interval_stats(active_ints, workcenter.id, mode='runtime')
@@ -599,7 +590,7 @@ class MesMachineSettings(models.Model):
         if prod_count:
             with self.env['mes.timescale.base']._connection() as conn:
                 with conn.cursor() as cur:
-                    raw = self._fetch_waste_stats_raw(cur, s_loc, calc_e_loc)
+                    raw = self._fetch_counts_in_intervals(cur, active_ints, workcenter)
             for c_def in self.count_tag_ids:
                 if c_def.count_id == prod_count:
                     d = raw.get(c_def.tag_name, {'sum': 0.0, 'cum': 0.0})
@@ -617,7 +608,26 @@ class MesMachineSettings(models.Model):
             'produced_per_planned_hour': (produced / hours_planned) if hours_planned > 0 else 0.0,
         }
 
-    def _shift_downtime_list(self, s_loc, e_loc):
+    @staticmethod
+    def _downtime_measures(frequency, seconds, hours_run):
+        minutes = seconds / 60.0
+        return {
+            'frequency': frequency,
+            'freq_per_hour': (frequency / hours_run) if hours_run > 0 else 0.0,
+            'duration_min': minutes,
+            'duration_per_hour': (minutes / hours_run) if hours_run > 0 else 0.0,
+            'avg_duration_per_stop': (minutes / frequency) if frequency > 0 else 0.0,
+        }
+
+    def _current_downtime_breakdown(self):
+        self.ensure_one()
+        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
+        if not workcenter:
+            return []
+        s_loc, e_loc = self.env['mes.shift'].get_current_shift_window(workcenter)
+        return self._shift_downtime_breakdown(s_loc, e_loc)
+
+    def _shift_downtime_breakdown(self, s_loc, e_loc):
         self.ensure_one()
         workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
         if not workcenter or not s_loc:
@@ -627,68 +637,98 @@ class MesMachineSettings(models.Model):
         s_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         e_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         calc_end_utc = min(now_utc, e_utc)
-        active_ints, _ = self._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
+        active_ints, _planned = self._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
         run_sec = self._fetch_interval_stats(active_ints, workcenter.id, mode='runtime')
         hours_run = (run_sec / 3600.0) if run_sec > 0 else 0.0
 
-        stats = {}
-        for loss_id, freq, dur in self._fetch_interval_stats(active_ints, workcenter.id, mode='downtime'):
-            evt_name = self.env['mes.event'].browse(loss_id).name
-            s = stats.setdefault(evt_name, {'freq': 0, 'dur': 0.0})
-            s['freq'] += freq
-            s['dur'] += dur
+        rows = self._fetch_interval_stats(active_ints, workcenter.id, mode='downtime_comments')
+        names = {event.id: event.name for event in self.env['mes.event'].browse({row[0] for row in rows})}
+        events = {}
+        for loss_id, comment, freq, dur in rows:
+            event = events.setdefault(names[loss_id], {'freq': 0, 'dur': 0.0, 'comments': {}})
+            event['freq'] += freq
+            event['dur'] += dur
+            entry = event['comments'].setdefault(comment or False, {'freq': 0, 'dur': 0.0})
+            entry['freq'] += freq
+            entry['dur'] += dur
 
-        out = []
-        for name, data in stats.items():
-            dur_min = data['dur'] / 60.0
-            if dur_min > 0 or data['freq'] > 0:
-                out.append({
-                    'name': name,
-                    'frequency': data['freq'],
-                    'freq_per_hour': (data['freq'] / hours_run) if hours_run > 0 else 0.0,
-                    'duration_min': dur_min,
-                    'duration_per_hour': (dur_min / hours_run) if hours_run > 0 else 0.0,
-                    'avg_duration_per_stop': (dur_min / data['freq']) if data['freq'] > 0 else 0.0,
-                })
-        return out
+        items = []
+        for name, data in events.items():
+            if data['dur'] <= 0 and data['freq'] <= 0:
+                continue
+            commented = {comment: entry for comment, entry in data['comments'].items() if comment}
+            comments = [dict(self._downtime_measures(entry['freq'], entry['dur'], hours_run), name=comment)
+                        for comment, entry in commented.items()]
+            silent = data['comments'].get(False)
+            if commented and silent:
+                comments.append(dict(self._downtime_measures(silent['freq'], silent['dur'], hours_run),
+                                     name=_("No comment"), no_comment=True))
+            items.append(dict(self._downtime_measures(data['freq'], data['dur'], hours_run),
+                              name=name, comments=comments))
+        return items
+
+    def _shift_downtime_list(self, s_loc, e_loc):
+        return [{key: value for key, value in item.items() if key != 'comments'}
+                for item in self._shift_downtime_breakdown(s_loc, e_loc)]
 
     def _shift_waste_list(self, s_loc, e_loc):
+        items, _related = self._shift_waste_breakdown(s_loc, e_loc)
+        return items
+
+    def _current_waste_breakdown(self):
+        self.ensure_one()
+        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
+        if not workcenter:
+            return [], {}
+        s_loc, e_loc = self.env['mes.shift'].get_current_shift_window(workcenter)
+        return self._shift_waste_breakdown(s_loc, e_loc)
+
+    def _shift_waste_breakdown(self, s_loc, e_loc):
         self.ensure_one()
         workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', self.id)], limit=1)
         if not workcenter or not s_loc:
-            return []
+            return [], {}
         mac_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
         now_utc = fields.Datetime.now()
         s_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         e_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
         calc_end_utc = min(now_utc, e_utc)
-        calc_e_loc = min(pytz.utc.localize(now_utc).astimezone(mac_tz).replace(tzinfo=None), e_loc)
         active_ints, _ = self._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
         run_sec = self._fetch_interval_stats(active_ints, workcenter.id, mode='runtime')
         hours_run = (run_sec / 3600.0) if run_sec > 0 else 0.0
 
         with self.env['mes.timescale.base']._connection() as conn:
             with conn.cursor() as cur:
-                raw_counts = self._fetch_waste_stats_raw(cur, s_loc, calc_e_loc)
+                raw_counts = self._fetch_counts_in_intervals(cur, active_ints, workcenter)
 
-        counts_by_name = {c.name: c for c in self.env['mes.counts'].sudo().search([])}
-        out = []
+        production = workcenter.production_count_id
+        signalled = self.count_tag_ids.mapped('count_id') - production
+        by_count = {}
         for c_def in self.count_tag_ids:
-            if c_def.count_id == workcenter.production_count_id:
+            count = c_def.count_id
+            if count and count == production:
                 continue
             data = raw_counts.get(c_def.tag_name, {'sum': 0.0, 'cum': 0.0})
-            val = data.get('cum') if c_def.is_cumulative else data.get('sum')
-            if val > 0:
-                cnt = c_def.count_id
-                out.append({
-                    'name': cnt.name if cnt else c_def.tag_name,
-                    'wheel': cnt.wheel if cnt else 0,
-                    'module': cnt.module if cnt else 0,
-                    'total': val,
-                    'per_hour': (val / hours_run) if hours_run > 0 else 0.0,
-                })
-        return out
-
+            value = data.get('cum') if c_def.is_cumulative else data.get('sum')
+            entry = by_count.setdefault(count.id if count else f'tag:{c_def.tag_name}', {
+                'count_id': count.id or False,
+                'name': count.name if count else c_def.tag_name,
+                'wheel': count.wheel or 0,
+                'module': count.module or 0,
+                'is_module_count': bool(count.is_module_count),
+                'related_ids': (count.related_count_ids & signalled - count).ids,
+                'total': 0.0,
+            })
+            entry['total'] += value or 0.0
+        items = [dict(entry, per_hour=(entry['total'] / hours_run) if hours_run > 0 else 0.0)
+                 for entry in by_count.values() if entry['total'] > 0]
+        present = {item['count_id'] for item in items}
+        missing = {related_id for item in items for related_id in item['related_ids'] if related_id not in present}
+        related = {count.id: {'count_id': count.id, 'name': count.name, 'wheel': count.wheel or 0,
+                              'module': count.module or 0, 'is_module_count': bool(count.is_module_count),
+                              'related_ids': (count.related_count_ids & signalled - count).ids}
+                   for count in self.env['mes.counts'].browse(sorted(missing))}
+        return items, related
 
     SIGNAL_MODELS = ('mes.signal.count', 'mes.signal.event', 'mes.signal.process')
 
@@ -820,109 +860,6 @@ class MesSignalProcess(models.Model):
         for signal in self:
             signal.display_name = f"{signal.process_id.name} · {signal.tag_name}" if signal.process_id \
                 else signal.tag_name or ''
-
-class MesWasteLossStat(models.TransientModel):
-    _name = 'mes.waste.loss.stat'
-    _description = 'Waste Losses Statistics'
-
-    machine_id = fields.Many2one('mes.machine.settings', string='Machine')
-    name = fields.Char(string='Waste Type (Count)')
-    waste_sum = fields.Float(string='Shift Total (pcs)')
-    waste_per_hour = fields.Float(string='Waste per Hour (pcs/h)')
-
-    @api.model
-    def _generate_stats(self, machine_id):
-        machine = self.env['mes.machine.settings'].browse(machine_id)
-        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', machine.id)], limit=1)
-        if not workcenter: return
-        
-        s_loc, e_loc = self.env['mes.shift'].get_current_shift_window(workcenter)
-        if not s_loc: return
-        
-        mac_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
-        now_utc = fields.Datetime.now()
-        
-        s_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-        e_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-        calc_end_utc = min(now_utc, e_utc)
-
-        now_loc = pytz.utc.localize(now_utc).astimezone(mac_tz).replace(tzinfo=None)
-        calc_e_loc = min(now_loc, e_loc)
-
-        active_ints, _ = machine._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
-        total_run_sec = machine._fetch_interval_stats(active_ints, workcenter.id, mode='runtime')
-        hours_run = (total_run_sec / 3600.0) if total_run_sec > 0 else 0.0
-
-        with self.env['mes.timescale.base']._connection() as conn:
-            with conn.cursor() as cur:
-                raw_counts = machine._fetch_waste_stats_raw(cur, s_loc, calc_e_loc)
-
-        vals = []
-        for c_def in machine.count_tag_ids:
-            if c_def.count_id == workcenter.production_count_id: continue
-            
-            data = raw_counts.get(c_def.tag_name, {'sum': 0.0, 'cum': 0.0})
-            val = data.get('cum') if c_def.is_cumulative else data.get('sum')
-            
-            if val > 0:
-                vals.append({
-                    'machine_id': machine.id, 
-                    'name': c_def.count_id.name if c_def.count_id else c_def.tag_name,
-                    'waste_sum': val, 
-                    'waste_per_hour': (val / hours_run) if hours_run > 0 else 0.0
-                })
-        if vals: self.with_context(skip_generation=True).create(vals)
-
-class MesDowntimeLossStat(models.TransientModel):
-    _name = 'mes.downtime.loss.stat'
-    _description = 'Downtime Losses Statistics'
-
-    machine_id = fields.Many2one('mes.machine.settings', string='Machine')
-    name = fields.Char(string='Event')
-    frequency = fields.Integer(string='Frequency')
-    freq_per_hour = fields.Float(string='Frequency per Hour')
-    total_time = fields.Float(string='Total Time (min)')
-    time_per_hour = fields.Float(string='Time per Hour (min/h)')
-    avg_duration = fields.Float(string='Average Duration (min)')
-
-    @api.model
-    def _generate_stats(self, machine_id):
-        machine = self.env['mes.machine.settings'].browse(machine_id)
-        workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', machine.id)], limit=1)
-        if not workcenter: return
-        
-        s_loc, e_loc = self.env['mes.shift'].get_current_shift_window(workcenter)
-        if not s_loc: return
-        
-        mac_tz = pytz.timezone(workcenter.company_id.tz or 'UTC')
-        now_utc = fields.Datetime.now()
-        
-        s_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-        e_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-        calc_end_utc = min(now_utc, e_utc)
-        
-        active_ints, _ = machine._get_planned_working_intervals(s_utc, calc_end_utc, workcenter)
-        total_run_sec = machine._fetch_interval_stats(active_ints, workcenter.id, mode='runtime')
-        hours_run = (total_run_sec / 3600.0) if total_run_sec > 0 else 0.0
-        
-        stats = {}
-        for loss_id, freq, dur in machine._fetch_interval_stats(active_ints, workcenter.id, mode='downtime'):
-            evt_name = self.env['mes.event'].browse(loss_id).name
-            if evt_name not in stats: stats[evt_name] = {'freq': 0, 'dur': 0.0}
-            stats[evt_name]['freq'] += freq
-            stats[evt_name]['dur'] += dur
-        
-        vals = []
-        for name, data in stats.items():
-            dur_min = data['dur'] / 60.0
-            if dur_min > 0 or data['freq'] > 0:
-                vals.append({
-                    'machine_id': machine.id, 'name': name, 'frequency': data['freq'],
-                    'freq_per_hour': (data['freq'] / hours_run) if hours_run > 0 else 0.0,
-                    'total_time': dur_min, 'time_per_hour': (dur_min / hours_run) if hours_run > 0 else 0.0,
-                    'avg_duration': (dur_min / data['freq']) if data['freq'] > 0 else 0.0,
-                })
-        if vals: self.with_context(skip_generation=True).create(vals)
 
 SIGNAL_KINDS = {
     'count': ('mes.signal.count', 'count_tag_ids', 'count_id',

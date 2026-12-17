@@ -47,6 +47,15 @@ class ResConfigSettings(models.TransientModel):
         string="Unplanned Downtime Colour",
     )
 
+    maintainx_default_assignee_kind = fields.Selection(
+        related='company_id.maintainx_default_assignee_kind',
+        readonly=False,
+    )
+    maintainx_default_team_id = fields.Many2one(
+        related='company_id.maintainx_default_team_id',
+        readonly=False,
+        domain="[('company_id', '=', company_id)]",
+    )
     maintainx_default_assignee_id = fields.Many2one(
         related='company_id.maintainx_default_assignee_id',
         readonly=False,
@@ -172,3 +181,7 @@ class ResConfigSettings(models.TransientModel):
     def action_test_maintainx_connection(self):
         self.ensure_one()
         return self.company_id.action_test_maintainx_connection()
+
+    def action_load_maintainx_teams(self):
+        self.ensure_one()
+        return self.company_id.action_load_maintainx_teams()

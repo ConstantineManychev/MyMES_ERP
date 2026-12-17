@@ -148,6 +148,54 @@
                                         </tree>
                                     </field>
                                 </page>
+                                <page string="Stops While Running" name="running_overrides">
+                                    <p class="text-muted">
+                                        While the machine state is running and every condition of a rule holds, that time
+                                        is recorded as an alarm with the rule's reason instead of running, so it counts as
+                                        downtime everywhere. A rule with more conditions wins over one with fewer; among
+                                        rules with as many conditions the upper one wins. The tags are logged on change.
+                                    </p>
+                                    <field name="running_override_ids" context="{'active_test': False}">
+                                        <tree decoration-muted="not active">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="event_id"/>
+                                            <field name="conditions_text"/>
+                                            <field name="active" widget="boolean_toggle"/>
+                                        </tree>
+                                        <form string="Stop While Running">
+                                            <group>
+                                                <field name="event_id"/>
+                                                <field name="active"/>
+                                            </group>
+                                            <field name="condition_ids">
+                                                <tree editable="bottom">
+                                                    <field name="tag_name"/>
+                                                    <field name="operator"/>
+                                                    <field name="value"/>
+                                                    <field name="poll_frequency" optional="hide"/>
+                                                </tree>
+                                            </field>
+                                        </form>
+                                    </field>
+                                </page>
+                                <page string="Dashboard" name="board_processes">
+                                    <p class="text-muted">
+                                        Processes shown in this machine's tile header on the supervisor dashboard, in this
+                                        order. What does not fit is behind the … button.
+                                    </p>
+                                    <field name="board_process_ids" context="{'active_test': False, 'default_machine_id': id}">
+                                        <tree editable="bottom" decoration-muted="not active">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="machine_id" column_invisible="True"/>
+                                            <field name="signal_id" options="{'no_create': True}"/>
+                                            <field name="label"/>
+                                            <field name="show_as"/>
+                                            <field name="decimals"/>
+                                            <field name="unit"/>
+                                            <field name="active" widget="boolean_toggle"/>
+                                        </tree>
+                                    </field>
+                                </page>
                             </notebook>
                         </page>
                     </notebook>
@@ -179,29 +227,4 @@
         <field name="view_mode">tree,form</field>
     </record>
 
-    <record id="view_mes_waste_loss_stat_tree" model="ir.ui.view">
-        <field name="name">mes.waste.loss.stat.tree</field>
-        <field name="model">mes.waste.loss.stat</field>
-        <field name="arch" type="xml">
-            <tree string="Waste Losses" create="false" edit="false" delete="false" default_order="waste_sum desc">
-                <field name="name"/>
-                <field name="waste_sum" sum="Total Waste"/>
-                <field name="waste_per_hour" sum="Total per Hour"/>
-            </tree>
-        </field>
-    </record>
-
-    <record id="view_mes_downtime_loss_stat_tree" model="ir.ui.view">
-        <field name="name">mes.downtime.loss.stat.tree</field>
-        <field name="model">mes.downtime.loss.stat</field>
-        <field name="arch" type="xml">
-            <tree string="Downtime Losses" create="false" edit="false" delete="false" default_order="total_time desc">
-                <field name="name"/>
-                <field name="frequency" sum="Total Frequency"/>
-                <field name="freq_per_hour" sum="Total Freq/h"/>
-                <field name="total_time" sum="Total Time (min)"/>
-                <field name="time_per_hour" sum="Total Time/h"/>
-            </tree>
-        </field>
-    </record>
 </odoo>

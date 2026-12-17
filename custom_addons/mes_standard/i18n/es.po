@@ -1,0 +1,1353 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mes_standard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-02 13:11+0000\n"
+"PO-Revision-Date: 2026-11-02 13:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "  %(sheet)s, row %(row)s: %(reason)s"
+msgstr "  %(sheet)s, fila %(row)s: %(reason)s"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "%(parameter)s needs a number, not %(value)s"
+msgstr "%(parameter)s necesita un número, no %(value)s"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_setting.py:0
+#, python-format
+msgid "%(product)s has no characteristic %(attributes)s."
+msgstr "%(product)s no tiene la característica %(attributes)s."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_setting.py:0
+#, python-format
+msgid "%(setting)s already has a standard for %(condition)s."
+msgstr "%(setting)s ya tiene un estándar para %(condition)s."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid "%s (several settings fit this product)"
+msgstr "%s (varios ajustes encajan con este producto)"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "%s has no value"
+msgstr "%s no tiene valor"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_machine_component.py:0
+#, python-format
+msgid "%s is already listed."
+msgstr "%s ya está en la lista."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_setting.py:0
+#, python-format
+msgid "%s: choose only one value per characteristic."
+msgstr "%s: elija un solo valor por característica."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_machine_component.py:0
+#, python-format
+msgid "%s: it cannot be removed before it was installed."
+msgstr "%s: no se puede retirar antes de haberse instalado."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_dictionaries.py:0
+#, python-format
+msgid "%s: the plus or minus value cannot be negative."
+msgstr "%s: el valor más/menos no puede ser negativo."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_dictionaries.py:0
+#, python-format
+msgid "%s: the range must start below its end."
+msgstr "%s: el rango debe empezar por debajo de su final."
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_setting
+msgid ""
+"A setting with nothing under Applies To is the same for every product. To make a setting\n"
+"                different for some products, add another line with the product or its characteristics,\n"
+"                for example Paper: Black; the most specific line that fits the current product wins."
+msgstr ""
+"Un ajuste sin nada en «Se aplica a» es igual para todos los productos. Para "
+"que un ajuste sea distinto en algunos productos, añada otra línea con el "
+"producto o sus características, por ejemplo Paper: Black; gana la línea más "
+"específica que encaja con el producto actual."
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limits_display
+#, python-format
+msgid "Acceptable"
+msgstr "Aceptable"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_needaction
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__active
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__active
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__active
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__active
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__active
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_component_type
+msgid "Add the kinds of components"
+msgstr "Añada los tipos de componentes"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_parameter
+msgid "Add the parameters that have a standard value"
+msgstr "Añada los parámetros que tienen un valor estándar"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_position
+msgid "Add the positions on a machine"
+msgstr "Añada las posiciones de una máquina"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_setting
+msgid "Add the standard settings of each machine"
+msgstr "Añada los ajustes estándar de cada máquina"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_system
+msgid "Add the systems of the machines"
+msgstr "Añada los sistemas de las máquinas"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+msgid "All Products"
+msgstr "Todos los productos"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_setting.py:0
+#, python-format
+msgid "All products"
+msgstr "Todos los productos"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__allowed_product_ids
+msgid "Allowed Product"
+msgstr "Producto permitido"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__accepted_part_numbers
+msgid "Also Accepted P/N"
+msgstr "P/N también aceptado"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__condition_display
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_form
+#, python-format
+msgid "Applies To"
+msgstr "Se aplica a"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_form
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_form
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_form
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_attachment_count
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.js:0
+#, python-format
+msgid "Cannot load the machine standard."
+msgstr "No se puede cargar el estándar de la máquina."
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_import_form
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_preview_form
+#, python-format
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__component_type_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__component_type_id
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+#, python-format
+msgid "Component"
+msgstr "Componente"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_machine_component
+msgid "Component Installed On A Machine"
+msgstr "Componente instalado en una máquina"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_form
+msgid "Component Position"
+msgstr "Posición del componente"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_slot
+msgid "Component Position On A Machine"
+msgstr "Posición de componente en una máquina"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_component_type
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__name
+msgid "Component Type"
+msgstr "Tipo de componente"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_component_type
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_component_type
+msgid "Component Types"
+msgstr "Tipos de componente"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mrp_workcenter_form_standard
+#, python-format
+msgid "Components"
+msgstr "Componentes"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "Components ("
+msgstr "Componentes ("
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__create_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__create_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__limit_type
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_form
+msgid "Default Limits"
+msgstr "Límites por defecto"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__description
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_slot__status__mismatch
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Differs From Standard"
+msgstr "Difiere del estándar"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__display_name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_import__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_import__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_slot
+msgid ""
+"Each line is one position on a machine with the part number that must be installed there and the\n"
+"                part that is installed now. Use Import Machine Standards to load them from Excel."
+msgstr ""
+"Cada línea es una posición de una máquina con el número de pieza que debe "
+"estar instalado y la pieza instalada ahora. Use «Importar estándares de "
+"máquinas» para cargarlas desde Excel."
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.js:0
+#, python-format
+msgid "Error: "
+msgstr "Error: "
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_machine_component
+msgid ""
+"Every part that was or is installed on a machine, with its serial number and"
+" dates."
+msgstr ""
+"Cada pieza que estuvo o está instalada en una máquina, con su número de "
+"serie y fechas."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__file
+msgid "Excel File"
+msgstr "Archivo Excel"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__filename
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_parameter__limit_type__range
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_setting__limit_type__range
+msgid "Fixed Range"
+msgstr "Rango fijo"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_follower_ids
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_partner_ids
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_component_type
+msgid "For example Hot Glue Unit, Hose, Glue Gun, Nozzle or Module."
+msgstr "Por ejemplo Hot Glue Unit, Hose, Glue Gun, Nozzle o Module."
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_system
+msgid ""
+"For example Hot Glue or Vision. Settings and components are grouped by "
+"system."
+msgstr ""
+"Por ejemplo Hot Glue o Vision. Los ajustes y componentes se agrupan por "
+"sistema."
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_parameter
+msgid ""
+"For example Tank Temperature or Hose Temperature. The default limits apply to every machine\n"
+"                unless a machine setting sets its own."
+msgstr ""
+"Por ejemplo Tank Temperature o Hose Temperature. Los límites por defecto se "
+"aplican a todas las máquinas salvo que el ajuste de una máquina tenga los "
+"suyos."
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_position
+msgid ""
+"For example Tank, Left, Right, Blank or Flap. The order here is the order on"
+" every screen."
+msgstr ""
+"Por ejemplo Tank, Left, Right, Blank o Flap. El orden de aquí es el de todas"
+" las pantallas."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__limit_min
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limit_min
+msgid "From"
+msgstr "Desde"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__has_message
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__message_needaction
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__message_has_error
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_import_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_import
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_import
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_import_form
+#, python-format
+msgid "Import Machine Standards"
+msgstr "Importar estándares de máquinas"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_import
+msgid "Import Machine Standards From Excel"
+msgstr "Importar estándares de máquinas desde Excel"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_form
+msgid "Installed Component"
+msgstr "Componente instalado"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_machine_component
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__component_ids
+#: model:ir.ui.menu,name:mes_standard.menu_mes_machine_component
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_form
+msgid "Installed Components"
+msgstr "Componentes instalados"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__is_current
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__current_component_id
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_search
+msgid "Installed Now"
+msgstr "Instalado ahora"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__date_installed
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__current_installed_on
+msgid "Installed On"
+msgstr "Instalado el"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__current_part_number
+#, python-format
+msgid "Installed P/N"
+msgstr "P/N instalado"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__use_installed_as_standard
+msgid "Installed P/N Is The Standard"
+msgstr "El P/N instalado es el estándar"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Installed components added"
+msgstr "Componentes instalados añadidos"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Installed components updated"
+msgstr "Componentes instalados actualizados"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_is_follower
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__write_uid
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__write_date
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_preview__product_id
+msgid "Leave empty to see only the settings shared by every product."
+msgstr "Déjelo vacío para ver solo los ajustes comunes a todos los productos."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__product_tmpl_id
+msgid ""
+"Leave empty when the setting is the same for every product this machine "
+"makes."
+msgstr ""
+"Déjelo vacío si el ajuste es igual para todos los productos de esta máquina."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limit_type
+msgid "Limits"
+msgstr "Límites"
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_standard_slot
+msgid "List the components of each machine"
+msgstr "Liste los componentes de cada máquina"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__workcenter_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__workcenter_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__workcenter_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__workcenter_id
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Machine"
+msgstr "Máquina"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_slot
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_slot
+msgid "Machine Components"
+msgstr "Componentes de máquinas"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__setting_count
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_form
+msgid "Machine Settings"
+msgstr "Ajustes de máquinas"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_standard_dictionaries.py:0
+#, python-format
+msgid "Machine Settings: %s"
+msgstr "Ajustes de máquinas: %s"
+
+#. module: mes_standard
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard
+msgid "Machine Standards"
+msgstr "Estándares de máquinas"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_system
+msgid "Machine System"
+msgstr "Sistema de la máquina"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_system
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_system
+msgid "Machine Systems"
+msgstr "Sistemas de máquinas"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "Machine standard"
+msgstr "Estándar de la máquina"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Machines not found in Odoo: %s"
+msgstr "Máquinas no encontradas en Odoo: %s"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__matches_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_slot__status__ok
+msgid "Matches Standard"
+msgstr "Coincide con el estándar"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_has_error
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_ids
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Needs Attention"
+msgstr "Requiere atención"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_parameter__limit_type__none
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_setting__limit_type__none
+msgid "No Limits"
+msgstr "Sin límites"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "No components listed for this machine."
+msgstr "No hay componentes para esta máquina."
+
+#. module: mes_standard
+#: model_terms:ir.actions.act_window,help:mes_standard.action_mes_machine_component
+msgid "No installed components yet"
+msgstr "Aún no hay componentes instalados"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid ""
+"No sheet in this file has the expected columns. Component sheets need Title,"
+" System, Position Name, Item Name and P/N; setting sheets need Title, "
+"System, MetricName, Location and MetricValue."
+msgstr ""
+"Ninguna hoja de este archivo tiene las columnas esperadas. Las hojas de "
+"componentes necesitan Title, System, Position Name, Item Name y P/N; las de "
+"ajustes, Title, System, MetricName, Location y MetricValue."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid "No standard is set for this machine yet."
+msgstr "Aún no hay estándar para esta máquina."
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "No standard settings for this machine."
+msgstr "No hay ajustes estándar para esta máquina."
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_slot__status__unknown
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "Not Verified"
+msgstr "No verificado"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__status
+msgid ""
+"Not Verified: the installed part number or the standard part number is not "
+"known yet."
+msgstr ""
+"No verificado: todavía no se conoce el número de pieza instalado o el "
+"estándar."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__note
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__note
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_slot__status__empty
+msgid "Nothing Installed"
+msgstr "Nada instalado"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_parameter__value_type__number
+msgid "Number"
+msgstr "Número"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_needaction_counter
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__message_has_error_counter
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__message_needaction_counter
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__message_has_error_counter
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_parameter__value_type
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__value_type
+msgid ""
+"Number: a setpoint such as a temperature or a pressure. Text: a name or a "
+"code such as a vision program."
+msgstr ""
+"Número: una consigna como una temperatura o una presión. Texto: un nombre o "
+"un código como un programa de visión."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__attribute_value_ids
+msgid "Only For Characteristics"
+msgstr "Solo para características"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__product_tmpl_id
+msgid "Only For Product"
+msgstr "Solo para el producto"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__accepted_part_numbers
+msgid ""
+"Other part numbers that count as standard in this position because the part "
+"is physically the same, separated by commas."
+msgstr ""
+"Otros números de pieza que cuentan como estándar en esta posición porque la "
+"pieza es físicamente la misma, separados por comas."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__part_number
+msgid "P/N"
+msgstr "P/N"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__parameter_id
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+#, python-format
+msgid "Parameter"
+msgstr "Parámetro"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_setting__limit_type__default
+msgid "Parameter Default"
+msgstr "Del parámetro"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__limit_deviation
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limit_deviation
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_parameter__limit_type__deviation
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_setting__limit_type__deviation
+msgid "Plus Or Minus"
+msgstr "Más/menos"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__position_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__name
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__position_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__position_id
+#, python-format
+msgid "Position"
+msgstr "Posición"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_position
+msgid "Position On A Machine"
+msgstr "Posición en una máquina"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__slot_id
+msgid "Position On Machine"
+msgstr "Posición en la máquina"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_position
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_position
+msgid "Positions"
+msgstr "Posiciones"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Positions added"
+msgstr "Posiciones añadidas"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Positions updated"
+msgstr "Posiciones actualizadas"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__product_id
+#, python-format
+msgid "Product"
+msgstr "Producto"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+msgid "Product Specific"
+msgstr "Específicos de producto"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid ""
+"Product not recognized: only the settings shared by every product are shown."
+msgstr ""
+"Producto no reconocido: solo se muestran los ajustes comunes a todos los "
+"productos."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid "Product:"
+msgstr "Producto:"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_machine_component_search
+msgid "Removed"
+msgstr "Retirados"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__date_removed
+msgid "Removed On"
+msgstr "Retirado el"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Rows skipped:"
+msgstr "Filas omitidas:"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_import_form
+msgid ""
+"Running the import again updates what is already there. It changes the component\n"
+"                        installed now and never records a replacement: replacements are entered in Odoo."
+msgstr ""
+"Volver a importar actualiza lo que ya existe. Cambia el componente instalado"
+" ahora y nunca registra un reemplazo: los reemplazos se introducen en Odoo."
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__serial_number
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__current_serial_number
+#, python-format
+msgid "S/N"
+msgstr "S/N"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "S/N or P/N"
+msgstr "S/N o P/N"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__sequence
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__sequence
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_position__sequence
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_import__use_installed_as_standard
+msgid ""
+"Set each position's standard P/N to the P/N found in the file. Turn it off "
+"when the file lists what is installed and the standard is kept in Odoo."
+msgstr ""
+"Usar el P/N del archivo como estándar de cada posición. Desactívelo si el "
+"archivo lista lo instalado y el estándar se mantiene en Odoo."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__value_number
+msgid "Setpoint"
+msgstr "Consigna"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limits_conflict
+msgid "Setpoint Outside Limits"
+msgstr "Consigna fuera de límites"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_parameter
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_form
+msgid "Setting Parameter"
+msgstr "Parámetro de ajuste"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_parameter
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_parameter
+msgid "Setting Parameters"
+msgstr "Parámetros de ajuste"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mrp_workcenter_form_standard
+#, python-format
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "Settings ("
+msgstr "Ajustes ("
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Settings added"
+msgstr "Ajustes añadidos"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "Settings updated"
+msgstr "Ajustes actualizados"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_preview__standard_html
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mrp_workcenter_form_standard
+#, python-format
+msgid "Standard"
+msgstr "Estándar"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_preview
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_preview_form
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mrp_workcenter_form_standard
+#, python-format
+msgid "Standard By Product"
+msgstr "Estándar por producto"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mrp_workcenter__standard_slot_ids
+msgid "Standard Components"
+msgstr "Componentes estándar"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mrp_workcenter__standard_now_html
+msgid "Standard For The Current Product"
+msgstr "Estándar del producto actual"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_setting
+msgid "Standard Machine Setting"
+msgstr "Ajuste estándar de máquina"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mes_standard_preview
+msgid "Standard Of A Machine For A Product"
+msgstr "Estándar de una máquina para un producto"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__expected_part_number
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__expected_part_number
+#, python-format
+msgid "Standard P/N"
+msgstr "P/N estándar"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_form
+msgid "Standard Setting"
+msgstr "Ajuste estándar"
+
+#. module: mes_standard
+#: model:ir.actions.act_window,name:mes_standard.action_mes_standard_setting
+#: model:ir.model.fields,field_description:mes_standard.field_mrp_workcenter__standard_setting_ids
+#: model:ir.ui.menu,name:mes_standard.menu_mes_standard_setting
+msgid "Standard Settings"
+msgstr "Ajustes estándar"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__value_display
+msgid "Standard Value"
+msgstr "Valor estándar"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "Standard settings and parts of this machine"
+msgstr "Ajustes y piezas estándar de esta máquina"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_import__state
+msgid "State"
+msgstr "Estado"
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__status
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+#, python-format
+msgid "Status"
+msgstr "Estado"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_machine_component__system_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_component_type__system_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__system_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__system_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__system_id
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_system__name
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_parameter_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_search
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_search
+msgid "System"
+msgstr "Sistema"
+
+#. module: mes_standard
+#: model:ir.model.fields.selection,name:mes_standard.selection__mes_standard_parameter__value_type__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid ""
+"The current product is not known, so only the settings shared by every "
+"product are shown."
+msgstr ""
+"No se conoce el producto actual, así que solo se muestran los ajustes "
+"comunes a todos los productos."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid ""
+"The current product is not known, so only the settings shared by every "
+"product are shown; %s product-specific settings are hidden."
+msgstr ""
+"No se conoce el producto actual, así que solo se muestran los ajustes "
+"comunes a todos los productos; hay %s ajustes específicos de producto "
+"ocultos."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_machine_component__expected_part_number
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__expected_part_number
+msgid "The part number that must be installed in this position."
+msgstr "El número de pieza que debe estar instalado en esta posición."
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_setting_form
+msgid ""
+"The setpoint is outside the acceptable range: correct the setpoint or the "
+"limits."
+msgstr ""
+"La consigna está fuera del rango aceptable: corrija la consigna o los "
+"límites."
+
+#. module: mes_standard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "The setpoint is outside this range."
+msgstr "La consigna está fuera de este rango."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__limits_conflict
+msgid ""
+"The setpoint itself is outside the acceptable range: the setpoint or the "
+"limits need correcting."
+msgstr ""
+"La propia consigna está fuera del rango aceptable: hay que corregir la "
+"consigna o los límites."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__attribute_value_ids
+msgid ""
+"The setting applies only while the machine makes a product with all of these"
+" characteristics, for example Paper: Black. When several settings of the "
+"same parameter and position fit the product, the one naming the product and "
+"the most characteristics wins."
+msgstr ""
+"El ajuste se aplica solo mientras la máquina fabrica un producto con todas "
+"estas características, por ejemplo Paper: Black. Si varios ajustes del mismo"
+" parámetro y posición encajan con el producto, gana el que indica el "
+"producto y más características."
+
+#. module: mes_standard
+#: model:ir.model.constraint,message:mes_standard.constraint_mes_standard_component_type_name_uniq
+msgid "This component type already exists."
+msgstr "Este tipo de componente ya existe."
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "This file cannot be read as an Excel workbook (.xlsx): %s"
+msgstr "Este archivo no se puede leer como libro de Excel (.xlsx): %s"
+
+#. module: mes_standard
+#: model:ir.model.constraint,message:mes_standard.constraint_mes_standard_parameter_system_name_uniq
+msgid "This parameter already exists in the system."
+msgstr "Este parámetro ya existe en el sistema."
+
+#. module: mes_standard
+#: model:ir.model.constraint,message:mes_standard.constraint_mes_standard_position_name_uniq
+msgid "This position already exists."
+msgstr "Esta posición ya existe."
+
+#. module: mes_standard
+#: model:ir.model.constraint,message:mes_standard.constraint_mes_standard_system_name_uniq
+msgid "This system already exists."
+msgstr "Este sistema ya existe."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__limit_max
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__limit_max
+msgid "To"
+msgstr "Hasta"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_slot_form
+msgid ""
+"To record a replacement, add a line with the new part: the part installed before is marked\n"
+"                        as removed on the day the new one is installed."
+msgstr ""
+"Para registrar un reemplazo, añada una línea con la pieza nueva: la anterior"
+" se marca como retirada el día en que se instala la nueva."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__unit
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: mes_standard
+#: model_terms:ir.ui.view,arch_db:mes_standard.view_mes_standard_import_form
+msgid ""
+"Upload the Excel file with the machine profiles. A sheet with the columns Title, System,\n"
+"                        Position Name, Item Name, Item Description, P/N and S/N fills the components of each\n"
+"                        machine; a sheet with Title, System, MetricName, Location, MetricValue and Unit fills the\n"
+"                        standard settings. Title is the machine name as it is in Odoo."
+msgstr ""
+"Suba el archivo Excel con los perfiles de las máquinas. Una hoja con las "
+"columnas Title, System, Position Name, Item Name, Item Description, P/N y "
+"S/N rellena los componentes de cada máquina; una hoja con Title, System, "
+"MetricName, Location, MetricValue y Unit rellena los ajustes estándar. Title"
+" es el nombre de la máquina en Odoo."
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_parameter__limit_type
+msgid ""
+"Used by every machine setting of this parameter that does not set its own "
+"limits. Plus Or Minus is counted from the machine's setpoint; Fixed Range is"
+" the same for every machine."
+msgstr ""
+"Lo usan todos los ajustes de máquina de este parámetro que no tienen límites"
+" propios. Más/menos se cuenta desde la consigna de la máquina; el rango fijo"
+" es igual para todas las máquinas."
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__value_text
+msgid "Value"
+msgstr "Valor"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_parameter__value_type
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__value_type
+msgid "Value Type"
+msgstr "Tipo de valor"
+
+#. module: mes_standard
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_setting__website_message_ids
+#: model:ir.model.fields,field_description:mes_standard.field_mes_standard_slot__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: mes_standard
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_setting__website_message_ids
+#: model:ir.model.fields,help:mes_standard.field_mes_standard_slot__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: mes_standard
+#: model:ir.model,name:mes_standard.model_mrp_workcenter
+msgid "Work Center"
+msgstr "Centro de trabajo"
+
+#. module: mes_standard
+#. odoo-javascript
+#: code:addons/mes_standard/static/src/kiosk/kiosk_standard.xml:0
+#, python-format
+msgid "also"
+msgstr "también"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mrp_workcenter.py:0
+#, python-format
+msgid "also %s"
+msgstr "también %s"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "machine, system or component is empty"
+msgstr "máquina, sistema o componente vacío"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/wizard/mes_standard_import.py:0
+#, python-format
+msgid "machine, system or parameter is empty"
+msgstr "máquina, sistema o parámetro vacío"
+
+#. module: mes_standard
+#. odoo-python
+#: code:addons/mes_standard/models/mes_machine_component.py:0
+#, python-format
+msgid "unknown part"
+msgstr "pieza desconocida"

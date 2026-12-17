@@ -8,8 +8,15 @@
             <tree string="Rejects List" create="false" edit="false" delete="false" default_order="qty desc">
                 <field name="row_group_label"/>
                 <field name="col_group_label"/>
+                <field name="workcenter_id" optional="hide"/>
+                <field name="performance_id" optional="hide"/>
+                <field name="employee_id" optional="show"/>
+                <field name="login_role" optional="hide"/>
+                <field name="product_id" optional="show"/>
+                <field name="count_id" optional="hide"/>
+                <field name="count_parent_id" optional="hide"/>
                 <field name="qty" sum="Total Quantity"/>
-                <field name="qty_per_hour" avg="Avg per Hour"/>
+                <field name="qty_per_hour"/>
             </tree>
         </field>
     </record>
@@ -19,24 +26,33 @@
         <field name="model">mes.reject.report.line</field>
         <field name="arch" type="xml">
             <search string="Rejects Matrix">
-                <field name="machine_id"/>
-                <field name="count_name"/>
-                <field name="stream_name"/>
-                <field name="part_name"/>
-                <field name="piece_name"/>
+                <field name="workcenter_id"/>
+                <field name="performance_id"/>
+                <field name="employee_id"/>
+                <field name="product_id"/>
+                <field name="count_id"/>
+                <filter name="no_employee" string="Nobody Logged In" domain="[('employee_id', '=', False)]"/>
+                <filter name="no_product" string="Without Product" domain="[('product_id', '=', False)]"/>
+                <separator/>
+                <filter name="role_operator" string="Operator" domain="[('login_role', '=', 'operator')]"/>
+                <filter name="role_supervisor" string="Supervisor" domain="[('login_role', '=', 'supervisor')]"/>
+                <filter name="role_technician" string="Technician" domain="[('login_role', '=', 'technician')]"/>
                 <group expand="1" string="Group By">
-                    <filter name="group_machine" string="Machine"
-                            context="{'group_by': 'machine_id'}"/>
-                    <filter name="group_stream" string="Stream"
-                            context="{'group_by': 'stream_name'}"/>
-                    <filter name="group_part" string="Part"
-                            context="{'group_by': 'part_name'}"/>
-                    <filter name="group_piece" string="Piece"
-                            context="{'group_by': 'piece_name'}"/>
-                    <filter name="group_count" string="Reject Count"
-                            context="{'group_by': 'count_name'}"/>
-                    <filter name="group_period" string="Period"
-                            context="{'group_by': 'period_name'}"/>
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_report" string="Shift Report" context="{'group_by': 'performance_id'}"/>
+                    <filter name="group_shift" string="Shift" context="{'group_by': 'shift_id'}"/>
+                    <filter name="group_shift_date" string="Shift Date" context="{'group_by': 'shift_date:day'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_role" string="Login Role" context="{'group_by': 'login_role'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'employee_department_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_product_categ" string="Product Category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_count" string="Reject Count" context="{'group_by': 'count_id'}"/>
+                    <filter name="group_count_parent" string="Count Group" context="{'group_by': 'count_parent_id'}"/>
+                    <filter name="group_stream" string="Stream" context="{'group_by': 'count_stream_id'}"/>
+                    <filter name="group_part" string="Part" context="{'group_by': 'count_part_id'}"/>
+                    <filter name="group_piece" string="Piece" context="{'group_by': 'count_piece_id'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period_name'}"/>
                 </group>
             </search>
         </field>
@@ -46,7 +62,7 @@
         <field name="name">mes.reject.report.line.pivot</field>
         <field name="model">mes.reject.report.line</field>
         <field name="arch" type="xml">
-            <pivot string="Rejects Matrix" disable_linking="True">
+            <pivot string="Rejects Matrix" disable_linking="True" js_class="mes_report_pivot">
                 <field name="row_group_label" type="row"/>
                 <field name="col_group_label" type="col"/>
                 <field name="qty" type="measure"/>
@@ -55,6 +71,17 @@
         </field>
     </record>
 
+    <record id="view_mes_reject_report_graph" model="ir.ui.view">
+        <field name="name">mes.reject.report.line.graph</field>
+        <field name="model">mes.reject.report.line</field>
+        <field name="arch" type="xml">
+            <graph string="Rejects Trend" type="line" js_class="mes_report_graph">
+                <field name="period_name"/>
+                <field name="row_group_label"/>
+                <field name="qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
 
     <record id="view_mes_reject_wizard_form" model="ir.ui.view">
         <field name="name">mes.reject.report.wizard.form</field>
@@ -72,6 +99,8 @@
             </xpath>
             
             <xpath expr="//group[@name='row_group']" position="inside">
+                <field name="row_by_report" string="Shift Report"/>
+                <field name="row_by_employee" string="Employee"/>
                 <field name="row_by_stream" string="Stream"/>
                 <field name="row_by_part" string="Part"/>
                 <field name="row_by_piece" string="Piece"/>
@@ -82,6 +111,8 @@
             </xpath>
             
             <xpath expr="//group[@name='col_group']" position="inside">
+                <field name="col_by_report" string="Shift Report"/>
+                <field name="col_by_employee" string="Employee"/>
                 <field name="col_by_stream" string="Stream"/>
                 <field name="col_by_part" string="Part"/>
                 <field name="col_by_piece" string="Piece"/>

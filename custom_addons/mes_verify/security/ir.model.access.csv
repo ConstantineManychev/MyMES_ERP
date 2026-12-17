@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mes_verify_line_admin,mes.verify.line.admin,model_mes_verify_line,mes_core.group_mes_administrator,1,1,1,1
+access_mes_verify_line_user,mes.verify.line.user,model_mes_verify_line,mes_core.group_mes_operator,1,0,0,0
+access_mes_verify_product_admin,mes.verify.product.admin,model_mes_verify_product,mes_core.group_mes_administrator,1,1,1,1
+access_mes_verify_product_manager,mes.verify.product.manager,model_mes_verify_product,mes_core.group_mes_manager,1,1,1,0
+access_mes_verify_product_user,mes.verify.product.user,model_mes_verify_product,mes_core.group_mes_operator,1,0,0,0
+access_mes_prod_rep_manager_verify,mes.prod.rep.manager.verify,mes_core.model_mes_production_report,mes_core.group_mes_manager,1,1,0,0

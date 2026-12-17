@@ -3,9 +3,10 @@ from . import dictionary_import_wizard
 from . import raw_data_csv_import_wizard
 from . import mes_analytics_report
 from . import mes_alarm_report
-from . import mes_downtime_planner
 from . import mes_reject_report
 from . import mes_operation_wizards
 from . import mes_hist_performance_wiz
 from . import mes_part_sync_wizard
 from . import mes_logger_config_copy
+from . import mes_login_count_wizard
+from . import mes_downtime_schedule_change

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_shift_digest_tree" model="ir.ui.view">
+        <field name="name">mes.shift.digest.tree</field>
+        <field name="model">mes.shift.digest</field>
+        <field name="arch" type="xml">
+            <tree create="0">
+                <field name="report_date"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="period_hours"/>
+                <field name="languages"/>
+                <field name="origin"/>
+                <field name="sent_at"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_shift_digest_form" model="ir.ui.view">
+        <field name="name">mes.shift.digest.form</field>
+        <field name="model">mes.shift.digest</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_rewrite" type="object" string="Write Again"
+                            groups="mes_core.group_mes_administrator"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="period_hours" readonly="1"/>
+                            <field name="languages" readonly="1"/>
+                            <field name="origin" readonly="1"/>
+                            <field name="sent_at" readonly="1"/>
+                            <field name="llm_run_id" readonly="1" groups="mes_core.group_mes_administrator"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not validation">
+                        <field name="validation" readonly="1" nolabel="1"/>
+                    </div>
+                    <notebook>
+                        <page string="Report" name="report">
+                            <field name="body" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids">
+                                <tree editable="bottom" create="0" decoration-muted="review_state == 'wrong'">
+                                    <field name="section"/>
+                                    <field name="machine_id" readonly="1"/>
+                                    <field name="employee_id" readonly="1"/>
+                                    <field name="text_display"/>
+                                    <field name="origin"/>
+                                    <field name="review_state"/>
+                                    <button name="action_useful" type="object" icon="fa-thumbs-up" title="Useful"
+                                            invisible="review_state == 'useful'"/>
+                                    <button name="action_wrong" type="object" icon="fa-thumbs-down" title="Wrong"
+                                            invisible="review_state == 'wrong'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Input Data" name="data" groups="base.group_no_one">
+                            <field name="context_json" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_shift_digest" model="ir.actions.act_window">
+        <field name="name">Reports</field>
+        <field name="res_model">mes.shift.digest</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No report yet</p>
+            <p>Reports are written for the report subscriptions: what got worse or better on each machine,
+                problems that came back with the fixes tried before, and operator findings.</p>
+        </field>
+    </record>
+
+    <record id="action_mes_shift_digest_now" model="ir.actions.server">
+        <field name="name">Write A Report Now</field>
+        <field name="model_id" ref="model_mes_shift_digest"/>
+        <field name="binding_model_id" ref="model_mes_shift_digest"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = env['mes.shift.digest'].action_write_now()</field>
+    </record>
+
+</odoo>

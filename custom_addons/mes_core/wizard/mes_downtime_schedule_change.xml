@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_downtime_schedule_change_form" model="ir.ui.view">
+        <field name="name">mes.downtime.schedule.change.form</field>
+        <field name="model">mes.downtime.schedule.change</field>
+        <field name="arch" type="xml">
+            <form string="Change Regular Downtime">
+                <p class="text-muted">
+                    The list shows the regular downtime that works at the chosen moment. Change or delete any
+                    period, for some or all machines of its schedule. On Apply the schedules end or lose these
+                    machines at that moment, and new schedules with the new periods start from it. Changing the
+                    moment or the machines reloads the list.
+                </p>
+                <group>
+                    <group>
+                        <field name="at"/>
+                        <field name="until"/>
+                    </group>
+                    <group>
+                        <field name="machine_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <tree editable="bottom" create="0" delete="0"
+                          decoration-muted="action == 'keep'" decoration-danger="action == 'delete'"
+                          decoration-info="action == 'change'">
+                        <field name="rule_id" options="{'no_open': True}" force_save="1"/>
+                        <field name="current_label"/>
+                        <field name="action"/>
+                        <field name="rule_machine_ids" column_invisible="True"/>
+                        <field name="machine_ids" widget="many2many_tags" options="{'no_create': True}"
+                               domain="[('id', 'in', rule_machine_ids)]" readonly="action == 'keep'"/>
+                        <field name="from_day" width="130px" readonly="action != 'change'"/>
+                        <field name="from_time" widget="float_time" width="70px" readonly="action != 'change'"/>
+                        <field name="to_day" width="130px" readonly="action != 'change'"/>
+                        <field name="to_time" widget="float_time" width="70px" readonly="action != 'change'"/>
+                        <field name="chain_offset" column_invisible="True" force_save="1"/>
+                        <field name="chain_length" column_invisible="True" force_save="1"/>
+                    </tree>
+                </field>
+                <separator string="What Will Change"/>
+                <field name="preview_html" nolabel="1"/>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_downtime_schedule_change" model="ir.actions.act_window">
+        <field name="name">Change Regular Downtime</field>
+        <field name="res_model">mes.downtime.schedule.change</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+</odoo>

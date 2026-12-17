@@ -1,0 +1,37 @@
+{
+    'name': 'MES Verify Sync',
+    'version': '17.0.1.8.2',
+    'category': 'Manufacturing/MES',
+    'summary': 'Reads jobs, shippers, outers and QC checks from VerifySystem; packing waste and packed OEE',
+    'description': 'Read-only sync with VerifySystem. The sync method is chosen in Settings; the only method '
+                   'today reads the Verify portal the way the browser does. See README.md.',
+    'author': 'Constantine',
+    'depends': ['mes_core', 'mes_product'],
+    'external_dependencies': {'python': ['requests']},
+    'data': [
+        'security/mes_verify_security.xml',
+        'security/ir.model.access.csv',
+        'data/mes_verify_cron.xml',
+        'data/mes_defect_data.xml',
+        'views/mes_verify_line_views.xml',
+        'views/mes_verify_product_views.xml',
+        'views/mes_production_report_views.xml',
+        'views/mrp_workcenter_views.xml',
+        'views/mes_product_override_views.xml',
+        'views/res_config_settings_views.xml',
+        'views/res_users_views.xml',
+        'views/mes_defect_views.xml',
+        'views/mes_report_wizard_views.xml',
+        'views/mes_verify_menus.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'mes_verify/static/src/packing/packing.js',
+            'mes_verify/static/src/packing/packing.xml',
+            'mes_verify/static/src/packing/packing.scss',
+        ],
+    },
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': False,
+}

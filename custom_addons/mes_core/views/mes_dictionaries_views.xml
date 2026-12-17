@@ -597,6 +597,7 @@
                     <field name="current_downtime_losses" string="DT Loss (%)" avg="Avg. DT" class="text-center"/>
                     <button name="action_open_downtime_losses" type="object" icon="fa-list" title="Downtime Details" class="btn btn-sm btn-link"/>
                     <field name="current_oee" string="OEE (%)" avg="Avg. OEE" class="text-center"/>
+                    <button name="action_open_oee_breakdown" type="object" icon="fa-pie-chart" title="OEE Details" class="btn btn-sm btn-link"/>
                     
                     <field name="current_top_rejection" string="Top Rejection" class="text-center"/>
                     <field name="current_top_alarm" string="Top Alarm" class="text-center"/>
@@ -662,7 +663,7 @@
             </xpath>
 
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button class="oe_stat_button" icon="fa-pie-chart" style="pointer-events: none;">
+                <button class="oe_stat_button" icon="fa-pie-chart" name="action_open_oee_breakdown" type="object">
                     <div class="o_stat_info">
                         <span class="o_stat_value"><field name="current_oee" nolabel="1"/> %</span>
                         <span class="o_stat_text">MES OEE</span>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_mes_insight" name="Insights" parent="mes_core.menu_mes_root" sequence="25"
+              groups="mes_core.group_mes_technician,mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_digest" name="Reports" parent="menu_mes_insight"
+              action="action_mes_shift_digest" sequence="10" groups="mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_ask" name="Ask About Production" parent="menu_mes_insight"
+              action="action_mes_insight_ask" sequence="15" groups="-mes_core.group_mes_manager,mes_insight.group_mes_ai_assistant"/>
+
+    <menuitem id="menu_mes_insight_incident" name="Problems" parent="menu_mes_insight"
+              action="action_mes_incident" sequence="20"/>
+
+    <menuitem id="menu_mes_insight_episode" name="Occurrences" parent="menu_mes_insight"
+              action="action_mes_incident_episode" sequence="25"/>
+
+    <menuitem id="menu_mes_insight_action" name="Fixes" parent="menu_mes_insight"
+              action="action_mes_action" sequence="30"/>
+
+    <menuitem id="menu_mes_insight_fix_stat" name="Fix Record" parent="menu_mes_insight"
+              action="action_mes_fix_stat" sequence="35"/>
+
+    <menuitem id="menu_mes_insight_operator" name="Operators" parent="menu_mes_insight"
+              action="action_mes_operator_insight" sequence="40" groups="mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_observation" name="Shift Results" parent="menu_mes_insight"
+              action="action_mes_incident_observation" sequence="50" groups="mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_chat" name="Chat With MES Assistant" parent="menu_mes_insight"
+              action="action_mes_insight_open_chat" sequence="12" groups="mes_insight.group_mes_ai_assistant"/>
+
+    <menuitem id="menu_mes_insight_subscription" name="Report Subscriptions" parent="menu_mes_insight"
+              action="action_mes_insight_subscription" sequence="80" groups="mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_event_roles" name="Stop Reasons In Insights" parent="menu_mes_insight"
+              action="action_mes_insight_event_roles" sequence="85" groups="mes_core.group_mes_manager"/>
+
+    <menuitem id="menu_mes_insight_llm_run" name="AI Calls" parent="menu_mes_insight"
+              action="action_mes_llm_run" sequence="90" groups="mes_core.group_mes_administrator"/>
+
+</odoo>

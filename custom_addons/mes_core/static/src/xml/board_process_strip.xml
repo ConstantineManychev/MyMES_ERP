@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mes_core.BoardProcessChip">
+        <span class="o_mes_board_proc_chip" t-att-class="chipClass(process)" t-att-title="processTitle(process)">
+            <t t-if="process.kind === 'bool'">
+                <span class="o_mes_board_proc_switch"
+                      t-att-class="{'o_mes_board_proc_switch_on': process.value === true, 'o_mes_board_proc_switch_unknown': process.value === null}"/>
+                <span class="o_mes_board_proc_label" t-esc="process.label"/>
+            </t>
+            <t t-else="">
+                <span class="o_mes_board_proc_label"><t t-esc="process.label"/>:</span>
+                <span class="o_mes_board_proc_value" t-esc="shortValue(process)"/>
+            </t>
+        </span>
+    </t>
+
+    <t t-name="mes_core.BoardProcessStrip">
+        <div class="o_mes_board_proc" t-ref="strip">
+            <div class="o_mes_board_proc_measure" t-ref="measure" aria-hidden="true">
+                <t t-foreach="processes" t-as="process" t-key="process.id">
+                    <t t-call="mes_core.BoardProcessChip"/>
+                </t>
+                <span class="o_mes_board_proc_more">…</span>
+            </div>
+            <t t-foreach="visibleProcesses" t-as="process" t-key="process.id">
+                <t t-call="mes_core.BoardProcessChip"/>
+            </t>
+            <button t-if="hiddenCount" type="button" class="o_mes_board_proc_more" t-att-title="moreTitle"
+                    t-on-click.stop="openList">…</button>
+        </div>
+    </t>
+
+    <t t-name="mes_core.BoardProcessList">
+        <div class="o_mes_board_proc_list">
+            <div class="o_mes_board_proc_list_title" t-esc="list.title"/>
+            <table class="o_mes_board_proc_list_table">
+                <tbody>
+                    <tr t-foreach="list.processes" t-as="process" t-key="process.id" t-att-class="chipClass(process)"
+                        t-att-title="processTitle(process)">
+                        <td class="o_mes_board_proc_list_label" t-esc="process.label"/>
+                        <td class="o_mes_board_proc_list_value">
+                            <t t-if="process.kind === 'bool'">
+                                <span class="o_mes_board_proc_switch"
+                                      t-att-class="{'o_mes_board_proc_switch_on': process.value === true, 'o_mes_board_proc_switch_unknown': process.value === null}"/>
+                                <t t-esc="fullValue(process)"/>
+                            </t>
+                            <t t-else="">
+                                <t t-esc="fullValue(process)"/>
+                                <span t-if="process.unit and !process.missing" class="o_mes_board_proc_list_unit" t-esc="process.unit"/>
+                            </t>
+                        </td>
+                        <td class="o_mes_board_proc_list_at" t-esc="process.at"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_defect_tree_verify" model="ir.ui.view">
+        <field name="name">mes.defect.tree.verify</field>
+        <field name="model">mes.defect</field>
+        <field name="inherit_id" ref="mes_core.view_mes_defect_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="severity"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_defect_tree_verify_codes" model="ir.ui.view">
+        <field name="name">mes.defect.tree.verify.codes</field>
+        <field name="model">mes.defect</field>
+        <field name="inherit_id" ref="mes_core.view_mes_defect_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="verify_code" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_alias_codes" optional="hide" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_id" optional="show" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_defect_search_verify" model="ir.ui.view">
+        <field name="name">mes.defect.search.verify</field>
+        <field name="model">mes.defect</field>
+        <field name="inherit_id" ref="mes_core.view_mes_defect_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='defects_only']" position="before">
+                <field name="verify_code" groups="mes_verify.group_mes_verify"/>
+                <filter name="critical" string="Critical" domain="[('severity', '=', 'critical')]"/>
+                <filter name="major" string="Major" domain="[('severity', '=', 'major')]"/>
+                <filter name="minor" string="Minor" domain="[('severity', '=', 'minor')]"/>
+                <filter name="other" string="Other Waste" domain="[('severity', '=', 'other')]"/>
+                <filter name="no_group" string="No Severity" domain="[('severity', '=', False)]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='group_parent']" position="before">
+                <filter name="group_severity" string="Severity" context="{'group_by': 'severity'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

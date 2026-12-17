@@ -10,6 +10,15 @@ import { KioskHelpFlow } from "./help_flow";
 import { KioskCharts } from "./kiosk_charts";
 import { useFobReader } from "./fob_listener";
 import { acceptLiveStatus, savedStatusIsCurrent } from "../live_status";
+import {
+    DowntimeLossTable,
+    OeeBreakdownTree,
+    OeeDetailTable,
+    WasteLossTable,
+    filterWheelTab,
+    placeholderLookup,
+    relatedRows,
+} from "../loss_breakdown";
 
 const _t = (() => {
     try {
@@ -27,7 +36,9 @@ const SUPERVISOR_BOARD_ACTION = "mes_core.action_mes_supervisor_board";
 
 export class KioskAction extends Component {
     static template = "mes_core.KioskAction";
-    static components = { KioskHelpForm, KioskHelpFlow, KioskCharts };
+    static components = {
+        KioskHelpForm, KioskHelpFlow, KioskCharts, WasteLossTable, DowntimeLossTable, OeeBreakdownTree, OeeDetailTable,
+    };
     static props = ["*"];
 
     setup() {
@@ -52,7 +63,6 @@ export class KioskAction extends Component {
             oeeLoading: false,
             oeeError: false,
             oeeData: null,
-            oeeOpen: [],
             oeeDetail: null,
             queuedComment: null,
             pendingStops: [],
@@ -64,9 +74,7 @@ export class KioskAction extends Component {
             lossModal: null,
             lossLoading: false,
             lossItems: [],
-            lossActiveTab: 'all',
-            lossSortField: null,
-            lossSortDir: 'desc',
+            lossRelated: {},
             timelineModalOpen: false,
             timelineItems: [],
             timelineSortField: 'start',
@@ -92,6 +100,7 @@ export class KioskAction extends Component {
             compareLoading: false,
             compareData: { downtime: null, waste: null },
             compareWasteTab: 'all',
+            compareExpanded: {},
             compareSortField: null,
             compareSortDir: 'desc',
         });
@@ -240,7 +249,6 @@ export class KioskAction extends Component {
         this.state.oeeLoading = true;
         this.state.oeeError = false;
         this.state.oeeData = null;
-        this.state.oeeOpen = [];
         try {
             const res = await meshRpc("/mes/kiosk/oee_breakdown", {
                 workcenter_id: this.state.workcenterId,
@@ -259,7 +267,6 @@ export class KioskAction extends Component {
     closeOeeModal() {
         this.state.oeeModal = false;
         this.state.oeeData = null;
-        this.state.oeeOpen = [];
     }
 
     openOeeDetail(node, kind, ev) {
@@ -274,11 +281,6 @@ export class KioskAction extends Component {
         this.state.oeeDetail = null;
     }
 
-    toggleOeeNode(key) {
-        const next = this.state.oeeOpen.filter((k) => k !== key);
-        if (next.length === this.state.oeeOpen.length) next.push(key);
-        this.state.oeeOpen = next;
-    }
 
     applyLiveStatus(payload) {
         if (!payload || payload.workcenter_id !== this.state.workcenterId) return;
@@ -465,20 +467,51 @@ export class KioskAction extends Component {
         return Array.from(wheels).sort((a, b) => a - b);
     }
 
+    _mergeWasteComparison(currentList, previousList) {
+        const merged = new Map();
+        const add = (item, side) => {
+            const key = item.count_id || `name:${item.name}`;
+            if (!merged.has(key)) {
+                merged.set(key, {
+                    name: item.name,
+                    count_id: item.count_id || false,
+                    wheel: item.wheel || 0,
+                    module: item.module || 0,
+                    related_ids: [],
+                    current: { per_hour: 0 },
+                    previous: { per_hour: 0 },
+                });
+            }
+            const row = merged.get(key);
+            row[side].per_hour = item.per_hour || 0;
+            row.related_ids = [...new Set([...row.related_ids, ...(item.related_ids || [])])];
+        };
+        (currentList || []).forEach((item) => add(item, 'current'));
+        (previousList || []).forEach((item) => add(item, 'previous'));
+        return [...merged.values()];
+    }
+
     get compareWasteRows() {
         const d = this.state.compareData.waste;
         if (!d) return [];
-        const filt = (list) => {
-            if (this.state.compareWasteTab === 'no_wheel') return (list || []).filter(it => !it.wheel);
-            if (this.state.compareWasteTab !== 'all') {
-                const w = parseInt(this.state.compareWasteTab.replace('wheel_', ''));
-                return (list || []).filter(it => it.wheel === w && it.module);
-            }
-            return list || [];
-        };
-        return this._applyCompareSort(
-            this._mergeComparison(filt(d.current), filt(d.previous), 'name', ['per_hour'])
-        );
+        const merged = this._mergeWasteComparison(d.current, d.previous);
+        const lookup = placeholderLookup(merged, d.related || {}, (info) => ({
+            ...info,
+            current: { per_hour: 0 },
+            previous: { per_hour: 0 },
+            placeholder: true,
+        }));
+        const sort = (rows) => this._applyCompareSort(rows.slice().sort(
+            (a, b) => (b.current.per_hour + b.previous.per_hour) - (a.current.per_hour + a.previous.per_hour)));
+        return relatedRows(filterWheelTab(merged, this.state.compareWasteTab), {
+            lookup,
+            expanded: this.state.compareExpanded,
+            sort,
+        });
+    }
+
+    toggleCompareGroup(row) {
+        this.state.compareExpanded = { ...this.state.compareExpanded, [row.key]: !this.state.compareExpanded[row.key] };
     }
 
     get hasOperator() { return !!this.state.data?.sessions?.operator; }
@@ -526,6 +559,10 @@ export class KioskAction extends Component {
         return role ? sessions[role] : null;
     }
 
+    get helpRoles() {
+        return this.state.data?.permissions?.help || [];
+    }
+
     get helpSession() {
         return this._sessionAllowedFor("help", ["operator", "supervisor", "technician"]);
     }
@@ -553,6 +590,7 @@ export class KioskAction extends Component {
         this.state.modalContext = {};
         this.state.lossModal = null;
         this.state.lossItems = [];
+        this.state.lossRelated = {};
         this.setFobOverride(false);
     }
 
@@ -560,9 +598,7 @@ export class KioskAction extends Component {
         this.state.lossModal = kind;
         this.state.lossLoading = true;
         this.state.lossItems = [];
-        this.state.lossActiveTab = 'all';
-        this.state.lossSortField = kind === 'waste' ? 'total' : 'duration_min';
-        this.state.lossSortDir = 'desc';
+        this.state.lossRelated = {};
         try {
             const result = await meshRpc("/mes/kiosk/loss_breakdown", {
                 workcenter_id: this.state.workcenterId,
@@ -570,6 +606,7 @@ export class KioskAction extends Component {
             });
             if (result.ok) {
                 this.state.lossItems = result.items || [];
+                this.state.lossRelated = result.related || {};
             } else {
                 this.notification.add(result.error || "Failed to load", { type: "warning" });
             }
@@ -585,74 +622,11 @@ export class KioskAction extends Component {
         }
         this.state.lossModal = null;
         this.state.lossItems = [];
+        this.state.lossRelated = {};
     }
 
     clearForceCount() {
         this.state.forceCountId = false;
-    }
-
-    selectLossTab(tab) {
-        this.state.lossActiveTab = tab;
-    }
-
-    sortLossBy(field) {
-        if (this.state.lossSortField === field) {
-            this.state.lossSortDir = this.state.lossSortDir === 'asc' ? 'desc' : 'asc';
-        } else {
-            this.state.lossSortField = field;
-            this.state.lossSortDir = 'desc';
-        }
-    }
-
-    get lossWheelTabs() {
-        if (this.state.lossModal !== 'waste') return [];
-        const wheels = new Set();
-        for (const it of this.state.lossItems) {
-            if (it.wheel) wheels.add(it.wheel);
-        }
-        return Array.from(wheels).sort((a, b) => a - b);
-    }
-
-    get lossWheelTotals() {
-        const totals = {};
-        if (this.state.lossModal !== 'waste') return totals;
-        for (const it of this.state.lossItems) {
-            if (!it.wheel) continue;
-            if (!it.module) {
-                totals[it.wheel] = (totals[it.wheel] || 0) + (it.total || 0);
-            }
-        }
-        for (const w of this.lossWheelTabs) {
-            if (totals[w] !== undefined) continue;
-            let s = 0;
-            for (const it of this.state.lossItems) {
-                if (it.wheel === w && it.module) s += it.total || 0;
-            }
-            totals[w] = s;
-        }
-        return totals;
-    }
-
-    get visibleLossItems() {
-        let items = this.state.lossItems.slice();
-        if (this.state.lossModal === 'waste') {
-            if (this.state.lossActiveTab === 'no_wheel') {
-                items = items.filter(it => !it.wheel);
-            } else if (this.state.lossActiveTab !== 'all') {
-                const w = parseInt(this.state.lossActiveTab.replace('wheel_', ''));
-                items = items.filter(it => it.wheel === w && it.module);
-            }
-        }
-        const field = this.state.lossSortField;
-        const dir = this.state.lossSortDir === 'asc' ? 1 : -1;
-        if (field) {
-            items.sort((a, b) => {
-                const va = a[field], vb = b[field];
-                if (typeof va === 'string') return va.localeCompare(vb) * dir;
-                return ((va || 0) - (vb || 0)) * dir;
-            });
-        }
-        return items;
     }
 
     async selectTopRejection() {
@@ -1233,7 +1207,6 @@ export class KioskAction extends Component {
         this.state.loginBusy = true;
         const err = await this.onCredentialsLogin({
             pin: this.state.pinField,
-            role: this.state.modalContext.targetRole || null,
         });
         this.state.loginBusy = false;
         if (err) this.state.loginError = err;
@@ -1401,7 +1374,6 @@ export class KioskAction extends Component {
                 login: payload.login,
                 pin: payload.pin,
                 fob_uid: payload.fob_uid,
-                force_role: payload.role || null,
             });
             if (!result.ok) {
                 const msg = result.error || _t("Login failed.");

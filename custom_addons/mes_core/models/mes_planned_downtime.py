@@ -6,6 +6,8 @@ import logging
 
 from odoo.exceptions import UserError, ValidationError
 
+from .mes_downtime_pattern import weekly_pattern, weekly_occurrences, interval_difference
+
 _logger = logging.getLogger(__name__)
 
 WEEKDAY_SELECTION = [
@@ -21,7 +23,15 @@ WEEKDAY_SELECTION = [
 DAY_END_OF_DAY = 24.0
 PM_OPEN_DAYS = 30
 PM_EXTEND_BEFORE_DAYS = 7
+PM_ORIGINS = ('kiosk', 'workcenter', 'dashboard')
+PM_SYNC_KEY = 'mes_pm_times_synced'
 MANAGER_GROUP = 'mes_core.group_mes_manager'
+SLOT_HORIZON_DAYS = 14
+LOOKBACK = timedelta(days=8)
+NO_SYNC_KEY = 'mes_downtime_no_sync'
+HISTORY_KEY = 'mes_downtime_history_edit'
+DEFINITION_FIELDS = {'weekly_line_ids', 'machine_ids', 'active_from', 'rule_type', 'date_start', 'date_end'}
+BOUND_FIELDS = {'active_until', 'active'}
 
 
 class MesPlannedDowntime(models.Model):
@@ -49,9 +59,15 @@ class MesPlannedDowntime(models.Model):
         help="Started from the work center list or the supervisor dashboard: it lasts until someone "
              "stops it or an operator logs in on the machine.")
     started_by = fields.Char(string='Started By', readonly=True)
-    started_at = fields.Datetime(string='Started At', readonly=True)
+    started_at = fields.Datetime(
+        string='Started At',
+        help="Start of this PM. Changing it moves the start of the downtime.")
     finished_by = fields.Char(string='Stopped By', readonly=True)
-    finished_at = fields.Datetime(string='Stopped At', readonly=True)
+    finished_at = fields.Datetime(
+        string='Stopped At',
+        help="End of this PM. Set it to end the downtime at that moment; clear it to let the PM run "
+             "until someone stops it.")
+    pm_runs_until = fields.Datetime(related='date_end', string='Runs Until', readonly=True)
     closed_early = fields.Boolean(
         string='Closed Before Shift End', default=False,
         help="Set when a technician finished the kiosk downtime manually, so that it "
@@ -60,18 +76,248 @@ class MesPlannedDowntime(models.Model):
     date_start = fields.Datetime(string='Start')
     date_end = fields.Datetime(string='End')
 
-    valid_from = fields.Date(string='Active From')
-    valid_to = fields.Date(string='Active Until')
+    active_from = fields.Datetime(
+        string='Active From',
+        help="The schedule starts working at this moment. Empty means it has always worked.")
+    active_until = fields.Datetime(
+        string='Active Until',
+        help="The schedule stops working at this moment. Empty means it has no end.")
+    predecessor_id = fields.Many2one('mes.planned.downtime', string='Replaces', readonly=True,
+                                     ondelete='set null',
+                                     help="The schedule this one continues after a change.")
 
     weekly_line_ids = fields.One2many(
         'mes.planned.downtime.line', 'rule_id', string='Weekly Intervals')
+    exception_ids = fields.One2many('mes.planned.downtime.exception', 'rule_id',
+                                    string='Changed Occurrences')
+    slot_count = fields.Integer(compute='_compute_slot_count', string='Occurrences')
+
+    def _compute_slot_count(self):
+        groups = self.env['mes.flat.downtime'].sudo().read_group(
+            [('rule_id', 'in', self.ids)], ['rule_id'], ['rule_id'])
+        counts = {group['rule_id'][0]: group['rule_id_count'] for group in groups}
+        for rule in self:
+            rule.slot_count = counts.get(rule.id, 0)
+
+    def action_open_slots(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("Occurrences: %s", self.name),
+            'res_model': 'mes.flat.downtime',
+            'view_mode': 'tree',
+            'search_view_id': [self.env.ref('mes_core.view_mes_flat_downtime_search').id],
+            'domain': [('rule_id', '=', self.id)],
+            'context': {'create': False},
+        }
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('event_id'):
                 vals['event_id'] = self._default_downtime_event_id()
-        return super().create(vals_list)
+        rules = super().create(vals_list)
+        if not self.env.context.get(NO_SYNC_KEY):
+            rules.filtered(lambda rule: rule.origin == 'manual')._sync_slots()
+        return rules
+
+    def write(self, vals):
+        pm_times = not self.env.context.get(PM_SYNC_KEY) and bool({'started_at', 'finished_at'} & set(vals))
+        stopped_before = {rule.id: bool(rule.finished_at) for rule in self} if pm_times else {}
+        bounds_before = {rule.id: rule.active_until for rule in self}
+        if 'active' in vals and 'active_until' not in vals:
+            self._bound_on_archive(bool(vals['active']))
+        result = super().write(vals)
+        if pm_times:
+            pm_rules = self.filtered(lambda rule: rule.origin in PM_ORIGINS and rule.rule_type == 'one_time')
+            pm_rules.with_context(**{PM_SYNC_KEY: True})._apply_pm_times(stopped_before)
+        if self.env.context.get(NO_SYNC_KEY) or self.env.context.get(PM_SYNC_KEY):
+            return result
+        changed = set(vals)
+        if changed & DEFINITION_FIELDS or vals.get('active'):
+            self._sync_slots()
+        elif changed & BOUND_FIELDS:
+            now = fields.Datetime.now()
+            for rule in self:
+                moments = [moment for moment in (bounds_before.get(rule.id), rule.active_until) if moment]
+                rule._sync_slots(definition=False, from_utc=min(moments + [now]) - LOOKBACK)
+        return result
+
+    def _bound_on_archive(self, activating):
+        now = fields.Datetime.now().replace(microsecond=0)
+        weekly = self.filtered(lambda rule: rule.rule_type == 'weekly' and rule.active != activating)
+        if activating:
+            stopped = weekly.filtered(lambda rule: rule.active_until and rule.active_until <= now)
+            stopped.with_context(**{NO_SYNC_KEY: True}).write({'active_until': False})
+        else:
+            running = weekly.filtered(lambda rule: (not rule.active_until or rule.active_until > now)
+                                      and (not rule.active_from or rule.active_from < now))
+            running.with_context(**{NO_SYNC_KEY: True}).write({'active_until': now})
+
+    def unlink(self):
+        Flat = self.env['mes.flat.downtime'].sudo()
+        if not self.env.context.get(HISTORY_KEY) and Flat.search_count([
+                ('rule_id', 'in', self.ids), ('start_time', '<', fields.Datetime.now())]):
+            raise UserError(_("This planned downtime already has occurrences in the past. Archive it instead, "
+                              "or delete single occurrences in the planned downtime calendar."))
+        Flat.search([('rule_id', 'in', self.ids)]).unlink()
+        return super().unlink()
+
+    @api.model
+    def _schedule_tz(self):
+        return pytz.timezone(self.env.company.tz or self.env.context.get('tz') or self.env.user.tz or 'UTC')
+
+    @api.model
+    def _to_utc(self, local_moment):
+        return self._schedule_tz().localize(local_moment, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
+
+    @api.model
+    def _to_local(self, moment_utc):
+        return pytz.utc.localize(moment_utc).astimezone(self._schedule_tz()).replace(tzinfo=None)
+
+    @api.model
+    def _slot_horizon_utc(self, days_ahead=SLOT_HORIZON_DAYS):
+        today = self._to_local(fields.Datetime.now()).date()
+        return self._to_utc(datetime.combine(today + timedelta(days=days_ahead + 1), time(0, 0)))
+
+    def _weekly_pattern(self):
+        self.ensure_one()
+        return weekly_pattern([(line.weekday, line.hour_from, line.hour_to) for line in self.weekly_line_ids])
+
+    def _effective_until(self):
+        self.ensure_one()
+        if self.active:
+            return self.active_until or None
+        if not self.active_until:
+            return False
+        return min(self.active_until, fields.Datetime.now())
+
+    def _weekly_occurrences(self, start_utc, end_utc):
+        self.ensure_one()
+        pattern = self._weekly_pattern()
+        until = self._effective_until()
+        if not pattern or until is False:
+            return []
+        occurrences = []
+        for local_start, local_end, _offset in weekly_occurrences(
+                pattern, self._to_local(start_utc).date(), self._to_local(end_utc).date()):
+            occurrence_start, occurrence_end = self._to_utc(local_start), self._to_utc(local_end)
+            if self.active_from:
+                occurrence_start = max(occurrence_start, self.active_from)
+            if until:
+                occurrence_end = min(occurrence_end, until)
+            if occurrence_start < occurrence_end and start_utc <= occurrence_start < end_utc:
+                occurrences.append((occurrence_start, occurrence_end))
+        return occurrences
+
+    def _weekly_wanted(self, start_utc, end_utc):
+        self.ensure_one()
+        exceptions = {(exception.machine_id.id, exception.original_start): exception
+                      for exception in self.exception_ids}
+        wanted = []
+        for occurrence_start, occurrence_end in self._weekly_occurrences(start_utc, end_utc):
+            for machine in self.machine_ids:
+                exception = exceptions.get((machine.id, occurrence_start))
+                if exception and exception.action == 'cancel':
+                    continue
+                moved = exception and exception.action == 'move'
+                wanted.append({
+                    'machine_id': machine.id,
+                    'rule_id': self.id,
+                    'start_time': exception.new_start if moved else occurrence_start,
+                    'end_time': exception.new_end if moved else occurrence_end,
+                    'occurrence_start': occurrence_start,
+                })
+        return wanted
+
+    @api.model
+    def _clipped_at(self, slots, moment):
+        return [{
+            'machine_id': slot.machine_id.id,
+            'rule_id': slot.rule_id.id,
+            'start_time': slot.start_time,
+            'end_time': min(slot.end_time, moment),
+            'occurrence_start': slot.occurrence_start or slot.start_time,
+        } for slot in slots if slot.start_time < moment]
+
+    @api.model
+    def _apply_slot_diff(self, existing, wanted):
+        wanted = [item for item in wanted if item['end_time'] > item['start_time']]
+        exact = {}
+        for slot in existing:
+            exact.setdefault((slot.machine_id.id, slot.start_time, slot.end_time,
+                              slot.occurrence_start or slot.start_time), []).append(slot)
+        kept = set()
+        unmatched = []
+        for item in wanted:
+            candidates = exact.get((item['machine_id'], item['start_time'], item['end_time'], item['occurrence_start']))
+            if candidates:
+                kept.add(candidates.pop().id)
+            else:
+                unmatched.append(item)
+        spare = {}
+        for slot in existing.filtered(lambda slot: slot.id not in kept):
+            spare.setdefault((slot.machine_id.id, slot.occurrence_start or slot.start_time), []).append(slot)
+        to_create = []
+        for item in unmatched:
+            candidates = spare.get((item['machine_id'], item['occurrence_start']))
+            if not candidates:
+                to_create.append(item)
+                continue
+            slot = candidates.pop()
+            kept.add(slot.id)
+            slot.write({'start_time': item['start_time'], 'end_time': item['end_time'],
+                        'occurrence_start': item['occurrence_start'], 'rule_id': item['rule_id']})
+        existing.filtered(lambda slot: slot.id not in kept).unlink()
+        if to_create:
+            self.env['mes.flat.downtime'].sudo().create(to_create)
+
+    def _weekly_existing(self, start_utc, end_utc):
+        self.ensure_one()
+        return self.env['mes.flat.downtime'].sudo().search([
+            ('rule_id', '=', self.id),
+            '|',
+            '&', ('occurrence_start', '>=', start_utc), ('occurrence_start', '<', end_utc),
+            '&', '&', ('occurrence_start', '=', False), ('start_time', '>=', start_utc), ('start_time', '<', end_utc),
+        ])
+
+    def _sync_slots(self, definition=True, from_utc=None, until_utc=None):
+        now = fields.Datetime.now().replace(microsecond=0)
+        Flat = self.env['mes.flat.downtime'].sudo()
+        for rule in self:
+            if rule.rule_type == 'one_time':
+                existing = Flat.search([('rule_id', '=', rule.id)])
+                wanted = rule._one_time_wanted() if rule.active else self._clipped_at(existing, now)
+            else:
+                start = from_utc or (now if definition else now - LOOKBACK)
+                end = until_utc or self._slot_horizon_utc()
+                existing = rule._weekly_existing(start, end)
+                wanted = rule._weekly_wanted(start, end)
+            self._apply_slot_diff(existing, wanted)
+
+    def _apply_pm_times(self, stopped_before):
+        now_utc = fields.Datetime.now().replace(microsecond=0)
+        for rule in self:
+            start = rule.started_at or rule.date_start
+            values = {'started_at': start, 'date_start': start}
+            if rule.finished_at:
+                if rule.finished_at <= start:
+                    raise ValidationError(_("PM '%s' must stop after it starts.", rule.name))
+                values.update({
+                    'date_end': rule.finished_at,
+                    'open_ended': False,
+                    'closed_early': True,
+                    'finished_by': rule.finished_by or self.env.user.name,
+                })
+            elif stopped_before.get(rule.id):
+                values.update({
+                    'date_end': max(now_utc, start) + timedelta(days=PM_OPEN_DAYS),
+                    'open_ended': True,
+                    'closed_early': False,
+                    'finished_by': False,
+                })
+            rule.write(values)
+            rule._sync_slots()
 
     @api.model
     def _default_downtime_event_id(self):
@@ -84,7 +330,7 @@ class MesPlannedDowntime(models.Model):
         self.filtered(lambda r: not r.event_id).write({'event_id': default_event})
         return True
 
-    @api.constrains('rule_type', 'date_start', 'date_end', 'weekly_line_ids')
+    @api.constrains('rule_type', 'date_start', 'date_end', 'weekly_line_ids', 'active_from', 'active_until')
     def _check_rule_definition(self):
         for rule in self:
             if rule.rule_type == 'one_time':
@@ -94,42 +340,24 @@ class MesPlannedDowntime(models.Model):
                     raise ValidationError("The end must be later than the start.")
             elif not rule.weekly_line_ids:
                 raise ValidationError("A weekly rule needs at least one interval.")
+            if rule.active_from and rule.active_until and rule.active_until <= rule.active_from:
+                raise ValidationError(_("'%s' must stop working after it starts.", rule.name))
 
     @api.model
-    def generate_flat_schedule_for_week(self, days_ahead=14):
+    def generate_flat_schedule_for_week(self, days_ahead=SLOT_HORIZON_DAYS):
         if isinstance(days_ahead, (list, tuple)) or not isinstance(days_ahead, int):
-            days_ahead = 14
-
-        flat_model = self.env['mes.flat.downtime']
-        now_utc = datetime.utcnow()
-
-        schedule_tz = (self.env.company.tz or self.env.context.get('tz')
-                       or self.env.user.tz or 'UTC')
-        tz = pytz.timezone(schedule_tz)
-
-        local_now = pytz.utc.localize(now_utc).astimezone(tz)
-        start_date = local_now.date() - timedelta(days=1)
-        end_date = local_now.date() + timedelta(days=days_ahead)
-
-        vals_list = []
-        rules = self if self else self.search([('active', '=', True)])
-
+            days_ahead = SLOT_HORIZON_DAYS
+        now = fields.Datetime.now().replace(microsecond=0)
+        horizon = self._slot_horizon_utc(days_ahead)
+        rules = self if self else self.search([
+            ('rule_type', '=', 'weekly'),
+            '|', ('active_until', '=', False), ('active_until', '>', now),
+        ])
         for rule in rules:
             if rule.rule_type == 'one_time':
-                flat_model.search([('rule_id', '=', rule.id)]).unlink()
-                vals_list.extend(rule._build_one_time_slots())
+                rule._sync_slots()
             else:
-                window_start_utc = tz.localize(
-                    datetime.combine(start_date, time(0, 0))
-                ).astimezone(pytz.utc).replace(tzinfo=None)
-                flat_model.search([
-                    ('rule_id', '=', rule.id),
-                    ('end_time', '>', window_start_utc),
-                ]).unlink()
-                vals_list.extend(rule._build_weekly_slots(tz, start_date, end_date))
-
-        if vals_list:
-            flat_model.create(vals_list)
+                rule._sync_slots(from_utc=now, until_utc=horizon)
 
     @api.model
     def _active_pm_slots(self, workcenter):
@@ -151,7 +379,7 @@ class MesPlannedDowntime(models.Model):
             if len(rule.machine_ids) > 1:
                 rule = self._detach_machine(slot)
             slot.write({'end_time': end})
-            rule.write({
+            rule.with_context(**{PM_SYNC_KEY: True}).write({
                 'date_end': end,
                 'closed_early': True,
                 'open_ended': False,
@@ -162,14 +390,14 @@ class MesPlannedDowntime(models.Model):
 
     @api.model
     def _detach_machine(self, slot):
-        shared = slot.rule_id.sudo()
+        shared = slot.rule_id.sudo().with_context(**{NO_SYNC_KEY: True})
         own = shared.copy({
             'name': f"{shared.name} ({slot.machine_id.name})",
             'machine_ids': [(6, 0, [slot.machine_id.id])],
         })
         shared.write({'machine_ids': [(3, slot.machine_id.id)]})
         slot.write({'rule_id': own.id})
-        return own
+        return own.with_context(**{NO_SYNC_KEY: False})
 
     @api.model
     def start_workcenter_pm(self, workcenter, user, origin='workcenter'):
@@ -256,8 +484,8 @@ class MesPlannedDowntime(models.Model):
         if not existing:
             return False
         existing.write({'end_time': shift_end_utc})
-        existing.rule_id.sudo().write({'date_end': shift_end_utc, 'closed_early': False,
-                                       'finished_by': False, 'finished_at': False})
+        existing.rule_id.sudo().with_context(**{PM_SYNC_KEY: True}).write({
+            'date_end': shift_end_utc, 'closed_early': False, 'finished_by': False, 'finished_at': False})
         _logger.info("Kiosk downtime %s extended to the end of the shift for %s",
                      existing.id, workcenter.name)
         return existing
@@ -362,7 +590,7 @@ class MesPlannedDowntime(models.Model):
             })
             _logger.info("Kiosk downtime rolled over into the new shift for %s", workcenter.name)
 
-    def _build_one_time_slots(self):
+    def _one_time_wanted(self):
         self.ensure_one()
         if not self.date_start or not self.date_end:
             return []
@@ -371,31 +599,8 @@ class MesPlannedDowntime(models.Model):
             'rule_id': self.id,
             'start_time': self.date_start,
             'end_time': self.date_end,
+            'occurrence_start': self.date_start,
         } for machine in self.machine_ids]
-
-    def _build_weekly_slots(self, tz, start_date, end_date):
-        self.ensure_one()
-        slots = []
-        for offset in range((end_date - start_date).days + 1):
-            target_date = start_date + timedelta(days=offset)
-            if self.valid_from and target_date < self.valid_from:
-                continue
-            if self.valid_to and target_date > self.valid_to:
-                continue
-
-            for line in self.weekly_line_ids:
-                if int(line.weekday) != target_date.weekday():
-                    continue
-                local_start, local_end = line._local_bounds(target_date)
-                utc_start = tz.localize(local_start).astimezone(pytz.utc).replace(tzinfo=None)
-                utc_end = tz.localize(local_end).astimezone(pytz.utc).replace(tzinfo=None)
-                slots.extend({
-                    'machine_id': machine.id,
-                    'rule_id': self.id,
-                    'start_time': utc_start,
-                    'end_time': utc_end,
-                } for machine in self.machine_ids)
-        return slots
 
 
 class MesPlannedDowntimeLine(models.Model):
@@ -436,6 +641,30 @@ class MesPlannedDowntimeLine(models.Model):
         return time(min(hours, 23), minutes)
 
 
+class MesPlannedDowntimeException(models.Model):
+    _name = 'mes.planned.downtime.exception'
+    _description = 'Changed Planned Downtime Occurrence'
+    _order = 'original_start desc'
+
+    rule_id = fields.Many2one('mes.planned.downtime', string='Schedule', required=True, ondelete='cascade',
+                              index=True)
+    machine_id = fields.Many2one('mrp.workcenter', string='Machine', required=True, ondelete='cascade',
+                                 index=True)
+    original_start = fields.Datetime(string='Planned Start', required=True, index=True)
+    original_end = fields.Datetime(string='Planned End')
+    action = fields.Selection([
+        ('move', 'Moved'),
+        ('cancel', 'Cancelled'),
+    ], string='Change', required=True, default='move')
+    new_start = fields.Datetime(string='New Start')
+    new_end = fields.Datetime(string='New End')
+
+    _sql_constraints = [
+        ('occurrence_uniq', 'unique(rule_id, machine_id, original_start)',
+         'An occurrence can only be changed once per machine.'),
+    ]
+
+
 class MesFlatDowntime(models.Model):
     _name = 'mes.flat.downtime'
     _description = 'Generated Downtime Schedule'
@@ -444,8 +673,11 @@ class MesFlatDowntime(models.Model):
     machine_id = fields.Many2one('mrp.workcenter', required=True, ondelete='cascade', string='Workcenter')
     rule_id = fields.Many2one('mes.planned.downtime', required=True, ondelete='cascade', string='Downtime Rule')
     event_id = fields.Many2one('mes.event', related='rule_id.event_id', store=True, string='Downtime Event')
-    start_time = fields.Datetime(required=True)
-    end_time = fields.Datetime(required=True)
+    kind = fields.Selection(related='rule_id.rule_type', store=True, string='Kind', index=True)
+    start_time = fields.Datetime(required=True, index=True)
+    end_time = fields.Datetime(required=True, index=True)
+    occurrence_start = fields.Datetime(string='Planned Start', index=True,
+                                       help="Start of the occurrence as the schedule planned it.")
 
     duration = fields.Float(compute='_compute_duration', string='Duration (Hours)')
 
@@ -458,23 +690,44 @@ class MesFlatDowntime(models.Model):
             else:
                 rec.duration = 0.0
 
-    def action_delete_from_wizard(self):
-        wizard_id = self.env.context.get('active_id')
-        wizard_model = self.env.context.get('active_model')
-        
+    @api.model
+    def _queue_past_changes(self, changes):
+        now = fields.Datetime.now()
+        Report = self.env['mes.machine.performance'].sudo()
+        for workcenter, start, end in changes:
+            if workcenter and start and end and start < now:
+                Report._queue_recount(workcenter, start, min(end, now))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('occurrence_start') and vals.get('start_time'):
+                vals['occurrence_start'] = vals['start_time']
+        records = super().create(vals_list)
+        records._queue_past_changes([(rec.machine_id, rec.start_time, rec.end_time) for rec in records])
+        return records
+
+    def write(self, vals):
+        if not {'start_time', 'end_time', 'machine_id'} & set(vals):
+            return super().write(vals)
+        before = {rec.id: (rec.machine_id, rec.start_time, rec.end_time) for rec in self}
+        result = super().write(vals)
+        changes = []
         for rec in self:
-            rec.unlink()
-            
-        if wizard_id and wizard_model:
-            return {
-                'type': 'ir.actions.act_window',
-                'res_model': wizard_model,
-                'res_id': wizard_id,
-                'view_mode': 'form',
-                'target': 'new',
-            }
-            
-        return {'type': 'ir.actions.client', 'tag': 'reload'}
+            old_machine, old_start, old_end = before[rec.id]
+            if old_machine != rec.machine_id:
+                changes += [(old_machine, old_start, old_end), (rec.machine_id, rec.start_time, rec.end_time)]
+            else:
+                changes += [(rec.machine_id, start, end) for start, end in
+                            interval_difference((old_start, old_end), (rec.start_time, rec.end_time))]
+        self._queue_past_changes(changes)
+        return result
+
+    def unlink(self):
+        changes = [(rec.machine_id, rec.start_time, rec.end_time) for rec in self]
+        result = super().unlink()
+        self._queue_past_changes(changes)
+        return result
 
 
 class MrpWorkcenter(models.Model):

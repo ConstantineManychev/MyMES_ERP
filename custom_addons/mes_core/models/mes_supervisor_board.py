@@ -4,7 +4,6 @@ from odoo.exceptions import AccessError, UserError
 MANAGER_GROUP = 'mes_core.group_mes_manager'
 REFRESH_PARAM = 'mes_core.dashboard_refresh_interval'
 REFRESH_BOUNDS = (10, 60)
-CLOSED_HELP_STATES = ('help_completed', 'help_rejected', 'cancel')
 UNACCEPTED_HELP_STATES = ('help_open', 'help_reopened')
 TECH_ON_SITE = ('assigned',)
 TECH_WAITING = ('new', 'on_hold')
@@ -71,9 +70,11 @@ class MesSupervisorBoard(models.AbstractModel):
         self._check_manager()
         machines = self._machines()
         helps = self._open_helps(machines)
+        processes = self.env['mes.board.process']._board_values(machines)
         param = self.env['ir.config_parameter'].sudo().get_param(REFRESH_PARAM)
         return {
-            'machines': [self._card(machine, helps.get(machine.id, [])) for machine in machines],
+            'machines': [self._card(machine, helps.get(machine.id, []),
+                                    processes.get(machine.machine_settings_id.id, [])) for machine in machines],
             'can_toggle_pm': True,
             'refresh_sec': refresh_seconds(param),
         }
@@ -100,7 +101,7 @@ class MesSupervisorBoard(models.AbstractModel):
             ('machine_id', 'in', machines.ids),
             ('task_type', '=', 'kiosk_help'),
             ('parent_id', '=', False),
-            ('state', 'not in', list(CLOSED_HELP_STATES)),
+            ('state', 'not in', list(self.env['mes.task']._HELP_REQUEST_INACTIVE_STATES)),
         ], order='id desc')
         grouped = {}
         for task in tasks:
@@ -108,10 +109,7 @@ class MesSupervisorBoard(models.AbstractModel):
         return grouped
 
     def _cycle_subtasks(self, task):
-        subtasks = task.child_ids.sorted('id', reverse=True)
-        if task.reopened_at:
-            subtasks = subtasks.filtered(lambda sub: sub.create_date and sub.create_date >= task.reopened_at)
-        return subtasks
+        return task._current_cycle_subtasks()[::-1]
 
     def _help_info(self, machine, tasks):
         badges = []
@@ -160,7 +158,7 @@ class MesSupervisorBoard(models.AbstractModel):
             'job_title': session.employee_id.job_title or '',
         } for session in machine._active_kiosk_sessions()]
 
-    def _card(self, machine, tasks):
+    def _card(self, machine, tasks, processes=None):
         return {
             'id': machine.id,
             'name': machine.name,
@@ -181,6 +179,7 @@ class MesSupervisorBoard(models.AbstractModel):
             'pm_title': self._pm_title(machine) if machine.pm_active else '',
             'help': self._help_info(machine, tasks),
             'sessions': self._sessions(machine),
+            'processes': processes or [],
             'badges': [{
                 'key': badge.get('key') or '',
                 'title': badge.get('title') or '',

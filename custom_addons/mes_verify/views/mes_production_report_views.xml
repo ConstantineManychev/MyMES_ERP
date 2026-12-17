@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_production_qc_verify_form" model="ir.ui.view">
+        <field name="name">mes.production.qc.verify.form</field>
+        <field name="model">mes.production.qc</field>
+        <field name="arch" type="xml">
+            <form string="QC Check">
+                <header>
+                    <button name="action_verify_load_details" type="object" string="Load Defects From Verify"
+                            icon="fa-refresh" invisible="not outer_id" groups="mes_core.group_mes_manager"/>
+                    <field name="details_state" widget="statusbar" invisible="not outer_id"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not details_error">
+                        <field name="details_error"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="outer_serial"/>
+                            <field name="shipper_id"/>
+                            <field name="check_time" readonly="outer_id"/>
+                            <field name="check_time_is_receipt" invisible="not outer_id"/>
+                            <field name="form_time" invisible="not outer_id"/>
+                        </group>
+                        <group>
+                            <field name="verify_status"/>
+                            <field name="form_status" invisible="not outer_id"/>
+                            <field name="verify_operator" invisible="not outer_id"/>
+                            <field name="checked_by" invisible="outer_id"/>
+                            <field name="result" invisible="outer_id"/>
+                            <field name="total_found"/>
+                            <field name="total_rejected"/>
+                            <field name="outer_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <separator string="Defects Found"/>
+                    <field name="defect_ids">
+                        <tree editable="bottom" decoration-danger="rejected &gt; 0">
+                            <field name="defect_id"/>
+                            <field name="verify_code" optional="show"/>
+                            <field name="severity" optional="show"/>
+                            <field name="found"/>
+                            <field name="rejected"/>
+                            <field name="qty" optional="hide"/>
+                            <field name="comment" optional="show"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_production_report_form_verify" model="ir.ui.view">
+        <field name="name">mes.production.report.form.verify</field>
+        <field name="model">mes.production.report</field>
+        <field name="inherit_id" ref="mes_core.view_mes_production_report_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_verify_snapshot" type="object" string="Read Job From Verify"
+                        icon="fa-refresh" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <button name="action_verify_reconciliation" type="object" string="Read Reconciliation"
+                        icon="fa-check-square-o" invisible="not verify_job_id or reconciled_at" groups="mes_verify.group_mes_verify"/>
+                <button name="action_verify_restore_product" type="object" string="Use Verify Product"
+                        icon="fa-undo" invisible="product_origin != 'manual'" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_state" widget="statusbar" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <field name="verify_job_id" invisible="1"/>
+                <field name="product_origin" invisible="1"/>
+                <field name="reconciled_at" invisible="1"/>
+                <field name="verify_error" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not verify_error" groups="mes_verify.group_mes_verify">
+                    <field name="verify_error" readonly="1"/>
+                </div>
+                <div class="o_row mb-2" invisible="not verify_job_id" groups="mes_verify.group_mes_verify">
+                    <span class="badge text-bg-info" invisible="product_origin != 'verify'">Product from VerifySystem</span>
+                    <span class="badge text-bg-warning" invisible="product_origin != 'manual'">Product changed by a manager</span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="verify_product_name" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="cones_per_outer" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="consumer_pack" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="shipper_product_name" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="product_origin" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='job_number']" position="after">
+                <field name="batch" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="order_number" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_line_id" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='start_time']" position="after">
+                <field name="start_from_scan" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='end_time']" position="after">
+                <field name="end_source" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="reconciled_by" invisible="not reconciled_at" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_synced_at" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="shift_from_verify" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="shipper_count" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="outer_count" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_count" invisible="not verify_job_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group string="Packing Against Plan" invisible="not verify_job_id" groups="mes_verify.group_mes_verify">
+                    <group>
+                        <field name="verify_planned_outers"/>
+                        <field name="verify_units_per_outer"/>
+                        <field name="verify_outers_per_shipper"/>
+                        <field name="planned_cones"/>
+                        <field name="packed_cones"/>
+                        <field name="remaining_cones"/>
+                    </group>
+                    <group>
+                        <field name="verify_total_rejects"/>
+                        <field name="qc_rejected_total"/>
+                        <field name="verify_total_found"/>
+                        <field name="verify_qc_form" groups="mes_core.group_mes_administrator"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/tree/field[@name='name']" position="before">
+                <field name="number" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/tree/field[@name='qty']" position="after">
+                <field name="scanned_at" groups="mes_verify.group_mes_verify"/>
+                <field name="scanned_at_is_receipt" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="outer_count" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_outer_count" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_missing" optional="hide" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/group" position="inside">
+                <field name="from_verify" invisible="1"/>
+                <field name="number" groups="mes_verify.group_mes_verify"/>
+                <field name="scanned_at" groups="mes_verify.group_mes_verify"/>
+                <field name="scanned_at_is_receipt" groups="mes_verify.group_mes_verify"/>
+                <field name="outer_count" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_outer_count" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_missing" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/group/field[@name='name']" position="attributes">
+                <attribute name="readonly">from_verify</attribute>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/group/field[@name='qty']" position="attributes">
+                <attribute name="readonly">from_verify</attribute>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/field[@name='outer_ids']/tree" position="attributes">
+                <attribute name="decoration-warning">qc_id</attribute>
+                <attribute name="decoration-bf">qc_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/field[@name='outer_ids']/tree/field[@name='name']" position="attributes">
+                <attribute name="readonly">from_verify</attribute>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form/field[@name='outer_ids']/tree/field[@name='qty']" position="after">
+                <field name="from_verify" column_invisible="1"/>
+                <field name="qc_id" column_invisible="1"/>
+                <field name="scanned_at" groups="mes_verify.group_mes_verify"/>
+                <field name="has_qc" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_status" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_time" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_found" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_rejected" groups="mes_verify.group_mes_verify"/>
+                <field name="qc_details_state" optional="show" groups="mes_verify.group_mes_verify"/>
+                <button name="action_open_qc" type="object" icon="fa-search" title="QC Check"
+                        invisible="not qc_id" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='shipper_ids']/form" position="inside">
+                <separator string="Verify Row" groups="mes_verify.group_mes_verify"/>
+                <field name="raw_data" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//page[field[@name='shipper_ids']]" position="after">
+                <page string="All Outers" name="verify_outers" invisible="not verify_job_id" groups="mes_verify.group_mes_verify">
+                    <field name="outer_all_ids" readonly="1">
+                        <tree decoration-warning="qc_id" decoration-bf="qc_id" decoration-muted="verify_missing">
+                            <field name="name"/>
+                            <field name="shipper_id"/>
+                            <field name="scanned_at"/>
+                            <field name="scanned_at_is_receipt" optional="hide"/>
+                            <field name="has_qc"/>
+                            <field name="qc_status"/>
+                            <field name="qc_time"/>
+                            <field name="qc_found"/>
+                            <field name="qc_rejected"/>
+                            <field name="qc_details_state" optional="show"/>
+                            <field name="verify_missing" optional="hide"/>
+                            <field name="qc_id" column_invisible="1"/>
+                            <button name="action_open_qc" type="object" icon="fa-search" title="QC Check"
+                                    invisible="not qc_id"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='qc_ids']/tree/field[@name='check_time']" position="after">
+                <field name="outer_serial" groups="mes_verify.group_mes_verify"/>
+                <field name="shipper_id" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_status" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_operator" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="total_found" groups="mes_verify.group_mes_verify"/>
+                <field name="total_rejected" groups="mes_verify.group_mes_verify"/>
+                <field name="details_state" optional="show" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='qc_ids']/form/group" position="inside">
+                <field name="outer_id" invisible="1"/>
+                <field name="outer_serial" groups="mes_verify.group_mes_verify"/>
+                <field name="shipper_id" groups="mes_verify.group_mes_verify"/>
+                <field name="form_time" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_status" groups="mes_verify.group_mes_verify"/>
+                <field name="form_status" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_operator" groups="mes_verify.group_mes_verify"/>
+                <field name="total_found" groups="mes_verify.group_mes_verify"/>
+                <field name="total_rejected" groups="mes_verify.group_mes_verify"/>
+                <field name="details_state" groups="mes_verify.group_mes_verify"/>
+                <field name="details_error" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+            <xpath expr="//field[@name='qc_ids']/form/group/field[@name='check_time']" position="attributes">
+                <attribute name="readonly">outer_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qc_ids']/form/field[@name='defect_ids']/tree/field[@name='defect_id']" position="after">
+                <field name="verify_code" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="severity" optional="show"/>
+                <field name="found" groups="mes_verify.group_mes_verify"/>
+                <field name="rejected" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_production_report_tree_verify" model="ir.ui.view">
+        <field name="name">mes.production.report.tree.verify</field>
+        <field name="model">mes.production.report</field>
+        <field name="inherit_id" ref="mes_core.view_mes_production_report_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="product_origin" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="batch" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="order_number" optional="hide" groups="mes_verify.group_mes_verify"/>
+                <field name="start_time" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="end_time" optional="hide" groups="mes_verify.group_mes_verify"/>
+                <field name="verify_state" optional="show" widget="badge" groups="mes_verify.group_mes_verify"
+                       decoration-info="verify_state == 'open'" decoration-warning="verify_state == 'closing'"/>
+                <field name="verify_synced_at" optional="hide" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_production_report_search_verify" model="ir.ui.view">
+        <field name="name">mes.production.report.search.verify</field>
+        <field name="model">mes.production.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="batch" groups="mes_verify.group_mes_verify"/>
+                <field name="machine_id"/>
+                <field name="product_id"/>
+                <field name="verify_product_name" groups="mes_verify.group_mes_verify"/>
+                <filter name="from_verify" string="From VerifySystem" domain="[('verify_line_id', '!=', False)]" groups="mes_verify.group_mes_verify"/>
+                <filter name="running" string="Job Running" domain="[('verify_state', '=', 'open')]" groups="mes_verify.group_mes_verify"/>
+                <filter name="manual_product" string="Product Changed By Manager"
+                        domain="[('product_origin', '=', 'manual')]" groups="mes_verify.group_mes_verify"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_shift" string="Shift" context="{'group_by': 'shift_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

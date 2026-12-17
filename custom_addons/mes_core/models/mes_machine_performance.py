@@ -5,6 +5,10 @@ from odoo import models, fields, api
 
 _logger = logging.getLogger(__name__)
 
+PLC_REASON_CONTEXT = 'mes_reason_from_plc'
+OVERRIDE_TAG = '__running_override__'
+ORPHAN_TOLERANCE_SEC = 90
+
 class MesMachinePerformance(models.Model):
     _name = 'mes.machine.performance'
     _description = 'Machine Performance Data (OEE)'
@@ -27,25 +31,28 @@ class MesMachinePerformance(models.Model):
     slowing_ids = fields.One2many('mes.performance.slowing', 'performance_id', string='Slowing Logs')
     rejection_ids = fields.One2many('mes.performance.rejection', 'performance_id', string='Rejections')
     production_ids = fields.One2many('mes.performance.production', 'performance_id', string='Production Output')
+    counts_working_only = fields.Boolean(
+        string='Counts Exclude Planned Downtime', readonly=True, copy=False,
+        help="Production and reject counts of this shift leave out planned downtime.")
     login_entry_ids = fields.Many2many(
         'mes.performance.login.entry',
         string='Login History',
         compute='_compute_login_entry_ids',
     )
 
-    @api.depends('machine_id', 'date', 'shift_id.start_hour', 'shift_id.end_hour')
+    @api.depends('machine_id', 'machine_id.company_id.tz', 'date', 'shift_id.start_hour', 'shift_id.duration')
     def _compute_login_entry_ids(self):
         Entry = self.env['mes.performance.login.entry']
         for rec in self:
-            if not rec.machine_id or not rec.date:
+            if not rec.machine_id or not rec.date or not rec.shift_id:
                 rec.login_entry_ids = Entry.browse()
                 continue
-            shift_start, shift_end = rec._performance_window()
+            start_local, end_local = rec._get_local_shift_times()
             rec.login_entry_ids = Entry.search([
                 ('workcenter_id', '=', rec.machine_id.id),
-                ('login_at', '>=', shift_start),
-                ('login_at', '<', shift_end),
-            ])
+                ('login_at', '<', rec._get_utc_time(end_local)),
+                '|', ('logout_at', '=', False), ('logout_at', '>', rec._get_utc_time(start_local)),
+            ], order='login_at')
 
     def _performance_window(self):
         self.ensure_one()
@@ -85,15 +92,8 @@ class MesMachinePerformance(models.Model):
     @api.model
     def cron_process_pending_events(self):
         workcenters = self.env['mrp.workcenter'].search([('machine_settings_id', '!=', False)])
-        for wc in workcenters:
-            if wc.is_hist_syncing:
-                continue
-            try:
-                with self.env.cr.savepoint():
-                    self._sync_machine_fsm(wc)
-                    self.env['mes.pending.comment'].apply_for_workcenter(wc)
-            except Exception as e:
-                _logger.error("CRON FSM FAULT | WC: %s | Err: %s", wc.name, str(e))
+        for wc in workcenters.filtered(lambda workcenter: not workcenter.is_hist_syncing):
+            wc._enqueue_fsm_sync()
 
     @api.model
     def _sync_machine_fsm_job(self, workcenter_id):
@@ -202,7 +202,10 @@ class MesMachinePerformance(models.Model):
             active_model = active_state._name if active_state else None
             active_loss_id = active_state.loss_id.id if active_state else None
 
-            if active_model == tgt_model and active_loss_id == evt_id:
+            active_override = active_state.override_rule_id.id \
+                if active_state and active_model == 'mes.performance.alarm' else False
+            row_override = int(float(val)) if tag == OVERRIDE_TAG else False
+            if active_model == tgt_model and active_loss_id == evt_id and active_override == row_override:
                 continue
 
             if active_model == 'mes.performance.alarm' and tgt_model == 'mes.performance.slowing':
@@ -235,6 +238,7 @@ class MesMachinePerformance(models.Model):
                         self.env[active_model].create({
                             'performance_id': perf_doc.id,
                             'loss_id': active_loss_id,
+                            'reason_set_manually': active_state.reason_set_manually,
                             'start_time': shift_end_utc,
                             'end_time': evt_utc
                         })
@@ -252,6 +256,8 @@ class MesMachinePerformance(models.Model):
             }
             if tgt_model == 'mes.performance.alarm' and is_unresolved:
                 new_vals['reason_provisional'] = True
+            if tgt_model == 'mes.performance.alarm' and tag == OVERRIDE_TAG:
+                new_vals['override_rule_id'] = int(float(val))
             active_state = self.env[tgt_model].create(new_vals)
 
     def _safe_plc_value(self, raw_value):
@@ -326,12 +332,12 @@ class MesMachinePerformance(models.Model):
 
             event = self._resolve_event(machine_settings, 'OEE.nStopRootReason', plc_val)
             vals = {'reason_provisional': False}
-            if event and event.id != alarm.loss_id.id:
+            if event and event.id != alarm.loss_id.id and not alarm.reason_set_manually:
                 vals['loss_id'] = event.id
                 patched = True
                 _logger.info("FSM_REASON_PATCHED | WC: %s | alarm %s: %s -> %s",
                              wc.name, alarm.id, alarm.loss_id.display_name, event.display_name)
-            alarm.write(vals)
+            alarm.with_context(**{PLC_REASON_CONTEXT: True}).write(vals)
 
         if patched:
             self.env.flush_all()
@@ -352,6 +358,8 @@ class MesMachinePerformance(models.Model):
             if (previous is not None
                     and previous.performance_id.id == rec.performance_id.id
                     and previous.loss_id.id == rec.loss_id.id
+                    and previous.reason_set_manually == rec.reason_set_manually
+                    and not rec.comment
                     and previous.end_time and previous.end_time == rec.start_time):
                 previous.write({'end_time': rec.end_time})
                 rec.unlink()
@@ -360,6 +368,8 @@ class MesMachinePerformance(models.Model):
 
     @api.model
     def classify_fsm_transition(self, wc, tag, val):
+        if tag == OVERRIDE_TAG:
+            return self._classify_telemetry_event(wc, wc.machine_settings_id, tag, val)
         plc_val = int(val) if val is not None else 0
         mac = wc.machine_settings_id
         
@@ -449,9 +459,12 @@ class MesMachinePerformance(models.Model):
         end_time_string = calc_end_loc.strftime('%Y-%m-%d %H:%M:%S.%f')
 
         telemetry_events = self._fetch_telemetry_events(workcenter, machine_settings, start_time_string, end_time_string, include_initial=True)
-        self._process_telemetry_events(workcenter, machine_settings, telemetry_events, calc_end_utc)
+        self._process_telemetry_events(workcenter, machine_settings, telemetry_events, calc_end_utc,
+                                       leave_open=calc_end_utc < shift_end_utc)
         self._process_telemetry_counts(machine_settings, start_time_string, end_time_string)
         self._restore_user_annotations(annotations)
+        if calc_end_utc == shift_end_utc:
+            self._carry_manual_reasons_forward(shift_end_utc)
 
         if self._is_empty_shift():
             self.unlink()
@@ -472,52 +485,116 @@ class MesMachinePerformance(models.Model):
         ('slowing_ids', 'mes.performance.slowing'),
     )
 
-    def _snapshot_user_annotations(self):
+    def _snapshot_user_annotations(self, field_names=None):
         snapshot = {}
         for field_name, model_name in self._ANNOTATED_LINES:
+            if field_names and field_name not in field_names:
+                continue
             for record in self[field_name]:
-                if record.comment:
+                if record.comment or record.reason_set_manually:
                     snapshot.setdefault(model_name, []).append({
                         'loss_id': record.loss_id.id,
                         'start_time': record.start_time,
+                        'end_time': record.end_time,
                         'comment': record.comment,
+                        'manual': record.reason_set_manually,
                     })
         return snapshot
+
+    @staticmethod
+    def _merged_comment(current, restored):
+        if not restored:
+            return current
+        if not current:
+            return restored
+        parts = [part.strip() for part in current.split('|')]
+        return current if restored.strip() in parts else f"{current} | {restored}"
+
+    @staticmethod
+    def _overlap_seconds(record, start, end, now):
+        record_end = record.end_time or now
+        return (min(record_end, end) - max(record.start_time, start)).total_seconds()
+
+    def _annotation_match(self, candidates, entry, start, end, used, now):
+        pool = [candidate for candidate in candidates if candidate.id not in used and candidate.start_time]
+        gap = lambda candidate: abs((candidate.start_time - start).total_seconds())
+        near = [candidate for candidate in pool if gap(candidate) <= ORPHAN_TOLERANCE_SEC]
+        same_reason = [candidate for candidate in near if candidate.loss_id.id == entry['loss_id']]
+        if same_reason:
+            return min(same_reason, key=gap)
+        overlapping = [candidate for candidate in pool if self._overlap_seconds(candidate, start, end, now) > 0]
+        if overlapping:
+            return max(overlapping, key=lambda candidate: (self._overlap_seconds(candidate, start, end, now), -gap(candidate)))
+        return min(near, key=gap) if near else None
+
+    def _annotation_cover(self, candidates, start, end, used, now):
+        covered = candidates.browse()
+        for candidate in candidates:
+            if candidate.id in used or not candidate.start_time or not candidate.loss_id.is_manual_stop:
+                continue
+            length = ((candidate.end_time or now) - candidate.start_time).total_seconds()
+            inside = self._overlap_seconds(candidate, start, end, now)
+            if (length > 0 and inside >= length / 2) or (length <= 0 and start <= candidate.start_time < end):
+                covered |= candidate
+        return covered
 
     def _restore_user_annotations(self, snapshot):
         if not snapshot:
             return
+        now = fields.Datetime.now()
+        restored_reasons = restored_comments = orphaned = 0
         for model_name, entries in snapshot.items():
             candidates = self.env[model_name].search([('performance_id', '=', self.id)])
-            if not candidates:
-                continue
-            used = set()
-
-            def _pick(predicate):
-                for candidate in candidates:
-                    if candidate.id not in used and predicate(candidate):
-                        return candidate
-                return None
-
+            commented = set()
+            relabelled = set()
             for entry in entries:
                 start = entry['start_time']
-
-                def _delta_ok(candidate, tolerance=90):
-                    return (candidate.start_time and start
-                            and abs((candidate.start_time - start).total_seconds()) <= tolerance)
-
-                match = _pick(lambda c: c.loss_id.id == entry['loss_id'] and c.start_time == start)
+                end = max(entry.get('end_time') or now, start) if start else None
+                match = self._annotation_match(candidates, entry, start, end, commented, now) if start else None
                 if not match:
-                    match = _pick(lambda c: c.loss_id.id == entry['loss_id'] and _delta_ok(c))
-                if not match:
-                    match = _pick(_delta_ok)
-                if not match:
-                    _logger.warning("ANNOTATION_ORPHANED | Doc: %s | %s | start=%s | comment=%r",
-                                    self.id, model_name, start, entry['comment'])
+                    orphaned += 1
+                    _logger.warning("ANNOTATION_ORPHANED | Doc: %s | %s | start=%s | reason=%s | manual=%s | comment=%r",
+                                    self.id, model_name, start, entry['loss_id'], entry['manual'], entry['comment'])
                     continue
-                used.add(match.id)
-                match.comment = (f"{match.comment} | {entry['comment']}"
-                                 if match.comment else entry['comment'])
+                commented.add(match.id)
+                comment = self._merged_comment(match.comment, entry['comment'])
+                if comment != match.comment:
+                    match.write({'comment': comment})
+                    restored_comments += 1
+                if not entry['manual']:
+                    continue
+                targets = (match | self._annotation_cover(candidates, start, end, relabelled, now)).filtered(
+                    lambda candidate: candidate.id not in relabelled)
+                relabelled.update(targets.ids)
+                targets.write({'loss_id': entry['loss_id'], 'reason_set_manually': True})
+                restored_reasons += len(targets)
+        _logger.info("ANNOTATIONS_RESTORED | Doc: %s | reasons: %s | comments: %s | orphaned: %s",
+                     self.id, restored_reasons, restored_comments, orphaned)
+
+    def _following_shift_doc(self, shift_end_utc):
+        drafts = self.search([
+            ('machine_id', '=', self.machine_id.id),
+            ('state', '=', 'draft'),
+            ('date', '>=', self.date),
+            ('id', '!=', self.id),
+        ])
+        return drafts.filtered(lambda doc: doc._get_utc_time(doc._get_local_shift_times()[0]) == shift_end_utc)[:1]
+
+    def _carry_manual_reasons_forward(self, shift_end_utc):
+        following = None
+        for field_name, model_name in self._ANNOTATED_LINES:
+            for record in self[field_name].filtered(
+                    lambda line: line.reason_set_manually and line.end_time == shift_end_utc):
+                following = following if following is not None else self._following_shift_doc(shift_end_utc)
+                if not following:
+                    return
+                continuation = self.env[model_name].search([
+                    ('performance_id', '=', following.id),
+                    ('start_time', '=', shift_end_utc),
+                    ('reason_set_manually', '=', False),
+                ])
+                if continuation:
+                    continuation.write({'loss_id': record.loss_id.id, 'reason_set_manually': True})
 
     def _fetch_telemetry_events(self, workcenter, machine_settings, start_time_string, end_time_string=None, include_initial=True):
         is_state_logic = workcenter.telemetry_state_logic == 'states'
@@ -598,7 +675,7 @@ class MesMachinePerformance(models.Model):
                 ),
                 ReasonGroups AS 
                 (
-                    SELECT time, tag_name, value, is_raw_reason, reason_value,
+                    SELECT time, tag_name, value, is_raw_reason, reason_time, reason_value,
                            COUNT(reason_value) OVER (ORDER BY time ASC, is_raw_reason DESC
                                                      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS prev_grp,
                            COUNT(reason_value) OVER (ORDER BY time DESC, is_raw_reason DESC
@@ -609,9 +686,9 @@ class MesMachinePerformance(models.Model):
                 (
                     SELECT time, tag_name, value, is_raw_reason,
                            FIRST_VALUE(reason_value) OVER (PARTITION BY prev_grp ORDER BY time ASC, is_raw_reason DESC) AS prev_val,
-                           FIRST_VALUE(time) OVER (PARTITION BY prev_grp ORDER BY time ASC, is_raw_reason DESC) AS prev_time,
+                           FIRST_VALUE(reason_time) OVER (PARTITION BY prev_grp ORDER BY time ASC, is_raw_reason DESC) AS prev_time,
                            FIRST_VALUE(reason_value) OVER (PARTITION BY next_grp ORDER BY time DESC, is_raw_reason DESC) AS next_val,
-                           FIRST_VALUE(time) OVER (PARTITION BY next_grp ORDER BY time DESC, is_raw_reason DESC) AS next_time
+                           FIRST_VALUE(reason_time) OVER (PARTITION BY next_grp ORDER BY time DESC, is_raw_reason DESC) AS next_time
                     FROM ReasonGroups
                 ),
                 ResolvedEvents AS 
@@ -619,7 +696,7 @@ class MesMachinePerformance(models.Model):
                     SELECT time, 
                            CASE WHEN tag_name = 'OEE.nMachineState' AND value = 1 THEN 'OEE.nStopRootReason' ELSE tag_name END AS tag_name,
                            CASE WHEN tag_name = 'OEE.nMachineState' AND value = 1 THEN
-                               CASE WHEN prev_time IS NULL AND next_time IS NULL THEN value
+                               CASE WHEN prev_time IS NULL AND next_time IS NULL THEN NULL
                                     WHEN prev_time IS NULL THEN next_val
                                     WHEN next_time IS NULL THEN prev_val
                                     WHEN EXTRACT(EPOCH FROM (next_time - time)) < EXTRACT(EPOCH FROM (time - prev_time)) THEN next_val
@@ -703,15 +780,20 @@ class MesMachinePerformance(models.Model):
         with self.env['mes.timescale.base']._connection() as connection:
             with connection.cursor() as cursor:
                 cursor.execute(query, params)
-                return cursor.fetchall()
+                rows = cursor.fetchall()
+        return machine_settings._apply_running_overrides(
+            workcenter, rows,
+            lambda tag, value: self._classify_telemetry_event(workcenter, machine_settings, tag, value)[0])
 
-    def _process_telemetry_events(self, workcenter, machine_settings, telemetry_events, shift_end_utc):
+    def _process_telemetry_events(self, workcenter, machine_settings, telemetry_events, shift_end_utc,
+                                  leave_open=False):
         timezone_name = workcenter.company_id.tz or 'UTC'
         local_timezone = pytz.timezone(timezone_name)
 
         current_target_model = None
         current_loss_identifier = None
         current_event_start_utc = None
+        current_override = False
         last_event_end_utc = None
 
         for event_row in telemetry_events:
@@ -727,42 +809,49 @@ class MesMachinePerformance(models.Model):
                 continue
 
             if target_model and loss_identifier:
-                
-                if current_target_model == 'mes.performance.alarm' and target_model != 'mes.performance.running':
+                override = int(float(value)) if tag_name == OVERRIDE_TAG else False
+
+                if current_target_model == 'mes.performance.alarm' and not current_override \
+                        and target_model != 'mes.performance.running' and not override:
                     last_event_end_utc = end_time_utc
                     continue
 
-                if target_model != current_target_model or loss_identifier != current_loss_identifier:
+                if target_model != current_target_model or loss_identifier != current_loss_identifier \
+                        or override != current_override:
                     if current_target_model and current_loss_identifier and current_event_start_utc:
-                        self.env[current_target_model].create(
-                        {
-                            'performance_id': self.id,
-                            'loss_id': current_loss_identifier,
-                            'start_time': current_event_start_utc,
-                            'end_time': start_time_utc
-                        })
-                    
+                        self.env[current_target_model].create(self._timeline_values(
+                            current_target_model, current_loss_identifier, current_event_start_utc,
+                            start_time_utc, current_override))
+
                     current_target_model = target_model
                     current_loss_identifier = loss_identifier
                     current_event_start_utc = start_time_utc
+                    current_override = override
 
             last_event_end_utc = end_time_utc
 
         if current_target_model and current_loss_identifier and current_event_start_utc:
+            still_running = leave_open and not last_event_end_utc
             final_end_time = last_event_end_utc if last_event_end_utc else shift_end_utc
-            
-            self.env[current_target_model].create(
-            {
-                'performance_id': self.id,
-                'loss_id': current_loss_identifier,
-                'start_time': current_event_start_utc,
-                'end_time': final_end_time
-            })
-            
-            if final_end_time == shift_end_utc:
-                self._handle_shift_overflow(workcenter, shift_end_utc, current_target_model, current_loss_identifier)
+
+            self.env[current_target_model].create(self._timeline_values(
+                current_target_model, current_loss_identifier, current_event_start_utc,
+                False if still_running else final_end_time, current_override))
+
+            if not still_running and final_end_time == shift_end_utc:
+                self._handle_shift_overflow(workcenter, shift_end_utc, current_target_model, current_loss_identifier,
+                                            current_override)
+
+    def _timeline_values(self, model, loss_id, start, end, override=False):
+        values = {'performance_id': self.id, 'loss_id': loss_id, 'start_time': start, 'end_time': end}
+        if override and model == 'mes.performance.alarm':
+            values['override_rule_id'] = override
+        return values
 
     def _classify_telemetry_event(self, workcenter, machine_settings, tag_name, value):
+        if tag_name == OVERRIDE_TAG:
+            rule = self.env['mes.running.override'].browse(int(float(value))).exists()
+            return ('mes.performance.alarm', rule.event_id.id) if rule else (None, None)
         plc_value = int(float(value)) if value is not None else 0
         
         event = self._resolve_event(machine_settings, tag_name, plc_value)
@@ -803,7 +892,7 @@ class MesMachinePerformance(models.Model):
             
         return local_timezone.localize(event_datetime).astimezone(pytz.utc).replace(tzinfo=None)
 
-    def _handle_shift_overflow(self, workcenter, shift_end_utc, target_model, loss_identifier):
+    def _handle_shift_overflow(self, workcenter, shift_end_utc, target_model, loss_identifier, override=False):
         next_document, is_new = self._get_or_create_doc(workcenter, shift_end_utc + timedelta(seconds=1))
             
         if is_new:
@@ -814,49 +903,56 @@ class MesMachinePerformance(models.Model):
             [
                 ('performance_id', '=', next_document.id),
                 ('start_time', '=', shift_end_utc),
-                ('end_time', '=', False)
-            ])
+            ], limit=1)
             
             if not existing_seed_record:
-                self.env[target_model].create(
-                {
-                    'performance_id': next_document.id,
-                    'loss_id': loss_identifier,
-                    'start_time': shift_end_utc
-                })
+                self.env[target_model].create(next_document._timeline_values(
+                    target_model, loss_identifier, shift_end_utc, False, override))
+
+    _COUNT_TOTALS_QUERY = """
+        SELECT
+            t.tag_name,
+            COALESCE(SUM(t.value), 0) AS sum_val,
+            COALESCE(MAX(t.value), 0) - CASE
+                WHEN (SELECT value FROM telemetry_count start_t
+                      WHERE start_t.machine_name = %s
+                        AND start_t.tag_name = t.tag_name
+                        AND start_t.time <= %s
+                      ORDER BY start_t.time DESC LIMIT 1) <= COALESCE(MIN(t.value), 0)
+                THEN (SELECT value FROM telemetry_count start_t
+                      WHERE start_t.machine_name = %s
+                        AND start_t.tag_name = t.tag_name
+                        AND start_t.time <= %s
+                      ORDER BY start_t.time DESC LIMIT 1)
+                ELSE COALESCE(MIN(t.value), 0)
+            END AS cum_val
+        FROM telemetry_count t
+        WHERE t.machine_name = %s AND t.time > %s AND t.time <= %s
+        GROUP BY t.tag_name
+    """
+
+    @api.model
+    def _count_tag_totals(self, cursor, machine_name, local_spans):
+        totals = {}
+        for span_start, span_end in local_spans:
+            cursor.execute(self._COUNT_TOTALS_QUERY, (machine_name, span_start, machine_name, span_start,
+                                                      machine_name, span_start, span_end))
+            for tag_name, sum_value, cumulative_value in cursor.fetchall():
+                sums, cums = totals.get(tag_name, (0.0, 0.0))
+                totals[tag_name] = (sums + float(sum_value or 0), cums + float(cumulative_value or 0))
+        return totals
 
     def _process_telemetry_counts(self, machine_settings, start_time_string, end_time_string):
         production_values = []
         rejection_values = []
 
-        count_query = """
-            SELECT 
-                t.tag_name, 
-                COALESCE(SUM(t.value), 0) AS sum_val, 
-                COALESCE(MAX(t.value), 0) - CASE
-                    WHEN (SELECT value FROM telemetry_count start_t
-                          WHERE start_t.machine_name = %s
-                            AND start_t.tag_name = t.tag_name
-                            AND start_t.time <= %s
-                          ORDER BY start_t.time DESC LIMIT 1) <= COALESCE(MIN(t.value), 0)
-                    THEN (SELECT value FROM telemetry_count start_t
-                          WHERE start_t.machine_name = %s
-                            AND start_t.tag_name = t.tag_name
-                            AND start_t.time <= %s
-                          ORDER BY start_t.time DESC LIMIT 1)
-                    ELSE COALESCE(MIN(t.value), 0)
-                END AS cum_val
-            FROM telemetry_count t
-            WHERE t.machine_name = %s AND t.time > %s AND t.time <= %s
-            GROUP BY t.tag_name
-        """
-
         with self.env['mes.timescale.base']._connection() as connection:
             with connection.cursor() as cursor:
-                cursor.execute(count_query, (machine_settings.name, start_time_string, machine_settings.name, start_time_string, machine_settings.name, start_time_string, end_time_string))
-                
-                for row_data in cursor.fetchall():
-                    tag_name, sum_value, cumulative_value = row_data
+                totals = self._count_tag_totals(
+                    cursor, machine_settings.name,
+                    self._working_count_spans(machine_settings, start_time_string, end_time_string))
+
+                for tag_name, (sum_value, cumulative_value) in totals.items():
                     tag_configuration = machine_settings.count_tag_ids.filtered(lambda tag_setting: tag_setting.tag_name == tag_name)
                     
                     if tag_configuration:
@@ -881,6 +977,18 @@ class MesMachinePerformance(models.Model):
             
         if rejection_values:
             self.env['mes.performance.rejection'].create(rejection_values)
+
+        self.write({'counts_working_only': True})
+
+    def _working_count_spans(self, machine_settings, start_time_string, end_time_string):
+        fmt = '%Y-%m-%d %H:%M:%S.%f'
+        local_tz = pytz.timezone(self.machine_id.company_id.tz or 'UTC')
+        to_utc = lambda text: local_tz.localize(datetime.strptime(text, fmt), is_dst=False) \
+            .astimezone(pytz.utc).replace(tzinfo=None)
+        to_local = lambda moment: pytz.utc.localize(moment).astimezone(local_tz).strftime(fmt)
+        active, _planned = machine_settings._get_planned_working_intervals(
+            to_utc(start_time_string), to_utc(end_time_string), self.machine_id)
+        return [(to_local(span_start), to_local(span_end)) for span_start, span_end in active]
 
     def _is_empty_shift(self):
         has_production_records = bool(self.production_ids)
@@ -947,7 +1055,8 @@ class MesMachinePerformance(models.Model):
             mac = workcenter.machine_settings_id
             if mac:
                 evts = document._fetch_telemetry_events(workcenter, mac, start_str, end_str, include_initial=True)
-                document._process_telemetry_events(workcenter, mac, evts, calc_end_utc)
+                document._process_telemetry_events(workcenter, mac, evts, calc_end_utc,
+                                                   leave_open=calc_end_utc < shift_end_utc)
                 document._process_telemetry_counts(mac, start_str, end_str)
 
         return document, is_new
@@ -985,8 +1094,6 @@ class MesMachinePerformance(models.Model):
             ('date', '=', target_date),
         ], limit=1)
         if doc:
-            (doc.alarm_ids | doc.running_ids | doc.slowing_ids
-             | doc.production_ids | doc.rejection_ids).unlink()
             doc.write({'state': 'draft'})
             return doc
         return self.create({
@@ -1029,7 +1136,8 @@ class MesMachinePerformance(models.Model):
                     ORDER BY time ASC
                 """, (machine_settings.name, shift_start_loc, calc_end_loc))
                 rows = cur.fetchall()
-        doc.alarm_ids.unlink()
+        annotations = doc._snapshot_user_annotations(['alarm_ids'])
+        doc.alarm_ids.filtered(lambda alarm: not alarm.override_rule_id).unlink()
         alarms_to_create = []
         for idx, (ts_raw, tag, val) in enumerate(rows):
             if tag != reason_tag:
@@ -1051,6 +1159,7 @@ class MesMachinePerformance(models.Model):
             })
         if alarms_to_create:
             self.env['mes.performance.alarm'].create(alarms_to_create)
+        doc._restore_user_annotations(annotations)
 
     @staticmethod
     def _safe_int(value):
@@ -1068,8 +1177,24 @@ class MesMachinePerformance(models.Model):
         return dt_value
 
 
+class MesUserReasonMixin(models.AbstractModel):
+    _name = 'mes.user.reason.mixin'
+    _description = 'Reason Picked By A Person'
+
+    reason_set_manually = fields.Boolean(
+        string='Reason Set By User', readonly=True, copy=False,
+        help="Somebody picked this reason by hand. Recalculating the shift keeps it.")
+
+    def write(self, vals):
+        if ('loss_id' in vals and 'reason_set_manually' not in vals
+                and not self.env.context.get(PLC_REASON_CONTEXT)):
+            vals = dict(vals, reason_set_manually=True)
+        return super().write(vals)
+
+
 class MesPerformanceAlarm(models.Model):
     _name = 'mes.performance.alarm'
+    _inherit = ['mes.user.reason.mixin']
     _description = 'Machine Alarms'
 
     performance_id = fields.Many2one('mes.machine.performance', string='Report', ondelete='cascade', required=True,
@@ -1079,6 +1204,9 @@ class MesPerformanceAlarm(models.Model):
     end_time = fields.Datetime(string='End Time', index=True)
     duration = fields.Float(string='Duration (Min)', compute='_compute_duration', store=True)
     comment = fields.Char(string='Comment')
+    override_rule_id = fields.Many2one(
+        'mes.running.override', string='Stop While Running', readonly=True, ondelete='set null', index=True,
+        help="Recorded while the machine state was running, because the conditions of this rule held.")
     reason_provisional = fields.Boolean(
         string='Reason Pending',
         default=False,
@@ -1103,6 +1231,7 @@ class MesPerformanceAlarm(models.Model):
 
 class MesPerformanceRunning(models.Model):
     _name = 'mes.performance.running'
+    _inherit = ['mes.user.reason.mixin']
     _description = 'Machine Runnings'
 
     performance_id = fields.Many2one('mes.machine.performance', string='Report', ondelete='cascade', required=True,
@@ -1131,6 +1260,7 @@ class MesPerformanceRunning(models.Model):
 
 class MesPerformanceSlowing(models.Model):
     _name = 'mes.performance.slowing'
+    _inherit = ['mes.user.reason.mixin']
     _description = 'Machine Slowing Logs'
 
     performance_id = fields.Many2one('mes.machine.performance', string='Report', ondelete='cascade', required=True,

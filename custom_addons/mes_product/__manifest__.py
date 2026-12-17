@@ -1,6 +1,6 @@
 {
     'name': 'MES Product History',
-    'version': '17.0.1.10.2',
+    'version': '17.0.1.11.2',
     'category': 'Manufacturing',
     'summary': 'Which product each machine runs and when: machine signatures, plans and corrections',
     'depends': ['mes_core', 'product', 'mrp'],
@@ -16,6 +16,7 @@
         'views/mes_performance_product_views.xml',
         'views/mes_product_interval_analysis_views.xml',
         'views/mes_product_oee_views.xml',
+        'views/mes_report_product_views.xml',
         'views/mes_product_menus.xml',
     ],
     'license': 'LGPL-3',

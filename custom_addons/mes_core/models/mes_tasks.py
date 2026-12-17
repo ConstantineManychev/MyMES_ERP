@@ -6,6 +6,7 @@ from dateutil import parser
 from datetime import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
+from odoo.tools import plaintext2html
 from odoo.addons.mes_core.tools.maintainx_api import MaintainXClient
 
 _logger = logging.getLogger(__name__)
@@ -231,7 +232,7 @@ class MesTask(models.Model):
             if parent.state in ('help_completed', 'help_rejected', 'cancel',
                                 'help_awaiting_operator'):
                 continue
-            if any(t.state in live_states for t in parent.child_ids):
+            if any(t.state in live_states for t in parent._current_cycle_subtasks()):
                 continue
             parent.write({
                 'state': 'help_rejected',
@@ -256,6 +257,8 @@ class MesTask(models.Model):
     confirmation_prompt_due_at = fields.Datetime(readonly=True, index=True)
     reopened_at = fields.Datetime(readonly=True, tracking=True)
     reopened_by_id = fields.Many2one('res.users', readonly=True, tracking=True)
+    cycle_started_at = fields.Datetime(readonly=True, copy=False,
+                                       help="When this technician subtask joined the current cycle of its help request.")
 
     priority = fields.Selection([
         ('0', 'Low'),
@@ -647,15 +650,110 @@ class MesTask(models.Model):
         sup_emp = self.supervisor_session_id.employee_id
         ctx = {'mes_acting_employee_id': sup_emp.id if sup_emp else False}
         subtask_vals = self._inherit_fields_for_subtask(payload)
-        subtask = self.sudo().with_context(**ctx).create(subtask_vals)
+        returned = self._closed_subtask_with_reason(subtask_vals)
+        subtask = returned or self.sudo().with_context(**ctx).create(subtask_vals)
         self.with_context(**ctx).write({'state': 'help_tech_requested'})
-        self._broadcast_state()
         self._record_reason_contribution('Supervisor', sup_emp,
                                          self._format_reason_label(),
                                          (payload.get('description') or '').strip())
-        subtask._push_help_request_to_maintainx(acting_employee=sup_emp)
+        if returned:
+            returned._return_to_technician(sup_emp, self._return_note())
+        else:
+            subtask._after_commit('_push_help_request_to_maintainx', sup_emp)
+        self._broadcast_state()
         subtask._notify_technicians_new_request()
         return subtask
+
+    _REASON_FIELDS = ('reason_event_id', 'reason_count_id', 'reason_process_id', 'reason_defect_id')
+
+    def _reason_key(self):
+        self.ensure_one()
+        return tuple(self[name].id or False for name in self._REASON_FIELDS)
+
+    def _vals_reason_key(self, vals):
+        return tuple(vals.get(name) or False for name in self._REASON_FIELDS)
+
+    def _closed_subtask_with_reason(self, vals):
+        self.ensure_one()
+        none = self.browse()
+        if not self.reopened_at:
+            return none
+        key = self._vals_reason_key(vals)
+        if not any(key):
+            return none
+        closed = self.child_ids.filtered(
+            lambda sub: sub.state in (self.TECH_STATE_CLOSED, 'help_supervisor_confirmed'))
+        latest = closed.sorted(lambda sub: (sub._cycle_moment(), sub.id))[-1:]
+        if not latest or latest in self._current_cycle_subtasks() or latest._reason_key() != key:
+            return none
+        return latest
+
+    def _return_note(self):
+        self.ensure_one()
+        lines = [f"Returned to technician: the problem was reported as not fixed and the supervisor "
+                 f"kept the same reason ({self._format_reason_label()})."]
+        comment = (self.operator_confirmation_comment or '').strip()
+        if comment:
+            reopen = self.env['mes.task.status.history'].sudo().search([
+                ('task_id', '=', self.id),
+                ('change_date', '>=', self.reopened_at),
+                ('comment', '=', self.operator_confirmation_comment),
+            ], order='change_date, id', limit=1)
+            reporter = reopen.employee_id.name or self.reopened_by_id.name
+            lines.append(f"Reported not fixed by {reporter}: {comment}" if reporter
+                         else f"Reported not fixed: {comment}")
+        contributions = self.reason_contribution_ids.filtered(
+            lambda entry: entry.create_date >= self.reopened_at and entry.role in ('operator', 'supervisor'))
+        lines.extend(entry.format_line() for entry in contributions)
+        return "\n".join(lines)
+
+    def _return_to_technician(self, acting_employee, note):
+        self.ensure_one()
+        self.with_context(
+            mes_acting_employee_id=acting_employee.id if acting_employee else False,
+            mes_status_comment=note,
+        ).write({
+            'state': self.TECH_STATE_PAUSED,
+            'cycle_started_at': fields.Datetime.now(),
+            'technician_session_id': False,
+        })
+        body = plaintext2html(note)
+        self.message_post(body=body)
+        self.parent_id.message_post(body=body)
+        self._after_commit('_push_return_to_maintainx', acting_employee, note=note)
+
+    def _push_return_to_maintainx(self, acting_employee, note):
+        self.ensure_one()
+        if not self.maintainx_id:
+            return False
+        if not self._sync_state_to_maintainx(acting_employee=acting_employee):
+            _logger.error("MaintainX work order %s was not put on hold for returned subtask %s",
+                          self.maintainx_id, self.id)
+        return self._post_maintainx_comment(note, author_employee=acting_employee)
+
+    def _after_commit(self, method, acting_employee=None, **kwargs):
+        self.ensure_one()
+        registry = self.env.registry
+        task_id = self.id
+        pass_employee = acting_employee is not None
+        employee_id = acting_employee.id if acting_employee else False
+        uid = self.env.uid
+        context = {key: self.env.context[key] for key in ('lang', 'tz') if key in self.env.context}
+
+        def run():
+            try:
+                with registry.cursor() as cr:
+                    env = api.Environment(cr, uid, context)
+                    task = env['mes.task'].sudo().browse(task_id).exists()
+                    if not task:
+                        return
+                    if pass_employee:
+                        kwargs['acting_employee'] = env['hr.employee'].browse(employee_id)
+                    getattr(task, method)(**kwargs)
+            except Exception:
+                _logger.exception("After-commit step %s failed for task %s", method, task_id)
+
+        self.env.cr.postcommit.add(run)
 
     def _mx_procedure_template_id(self):
         self.ensure_one()
@@ -688,9 +786,12 @@ class MesTask(models.Model):
             asset_id = self._mx_asset_id()
             if asset_id:
                 payload['assetId'] = asset_id
-            default_assignee = self._build_mx_assignee(company.maintainx_default_assignee_id)
-            if default_assignee:
-                payload['assignees'] = [default_assignee]
+            default_assignee = company._maintainx_default_assignee()
+            if not default_assignee:
+                _logger.error("MaintainX work order not created for help subtask %s: company %s has no default "
+                              "assignee (team, or employee with a MaintainX ID)", self.id, company.name)
+                return False
+            payload['assignees'] = [default_assignee]
             procedure_template_id = self._mx_procedure_template_id()
             if procedure_template_id:
                 payload['procedureTemplateId'] = procedure_template_id
@@ -699,11 +800,6 @@ class MesTask(models.Model):
                 _logger.warning("MaintainX work order creation retried without procedure template %s "
                                 "for subtask %s", payload['procedureTemplateId'], self.id)
                 payload.pop('procedureTemplateId')
-                created = client.create_workorder(payload)
-            if not created and payload.get('assignees'):
-                _logger.warning("MaintainX work order creation retried without assignees for subtask %s",
-                                self.id)
-                payload.pop('assignees')
                 created = client.create_workorder(payload)
         except Exception:
             _logger.exception("MaintainX push failed for help subtask %s", self.id)
@@ -897,10 +993,19 @@ class MesTask(models.Model):
     def _apply_composed_description(self):
         self.ensure_one()
         composed = self._build_maintainx_description()
-        if composed and composed != (self.description or ''):
+        changes = self._description_changes(composed, ('description',))
+        if changes:
             self.sudo().with_context(skip_auto_status_history=True,
-                                     skip_maintainx_push=True).write({'description': composed})
+                                     skip_maintainx_push=True).write(changes)
         return self._sync_maintainx_description()
+
+    def _description_changes(self, text, field_names=('description', 'operator_description')):
+        self.ensure_one()
+        text = (text or '').strip()
+        if not text:
+            return {}
+        return {name: text for name in field_names
+                if self._fields[name].convert_to_cache(text, self) != self[name]}
 
     def _sync_maintainx_description(self):
         self.ensure_one()
@@ -977,6 +1082,7 @@ class MesTask(models.Model):
             'state': self.TECH_STATE_REQUESTED,
             'machine_id': self.machine_id.id,
             'parent_id': self.id,
+            'cycle_started_at': fields.Datetime.now(),
             'reason_source': overrides.get('reason_source') or self.reason_source,
             'reason_event_id': overrides.get('reason_event_id') or self.reason_event_id.id,
             'reason_count_id': overrides.get('reason_count_id') or self.reason_count_id.id,
@@ -1058,6 +1164,60 @@ class MesTask(models.Model):
         return company.mes_supervisor_confirmation_required
 
     _TECH_TRANSITIONABLE_STATES = ('new', 'assigned', 'on_hold')
+    _HELP_SUBTASK_FINAL_STATES = ('help_supervisor_confirmed', 'cancel')
+    _HELP_REQUEST_INACTIVE_STATES = ('help_completed', 'help_rejected', 'cancel', 'help_supervisor_confirmed')
+
+    def _is_help_subtask(self):
+        self.ensure_one()
+        return self.task_type == 'kiosk_help' and bool(self.parent_id)
+
+    def _cycle_moment(self):
+        self.ensure_one()
+        return self.cycle_started_at or self.create_date
+
+    def _current_cycle_subtasks(self):
+        self.ensure_one()
+        subtasks = self.child_ids.sorted(lambda sub: (sub._cycle_moment(), sub.id))
+        if self.reopened_at:
+            subtasks = subtasks.filtered(lambda sub: sub._cycle_moment() >= self.reopened_at)
+        return subtasks
+
+    def _remote_state_for(self, incoming_state, changed_at=None):
+        self.ensure_one()
+        if not incoming_state or not self._is_help_subtask():
+            return incoming_state or self.state
+        if self.state in self._HELP_SUBTASK_FINAL_STATES:
+            return self.state
+        if changed_at and self.cycle_started_at and changed_at < self.cycle_started_at:
+            return self.state
+        return incoming_state
+
+    def _apply_remote_state(self, incoming_state, acting_employee=False, changed_at=None):
+        self.ensure_one()
+        target_state = self._remote_state_for(incoming_state, changed_at)
+        if target_state == self.state:
+            return False
+        self.with_context(skip_auto_status_history=True, skip_maintainx_push=True).write({'state': target_state})
+        self._after_remote_state(acting_employee)
+        return True
+
+    def _after_remote_state(self, acting_employee=False):
+        self.ensure_one()
+        if not self._is_help_subtask() or self not in self.parent_id._current_cycle_subtasks():
+            return
+        if self.state == self.TECH_STATE_REJECTED:
+            self._finalize_parent_after_rejection()
+            return
+        if self.state != self.TECH_STATE_CLOSED or self.parent_id.state != 'help_tech_requested':
+            return
+        if self._is_supervisor_confirmation_required():
+            self._broadcast_state()
+            self.parent_id._broadcast_state()
+            return
+        live = self.parent_id._current_cycle_subtasks().filtered(
+            lambda sub: sub.state in self._TECH_TRANSITIONABLE_STATES)
+        if not live:
+            self._hand_over_to_operator(acting_employee or self.assigned_id)
 
     def _sync_active_technician_session(self):
         self.ensure_one()
@@ -1200,9 +1360,41 @@ class MesTask(models.Model):
         sup_emp = self.parent_id.supervisor_session_id.employee_id
         self._hand_over_to_operator(sup_emp)
 
-    def _hand_over_to_operator(self, acting_employee):
+    def _closed_moment(self):
         self.ensure_one()
-        now = fields.Datetime.now()
+        entry = self.env['mes.task.status.history'].sudo().search([
+            ('task_id', '=', self.id),
+            '|', ('status', '=ilike', 'done'), ('status', '=ilike', 'completed'),
+        ], order='change_date desc, id desc', limit=1)
+        return entry.change_date or self.write_date
+
+    @api.model
+    def _release_stuck_help_requests(self):
+        parents = self.sudo().search([
+            ('task_type', '=', 'kiosk_help'),
+            ('parent_id', '=', False),
+            ('state', '=', 'help_tech_requested'),
+        ])
+        released = self.browse()
+        for parent in parents:
+            cycle = parent._current_cycle_subtasks()
+            if not cycle or cycle.filtered(lambda sub: sub.state in self._TECH_TRANSITIONABLE_STATES):
+                continue
+            closed = cycle.filtered(lambda sub: sub.state == self.TECH_STATE_CLOSED)[-1:]
+            if not closed:
+                if any(sub.state != self.TECH_STATE_REJECTED for sub in cycle):
+                    continue
+                cycle[-1:]._finalize_parent_after_rejection()
+            elif closed._is_supervisor_confirmation_required():
+                continue
+            else:
+                closed._hand_over_to_operator(closed.assigned_id, closed._closed_moment(), refresh=False)
+            released |= parent
+        return released
+
+    def _hand_over_to_operator(self, acting_employee, closed_at=None, refresh=True):
+        self.ensure_one()
+        now = closed_at or fields.Datetime.now()
         ctx = {'mes_acting_employee_id': acting_employee.id if acting_employee else False}
         delay_min = self.parent_id.machine_id.operator_feedback_delay or 0
         self.with_context(**ctx).write({'state': 'help_supervisor_confirmed'})
@@ -1214,6 +1406,8 @@ class MesTask(models.Model):
         })
         self._broadcast_state()
         self.parent_id._broadcast_state()
+        if refresh:
+            self._after_commit('_refresh_from_maintainx')
 
     def action_operator_confirm(self, operator_session_id, confirmed, comment=None):
         self.ensure_one()
@@ -1226,10 +1420,12 @@ class MesTask(models.Model):
             raise UserError(_("Operator session not found."))
         if session.logout_at:
             raise UserError(_("Operator session has been closed. Please log in again."))
-        if session.role != 'operator':
-            raise UserError(_("Confirmation requires an operator session, got '%s'.", session.role))
         if session.workcenter_id.id != self.machine_id.id:
-            raise UserError(_("Operator must confirm at the requesting machine (%s).", self.machine_id.name))
+            raise UserError(_("Completion must be confirmed at the requesting machine (%s).", self.machine_id.name))
+        role_label = dict(session._fields['role'].selection).get(session.role, session.role)
+        if not self.machine_id.sudo()._kiosk_allowed_session('help', session.id):
+            raise UserError(_("The %s role cannot confirm help requests. Allowed roles are the ones set for the "
+                              "Call For Help button.", role_label))
         now = fields.Datetime.now()
         author_user = (session.user_id or session.employee_id.user_id or self.env.user).id
         op_ctx = {
@@ -1259,20 +1455,21 @@ class MesTask(models.Model):
                 'confirmation_prompt_due_at': False,
             })
             self._notify_supervisors_new_request()
-        self._push_operator_verdict_to_maintainx(session.employee_id, confirmed, comment)
+        self._after_commit('_push_completion_verdict_to_maintainx', session.employee_id,
+                           role_label=role_label, confirmed=confirmed, comment=comment)
         self._broadcast_state()
 
-    def _push_operator_verdict_to_maintainx(self, operator_employee, confirmed, comment):
+    def _push_completion_verdict_to_maintainx(self, acting_employee, role_label, confirmed, comment):
         self.ensure_one()
         company = self.machine_id.company_id or self.company_id or self.env.company
-        author = company.maintainx_comment_author_id or operator_employee
+        author = company.maintainx_comment_author_id or acting_employee
         posts_personally = bool(author and author.sudo().maintainx_api_token)
 
-        parts = ["Operator proved." if confirmed else "Operator unproved."]
+        parts = [f"{role_label} proved." if confirmed else f"{role_label} unproved."]
         if comment:
             parts.append(comment.strip())
-        if operator_employee and not (posts_personally and author == operator_employee):
-            parts.append(f"Operator: {operator_employee.name}")
+        if acting_employee and not (posts_personally and author == acting_employee):
+            parts.append(f"{role_label}: {acting_employee.name}")
         content = " ".join(part for part in parts if part)
 
         for subtask in self._maintainx_linked_subtasks():
@@ -1286,17 +1483,16 @@ class MesTask(models.Model):
 
     def _last_closed_subtask_summary(self):
         self.ensure_one()
-        closed = self.child_ids.filtered(
-            lambda t: t.state == self.TECH_STATE_CLOSED
-        ).sorted('write_date')[-1:]
+        closed = self._current_cycle_subtasks().filtered(
+            lambda t: t.state in (self.TECH_STATE_CLOSED, 'help_supervisor_confirmed')
+        )[-1:]
         if not closed:
             return None
-        subtask = closed._refresh_from_maintainx()
         return {
-            'id': subtask.id,
-            'name': subtask.name,
-            'description': (subtask.description or subtask.operator_description or '').strip(),
-            'technician': subtask.assigned_id.name or '',
+            'id': closed.id,
+            'name': closed.name,
+            'description': (closed.description or closed.operator_description or '').strip(),
+            'technician': closed.assigned_id.name or '',
         }
 
     def _refresh_from_maintainx(self):
@@ -1314,13 +1510,10 @@ class MesTask(models.Model):
             return self
         if not remote:
             return self
-        description = (remote.get('description') or '').strip()
-        if description and description != (self.description or '').strip():
+        changes = self._description_changes(remote.get('description'))
+        if changes:
             self.sudo().with_context(skip_auto_status_history=True,
-                                     skip_maintainx_push=True).write({
-                'description': description,
-                'operator_description': description,
-            })
+                                     skip_maintainx_push=True).write(changes)
             _logger.info("MaintainX description refreshed for task %s before operator prompt", self.id)
         return self
 
@@ -1493,18 +1686,19 @@ class MesTask(models.Model):
             restricted_vals = {
                 'maintainx_updated_at': self._parse_date(wo.get('updatedAt')),
                 'maintainx_data_hash': self._calculate_hash(wo),
-                'state': self._STATUS_MAPPING.get(
-                    str(wo.get('status', '')).upper().strip(), task.state),
+                'state': task._remote_state_for(self._STATUS_MAPPING.get(
+                    str(wo.get('status', '')).upper().strip()), self._parse_date(wo.get('updatedAt'))),
             }
-            incoming_description = (wo.get('description') or '').strip()
-            if incoming_description and incoming_description != (task.description or '').strip():
-                restricted_vals['description'] = incoming_description
-                restricted_vals['operator_description'] = incoming_description
+            description_changes = task._description_changes(wo.get('description'))
+            if description_changes:
+                restricted_vals.update(description_changes)
                 _logger.info("MaintainX description applied to task %s", task.id)
             if vals.get('assigned_id'):
                 restricted_vals['assigned_id'] = vals['assigned_id']
             vals = restricted_vals
         task.with_context(skip_auto_status_history=True, skip_maintainx_push=True).write(vals)
+        if is_help_subtask and old_state != task.state:
+            task._after_remote_state()
 
         if changes:
             html_message = self._format_load_message(changes) 

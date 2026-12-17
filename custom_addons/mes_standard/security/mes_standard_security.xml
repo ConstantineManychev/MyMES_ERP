@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rule_mes_standard_setting_multi_company" model="ir.rule">
+        <field name="name">Standard Settings: Multi-Company</field>
+        <field name="model_id" ref="model_mes_standard_setting"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('workcenter_id.company_id', '=', False), ('workcenter_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_mes_standard_slot_multi_company" model="ir.rule">
+        <field name="name">Standard Components: Multi-Company</field>
+        <field name="model_id" ref="model_mes_standard_slot"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('workcenter_id.company_id', '=', False), ('workcenter_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_mes_machine_component_multi_company" model="ir.rule">
+        <field name="name">Installed Components: Multi-Company</field>
+        <field name="model_id" ref="model_mes_machine_component"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('workcenter_id.company_id', '=', False), ('workcenter_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

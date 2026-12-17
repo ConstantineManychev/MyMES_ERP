@@ -648,7 +648,7 @@ class MesWorkcenter(models.Model):
             ('machine_id', '=', self.id),
             ('task_type', '=', 'kiosk_help'),
             ('parent_id', '=', False),
-            ('state', 'not in', ['help_completed', 'help_rejected', 'cancel']),
+            ('state', 'not in', list(self.env['mes.task']._HELP_REQUEST_INACTIVE_STATES)),
         ], order='priority desc, id desc')
 
     mes_status_label = fields.Char(
@@ -1290,17 +1290,58 @@ class MesWorkcenter(models.Model):
             'current_top_alarm': data.get('top_alarm', 'None')
         })
 
+    def _loss_popup_action(self, tag, title):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.client',
+            'tag': tag,
+            'name': title,
+            'target': 'new',
+            'params': {'workcenter_id': self.id},
+            'context': {'dialog_size': 'large'},
+        }
+
     def action_open_waste_losses(self):
         self.ensure_one()
         if not self.machine_settings_id:
-            return
-        return self.machine_settings_id.action_open_waste_losses()
+            return False
+        return self._loss_popup_action('mes_core.waste_losses_popup', _("Waste Losses: %s", self.name))
+
+    def action_open_oee_breakdown(self):
+        self.ensure_one()
+        if not self.machine_settings_id:
+            return False
+        return self._loss_popup_action('mes_core.oee_breakdown_popup', _("OEE: %s", self.name))
+
+    def _readable_for_popup(self):
+        self.ensure_one()
+        self.check_access_rights('read')
+        self.check_access_rule('read')
+        return self.sudo()
+
+    def get_waste_breakdown(self):
+        workcenter = self._readable_for_popup()
+        if not workcenter.machine_settings_id:
+            return {'ok': False, 'error': _("This machine has no connection settings.")}
+        items, related = workcenter.machine_settings_id._current_waste_breakdown()
+        return {'ok': True, 'machine': workcenter.name, 'items': items, 'related': related}
+
+    def get_oee_breakdown(self):
+        workcenter = self._readable_for_popup()
+        return self.env['mes.oee.breakdown'].sudo().build(workcenter)
 
     def action_open_downtime_losses(self):
         self.ensure_one()
         if not self.machine_settings_id:
-            return
-        return self.machine_settings_id.action_open_downtime_losses()
+            return False
+        return self._loss_popup_action('mes_core.downtime_losses_popup', _("Downtime Losses: %s", self.name))
+
+    def get_downtime_breakdown(self):
+        workcenter = self._readable_for_popup()
+        if not workcenter.machine_settings_id:
+            return {'ok': False, 'error': _("This machine has no connection settings.")}
+        return {'ok': True, 'machine': workcenter.name,
+                'items': workcenter.machine_settings_id._current_downtime_breakdown()}
     
     @api.model
     def _apply_operator_ip_filter(self, domain):

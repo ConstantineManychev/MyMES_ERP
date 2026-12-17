@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_mes_report_mailing_company" model="ir.rule">
+        <field name="name">Report mailings: own companies</field>
+        <field name="model_id" ref="model_mes_report_mailing"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_report_mailing_item_company" model="ir.rule">
+        <field name="name">Mailed reports: own companies</field>
+        <field name="model_id" ref="model_mes_report_mailing_item"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

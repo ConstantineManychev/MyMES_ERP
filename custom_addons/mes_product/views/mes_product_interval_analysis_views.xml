@@ -31,7 +31,7 @@
         <field name="model">mes.performance.alarm</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <pivot string="Stops By Product">
+            <pivot string="Stops By Product" js_class="mes_report_pivot">
                 <field name="workcenter_id" type="row"/>
                 <field name="product_id" type="row"/>
                 <field name="stop_count" type="measure"/>
@@ -47,7 +47,7 @@
         <field name="model">mes.performance.alarm</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <graph string="Stops By Product" type="bar" stacked="1">
+            <graph string="Stops By Product" type="bar" stacked="1" js_class="mes_report_graph">
                 <field name="product_id"/>
                 <field name="loss_id"/>
                 <field name="stop_count" type="measure"/>

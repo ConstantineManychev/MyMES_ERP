@@ -20,7 +20,8 @@
     <menuitem id="menu_mes_planned_downtime"
               name="Planned Downtime"
               parent="menu_mes_documents"
-              action="action_mes_planned_downtime"
+              action="action_mes_downtime_calendar"
+              groups="mes_core.group_mes_manager"
               sequence="40"/>
 
     <menuitem id="menu_mes_analytics"
@@ -39,6 +40,12 @@
               parent="menu_mes_analytics" 
               action="action_mes_alarm_wizard" 
               sequence="16"/>
+
+    <menuitem id="menu_mes_process_events"
+              name="Process Events"
+              parent="menu_mes_analytics"
+              action="action_mes_process_event"
+              sequence="18"/>
 
     <menuitem id="menu_mes_reject_analytics" 
               name="Reject Analysis" 
@@ -100,10 +107,10 @@
               action="action_mes_process" 
               sequence="50"/>
               
-    <menuitem id="menu_mes_planned_downtime" 
-              name="Planned Downtime Rules" 
-              parent="menu_mes_catalogues" 
-              action="action_mes_planned_downtime" 
+    <menuitem id="menu_mes_planned_downtime_records"
+              name="Planned Downtime Records"
+              parent="menu_mes_catalogues"
+              action="action_mes_planned_downtime"
               sequence="100"/>
               
     <menuitem id="menu_mes_settings" 
@@ -159,5 +166,12 @@
               parent="menu_mes_tools" 
               action="action_mes_recalc_downtime_wiz" 
               sequence="30"/>
+
+    <menuitem id="menu_mes_process_event_rebuild"
+              name="Build Process Events Again"
+              parent="menu_mes_tools"
+              action="action_mes_process_event_rebuild"
+              groups="mes_core.group_mes_manager"
+              sequence="35"/>
 
 </odoo>

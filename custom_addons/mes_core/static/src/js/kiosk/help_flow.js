@@ -14,6 +14,7 @@ export class KioskHelpFlow extends Component {
         sessions: Object,
         workcenterId: { type: Number, optional: true },
         supervisorConfirmationRequired: { type: Boolean, optional: true },
+        helpRoles: { type: Array, optional: true },
         readonly: { type: Boolean, optional: true },
         onRefresh: Function,
     };
@@ -38,12 +39,20 @@ export class KioskHelpFlow extends Component {
     get task() { return this.props.helpRequest; }
     get supervisorSession() { return this.props.sessions?.supervisor; }
     get technicianSession() { return this.props.sessions?.technician; }
-    get operatorSession() { return this.props.sessions?.operator; }
+
+    get confirmSession() {
+        const allowed = this.props.helpRoles || [];
+        const sessions = this.props.sessions || {};
+        const role = ["operator", "supervisor", "technician"].find((code) => allowed.includes(code) && sessions[code]);
+        return role ? sessions[role] : null;
+    }
 
     get activeSubtask() {
-        return (this.task?.subtasks || []).find(
-            (s) => !['help_supervisor_confirmed', 'help_completed', 'cancel'].includes(s.state)
-        ) || null;
+        const latest = (this.task?.subtasks || [])[0];
+        if (!latest || ['help_supervisor_confirmed', 'help_completed', 'cancel'].includes(latest.state)) {
+            return null;
+        }
+        return latest;
     }
 
     get canEditReason() {
@@ -168,13 +177,14 @@ export class KioskHelpFlow extends Component {
         this.call(`/mes/kiosk/help/${sub.id}/supervisor_confirm`, {});
     }
 
-    onOperatorConfirm(confirmed) {
-        if (!this.operatorSession) {
-            this.notification.add(_t("Operator session is required."), { type: "warning" });
+    onConfirmCompletion(confirmed) {
+        const session = this.confirmSession;
+        if (!session) {
+            this.notification.add(_t("Log in with a role allowed to call for help."), { type: "warning" });
             return;
         }
         this.call(`/mes/kiosk/help/${this.task.id}/operator_confirm`, {
-            operator_session_id: this.operatorSession.id,
+            operator_session_id: session.id,
             confirmed,
             comment: this.state.confirmComment,
         });

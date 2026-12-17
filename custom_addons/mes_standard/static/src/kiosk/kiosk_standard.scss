@@ -1,0 +1,116 @@
+.o_mes_standard_button {
+    margin-left: 0.75rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.o_mes_kiosk_standard_modal {
+    max-width: 960px;
+
+    .o_mes_standard_product {
+        display: flex;
+        gap: 0.5rem;
+        align-items: baseline;
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        background: var(--mes-kiosk-surface-2, rgba(255, 255, 255, 0.06));
+        color: var(--mes-kiosk-text);
+        font-weight: 600;
+    }
+
+    .o_mes_standard_product_unknown {
+        color: var(--mes-kiosk-warning);
+        font-weight: 500;
+    }
+
+    .o_mes_standard_label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--mes-kiosk-muted);
+    }
+
+    .o_mes_standard_problem_count {
+        display: inline-block;
+        min-width: 1.4em;
+        margin-left: 0.3rem;
+        padding: 0 0.35em;
+        border-radius: 0.7em;
+        background: var(--mes-kiosk-danger);
+        color: #fff;
+        font-size: 0.8em;
+        text-align: center;
+    }
+
+    .o_mes_standard_body {
+        overflow-x: auto;
+    }
+
+    .o_mes_standard_empty {
+        padding: 1rem 0;
+        color: var(--mes-kiosk-muted);
+    }
+
+    .o_mes_standard_table {
+        width: 100%;
+        border-collapse: collapse;
+        color: var(--mes-kiosk-text);
+
+        th,
+        td {
+            padding: 0.45rem 0.6rem;
+            border-bottom: 1px solid var(--mes-kiosk-border, rgba(255, 255, 255, 0.08));
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--mes-kiosk-muted);
+        }
+
+        .o_mes_standard_group td {
+            padding-top: 0.8rem;
+            font-weight: 700;
+            color: var(--mes-kiosk-accent);
+        }
+
+        .o_mes_standard_value,
+        .o_mes_standard_status {
+            white-space: nowrap;
+        }
+
+        .o_mes_standard_value {
+            font-weight: 700;
+        }
+
+        .o_mes_standard_condition {
+            font-size: 0.8rem;
+            color: var(--mes-kiosk-muted);
+        }
+
+        .o_mes_standard_mismatch {
+            .o_mes_standard_status,
+            td:nth-child(4) {
+                color: var(--mes-kiosk-danger);
+                font-weight: 700;
+            }
+        }
+
+        .o_mes_standard_unknown .o_mes_standard_status,
+        .o_mes_standard_conflict,
+        .o_mes_standard_conflict .o_mes_standard_condition {
+            color: var(--mes-kiosk-warning);
+        }
+
+        .o_mes_standard_ok .o_mes_standard_status {
+            color: var(--mes-kiosk-success);
+        }
+    }
+}

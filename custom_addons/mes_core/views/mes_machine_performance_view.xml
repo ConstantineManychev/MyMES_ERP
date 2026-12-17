@@ -39,6 +39,7 @@
                         <group>
                             <field name="machine_id"/>
                             <field name="company_id"/>
+                            <field name="login_counts_state" invisible="not login_counts_state"/>
                         </group>
                     </group>
                     
@@ -71,6 +72,8 @@
                                     <field name="start_time"/>
                                     <field name="end_time"/>
                                     <field name="loss_id"/>
+                                    <field name="override_rule_id" optional="hide"/>
+                                    <field name="reason_set_manually" optional="hide"/>
                                     <field name="duration" sum="Total Downtime"/>
                                     <field name="comment"/>
                                 </tree>
@@ -108,6 +111,21 @@
                                     <field name="role"/>
                                     <field name="login_method"/>
                                     <field name="duration_minutes" sum="Total min" widget="float_time"/>
+                                    <button name="action_open_login_counts" type="object" string="Counts"
+                                            icon="fa-list-ol" class="btn-link" groups="mes_core.group_mes_manager"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Counts By Login" name="login_counts" groups="mes_core.group_mes_manager">
+                            <field name="login_count_ids" readonly="1">
+                                <tree>
+                                    <field name="employee_id"/>
+                                    <field name="role"/>
+                                    <field name="product_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="count_id"/>
+                                    <field name="qty" sum="Total"/>
                                 </tree>
                             </field>
                         </page>

@@ -19,7 +19,7 @@
         <field name="name">mes.telemetry.hourly.fdw.pivot</field>
         <field name="model">mes.telemetry.hourly.fdw</field>
         <field name="arch" type="xml">
-            <pivot string="Telemetry Analysis" sample="1">
+            <pivot string="Telemetry Analysis" sample="1" js_class="mes_report_pivot">
                 <field name="bucket" type="row" interval="day"/>
                 <field name="machine_name" type="row"/>
                 <field name="tag_name" type="col"/>
@@ -33,7 +33,7 @@
         <field name="name">mes.telemetry.hourly.fdw.graph</field>
         <field name="model">mes.telemetry.hourly.fdw</field>
         <field name="arch" type="xml">
-            <graph string="Telemetry Trends" sample="1">
+            <graph string="Telemetry Trends" sample="1" js_class="mes_report_graph">
                 <field name="bucket" interval="hour"/>
                 <field name="machine_name"/>
                 <field name="avg_val" type="measure"/>
@@ -52,10 +52,11 @@
         <field name="model">mes.anomaly.report</field>
         <field name="arch" type="xml">
             <tree string="Anomalies" create="0" edit="0" delete="0"
-                  default_order="severity_rank desc, z_score desc"
+                  default_order="severity_rank desc, deviation desc"
                   decoration-danger="status == 'critical'"
                   decoration-info="status == 'new'"
                   decoration-warning="status == 'warning'"
+                  decoration-success="status in ('improved', 'much_improved')"
                   decoration-muted="status in ('normal', 'insufficient', 'gap')">
                 <header>
                     <button name="action_refresh" type="object" string="Refresh" display="always"
@@ -93,7 +94,8 @@
                        decoration-danger="status == 'critical'"
                        decoration-info="status == 'new'"
                        decoration-warning="status == 'warning'"
-                       decoration-success="status == 'normal'"/>
+                       decoration-success="status in ('improved', 'much_improved')"
+                       decoration-muted="status == 'normal'"/>
                 <field name="computed_at" optional="hide"/>
             </tree>
         </field>
@@ -118,6 +120,10 @@
                         domain="[('status', '=', 'new')]"/>
                 <filter name="data_gap" string="Data Gap"
                         domain="[('status', '=', 'gap')]"/>
+                <filter name="improved" string="Improved"
+                        domain="[('status', 'in', ['improved', 'much_improved'])]"/>
+                <filter name="much_improved" string="Much Improved"
+                        domain="[('status', '=', 'much_improved')]"/>
                 <separator/>
                 <filter name="stops" string="Stops" domain="[('kind', '=', 'stop')]"/>
                 <filter name="waste" string="Waste" domain="[('kind', '=', 'waste')]"/>
@@ -145,7 +151,7 @@
         <field name="context">{'search_default_group_machine': 1, 'search_default_current_shift': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No shift has started yet</p>
-            <p>Each shift is compared with the most recent completed shifts of the same machine (up to 20, within 45 days), for the same product only, per hour of runtime: stops per run hour, downtime as a share of runtime, average stop length and waste per run hour. Shifts where a problem did not occur count as zero. Stops during planned downtime or technician work, and reasons excluded on the event, are left out; unclosed stops end with their shift. A problem never seen before in those shifts is flagged as new. Warning and Critical also need an excess above the limits in the MES settings. The Current Shift filter shows only the shifts running now; remove it to see the last day.</p>
+            <p>Each shift is compared with the most recent completed shifts of the same machine (up to 20, within 45 days), for the same product only, per hour of runtime: stops per run hour, downtime as a share of runtime, average stop length and waste per run hour. Shifts where a problem did not occur count as zero. Stops during planned downtime or technician work, and reasons excluded on the event, are left out; unclosed stops end with their shift. A problem never seen before in those shifts is flagged as new. Warning and Critical also need an excess above the limits in the MES settings. Reasons that are clearly better than usual, with a saving above the same limits, are marked Improved or Much Improved; a reason that has not happened at all this shift is listed only then. The Current Shift filter shows only the shifts running now; remove it to see the last day.</p>
         </field>
     </record>
 

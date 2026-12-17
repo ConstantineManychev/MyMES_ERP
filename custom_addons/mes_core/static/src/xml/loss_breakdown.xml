@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mes_core.WasteLossTable">
+        <div class="o_mes_lb_waste">
+            <div t-att-class="classes.tabs">
+                <button type="button" class="btn btn-sm o_mes_lb_tab"
+                        t-att-class="state.tab === 'all' ? 'btn-primary' : 'btn-outline-secondary'"
+                        t-on-click="() => this.selectTab('all')">All</button>
+                <button type="button" class="btn btn-sm o_mes_lb_tab"
+                        t-att-class="state.tab === 'no_wheel' ? 'btn-primary' : 'btn-outline-secondary'"
+                        t-on-click="() => this.selectTab('no_wheel')">No Wheel</button>
+                <t t-foreach="wheelTabs" t-as="wheel" t-key="wheel">
+                    <button type="button" class="btn btn-sm o_mes_lb_tab"
+                            t-att-class="state.tab === 'wheel_' + wheel ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-on-click="() => this.selectTab('wheel_' + wheel)">
+                        Wheel <t t-esc="wheel"/>
+                        <span class="o_mes_kiosk_wheel_total">(<t t-esc="formatTotal(wheelTotals[wheel])"/>)</span>
+                    </button>
+                </t>
+            </div>
+            <div t-att-class="classes.body">
+                <div t-if="!rows.length" class="text-center text-muted p-4">No data for current shift.</div>
+                <table t-else="" t-att-class="classes.table">
+                    <thead>
+                        <tr>
+                            <th t-on-click="() => this.sortBy('name')">Waste Type <span t-esc="sortMark('name')"/></th>
+                            <th class="text-end" t-on-click="() => this.sortBy('total')">Total <span t-esc="sortMark('total')"/></th>
+                            <th class="text-end" t-on-click="() => this.sortBy('per_hour')">per Hour <span t-esc="sortMark('per_hour')"/></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row" t-key="row.key"
+                            t-att-class="{'o_mes_lb_child': row.depth > 0, 'o_mes_lb_zero': row.item.placeholder, 'o_mes_kiosk_loss_row_clickable': props.onSelect and row.item.count_id}"
+                            t-on-click="() => this.select(row)">
+                            <td>
+                                <span class="o_mes_lb_name" t-att-style="indent(row)">
+                                    <button t-if="row.childCount" type="button" class="o_mes_lb_toggle"
+                                            t-att-title="toggleTitle(row)"
+                                            t-on-click.stop="() => this.toggle(row)" t-esc="row.open ? '−' : '+'"/>
+                                    <span t-else="" class="o_mes_lb_toggle_space"/>
+                                    <span t-esc="row.item.name"/>
+                                    <span t-if="row.childCount" class="o_mes_lb_child_count" t-esc="'(' + row.childCount + ')'"/>
+                                </span>
+                            </td>
+                            <td class="text-end" t-esc="formatTotal(row.item.total)"/>
+                            <td class="text-end" t-esc="formatRate(row.item.per_hour)"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeLossTable">
+        <div t-att-class="classes.body">
+            <div t-if="!props.items.length" class="text-center text-muted p-4">No data for current shift.</div>
+            <table t-else="" t-att-class="classes.table + ' o_mes_lb_dt_table'">
+                <thead>
+                    <tr>
+                        <th t-on-click="() => this.sortBy('name')">Event <span t-esc="sortMark('name')"/></th>
+                        <th class="text-end" t-on-click="() => this.sortBy('frequency')">Freq <span t-esc="sortMark('frequency')"/></th>
+                        <th class="text-end" t-on-click="() => this.sortBy('freq_per_hour')">Freq/h <span t-esc="sortMark('freq_per_hour')"/></th>
+                        <th class="text-end" t-on-click="() => this.sortBy('duration_min')">Duration (min) <span t-esc="sortMark('duration_min')"/></th>
+                        <th class="text-end" t-on-click="() => this.sortBy('avg_duration_per_stop')">Avg (min) <span t-esc="sortMark('avg_duration_per_stop')"/></th>
+                        <th class="text-end" t-on-click="() => this.sortBy('duration_per_hour')">min/h <span t-esc="sortMark('duration_per_hour')"/></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="rows" t-as="row" t-key="row.key" t-att-class="{'o_mes_lb_child': row.depth > 0}">
+                        <td>
+                            <span class="o_mes_lb_name" t-att-style="indent(row)">
+                                <button t-if="row.childCount" type="button" class="o_mes_lb_toggle"
+                                        t-att-title="toggleTitle(row)"
+                                        t-on-click.stop="() => this.toggle(row)" t-esc="row.open ? '−' : '+'"/>
+                                <span t-else="" class="o_mes_lb_toggle_space"/>
+                                <span t-att-class="{'o_mes_lb_comment': row.depth > 0, 'o_mes_lb_no_comment': row.item.no_comment}"
+                                      t-esc="row.item.name"/>
+                                <span t-if="row.childCount" class="o_mes_lb_child_count" t-esc="'(' + row.childCount + ')'"/>
+                            </span>
+                        </td>
+                        <td class="text-end" t-esc="row.item.frequency"/>
+                        <td class="text-end" t-esc="fixed(row.item.freq_per_hour, 2)"/>
+                        <td class="text-end" t-esc="fixed(row.item.duration_min, 1)"/>
+                        <td class="text-end" t-esc="fixed(row.item.avg_duration_per_stop, 1)"/>
+                        <td class="text-end" t-esc="fixed(row.item.duration_per_hour, 1)"/>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="o_mes_lb_total">
+                        <td>Total</td>
+                        <td class="text-end" t-esc="totals.frequency"/>
+                        <td class="text-end" t-esc="fixed(totals.freq_per_hour, 2)"/>
+                        <td class="text-end" t-esc="fixed(totals.duration_min, 1)"/>
+                        <td class="text-end" t-esc="fixed(totals.avg_duration_per_stop, 1)"/>
+                        <td class="text-end" t-esc="fixed(totals.duration_per_hour, 1)"/>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </t>
+
+    <t t-name="mes_core.OeeDetailTable">
+        <table t-att-class="props.tableClass or 'table table-sm o_mes_oee_detail'">
+            <thead>
+                <tr>
+                    <th>Name</th><th class="text-end">%</th>
+                    <th class="text-end">Qty</th><th class="text-end">/h</th>
+                    <th class="text-end">Duration</th><th class="text-end">ø</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="rows" t-as="row" t-key="row.key" t-att-class="{'o_mes_lb_child': row.depth > 0}">
+                    <td t-attf-class="{{ row.item.calculable ? 'o_mes_oee_calc' : '' }}">
+                        <span class="o_mes_lb_name" t-att-style="indent(row)">
+                            <button t-if="row.childCount" type="button" class="o_mes_lb_toggle"
+                                    t-att-title="toggleTitle(row)"
+                                    t-on-click.stop="() => this.toggle(row)" t-esc="row.open ? '−' : '+'"/>
+                            <span t-elif="row.item.kind === 'count'" class="o_mes_lb_toggle_space"/>
+                            <span t-esc="row.item.name"/>
+                            <span t-if="row.childCount" class="o_mes_lb_child_count" t-esc="'(' + row.childCount + ')'"/>
+                        </span>
+                    </td>
+                    <td class="text-end"><t t-esc="row.item.pct"/>%</td>
+                    <td class="text-end"><t t-esc="row.item.qty"/></td>
+                    <td class="text-end"><t t-esc="row.item.per_hour"/></td>
+                    <td class="text-end"><t t-esc="row.item.duration_text"/></td>
+                    <td class="text-end"><t t-esc="row.item.avg_text"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="mes_core.OeeBreakdownTree">
+        <div class="o_mes_lb_oee_tree">
+            <div class="o_mes_oee_row o_mes_oee_machine">
+                <div class="o_mes_oee_name">Machine</div>
+                <t t-call="mes_core.OeeBlocks">
+                    <t t-set="node" t-value="props.data.machine"/>
+                </t>
+                <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more" title="Details"
+                        t-on-click="(ev) => this.detail(props.data.machine, 'machine', ev)">…</button>
+            </div>
+            <t t-foreach="props.data.streams" t-as="stream" t-key="stream.key">
+                <div class="o_mes_oee_row o_mes_oee_stream" t-on-click="() => this.toggle(stream.key)">
+                    <div class="o_mes_oee_name">
+                        <span class="o_mes_oee_toggle" t-esc="isOpen(stream.key) ? '−' : '+'"/>
+                        <t t-esc="stream.name"/>
+                    </div>
+                    <t t-call="mes_core.OeeBlocks">
+                        <t t-set="node" t-value="stream"/>
+                    </t>
+                    <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more" title="Details"
+                            t-on-click="(ev) => this.detail(stream, 'stream', ev)">…</button>
+                </div>
+                <t t-if="isOpen(stream.key)">
+                    <t t-foreach="stream.parts" t-as="part" t-key="part.key">
+                        <div class="o_mes_oee_row o_mes_oee_part" t-on-click="() => this.toggle(part.key)">
+                            <div class="o_mes_oee_name">
+                                <span class="o_mes_oee_toggle" t-if="part.pieces.length"
+                                      t-esc="isOpen(part.key) ? '−' : '+'"/>
+                                <t t-esc="part.name"/>
+                            </div>
+                            <t t-call="mes_core.OeeBlocks">
+                                <t t-set="node" t-value="part"/>
+                            </t>
+                            <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more" title="Details"
+                                    t-on-click="(ev) => this.detail(part, 'part', ev)">…</button>
+                        </div>
+                        <t t-if="isOpen(part.key)">
+                            <div t-foreach="part.pieces" t-as="piece" t-key="piece.key"
+                                 class="o_mes_oee_row o_mes_oee_piece">
+                                <div class="o_mes_oee_name"><t t-esc="piece.name"/></div>
+                                <t t-call="mes_core.OeeBlocks">
+                                    <t t-set="node" t-value="piece"/>
+                                </t>
+                                <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more" title="Details"
+                                        t-on-click="(ev) => this.detail(piece, 'piece', ev)">…</button>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.WasteLossesPopup">
+        <div class="o_mes_lb o_mes_lb_popup">
+            <div t-if="state.loading" class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+            <div t-elif="state.error" class="alert alert-warning m-3" t-esc="state.error"/>
+            <t t-else="">
+                <div class="o_mes_lb_toolbar">
+                    <span class="text-muted">Current shift, planned working time only</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="Refresh" t-on-click="load">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+                <WasteLossTable items="state.items" related="state.related" variant="'backend'"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeLossesPopup">
+        <div class="o_mes_lb o_mes_lb_popup">
+            <div t-if="state.loading" class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+            <div t-elif="state.error" class="alert alert-warning m-3" t-esc="state.error"/>
+            <t t-else="">
+                <div class="o_mes_lb_toolbar">
+                    <span class="text-muted">Current shift, planned working time only</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="Refresh" t-on-click="load">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+                <DowntimeLossTable items="state.items" variant="'backend'"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.OeeBreakdownPopup">
+        <div class="o_mes_lb o_mes_lb_popup">
+            <div t-if="state.loading" class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+            <div t-elif="state.error" class="alert alert-warning m-3" t-esc="state.error"/>
+            <t t-elif="state.detail">
+                <div class="o_mes_lb_toolbar">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="closeDetail">
+                        <i class="fa fa-arrow-left me-1"/>Back
+                    </button>
+                    <strong t-esc="state.detail.title"/>
+                </div>
+                <div class="o_mes_lb_body">
+                    <div t-if="!state.detail.items.length" class="text-muted p-2">Nothing recorded for this shift.</div>
+                    <OeeDetailTable t-else="" items="state.detail.items" tableClass="'table table-sm table-hover o_mes_oee_detail o_mes_lb_table'"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="o_mes_lb_toolbar">
+                    <span class="text-muted" t-esc="runtimeText"/>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="Refresh" t-on-click="load">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+                <div class="o_mes_lb_legend text-muted small">
+                    <span><span class="o_mes_lb_swatch o_mes_oee_waste"/>Waste: share, quantity, per hour</span>
+                    <span><span class="o_mes_lb_swatch o_mes_oee_dt"/>Downtime: share, stops, per hour, duration, average</span>
+                </div>
+                <div class="o_mes_lb_body">
+                    <OeeBreakdownTree data="state.data" onDetail.bind="openDetail"/>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

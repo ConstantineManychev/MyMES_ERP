@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_insight_ask_form" model="ir.ui.view">
+        <field name="name">mes.insight.ask.form</field>
+        <field name="model">mes.insight.ask</field>
+        <field name="arch" type="xml">
+            <form string="Ask About Production">
+                <group>
+                    <field name="question" placeholder="What got worse on M8 since yesterday? Has the Wheel 8 problem on M11 been fixed before?"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not warning">
+                    <field name="warning" nolabel="1"/>
+                </div>
+                <field name="answer_html" nolabel="1" invisible="not answer_html"/>
+                <footer>
+                    <button name="action_ask" type="object" string="Ask" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_insight_ask" model="ir.actions.act_window">
+        <field name="name">Ask About Production</field>
+        <field name="res_model">mes.insight.ask</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'large'}</field>
+    </record>
+
+</odoo>

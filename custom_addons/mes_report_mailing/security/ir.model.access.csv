@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mes_report_mailing_manager,mes.report.mailing.manager,model_mes_report_mailing,mes_core.group_mes_manager,1,1,1,1
+access_mes_report_mailing_item_manager,mes.report.mailing.item.manager,model_mes_report_mailing_item,mes_core.group_mes_manager,1,1,1,1
+access_mes_report_mailing_preview_manager,mes.report.mailing.preview.manager,model_mes_report_mailing_preview,mes_core.group_mes_manager,1,1,1,1

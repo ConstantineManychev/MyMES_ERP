@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mrp_workcenter_form_insight" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.mes.insight</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="insight_priority" groups="mes_core.group_mes_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

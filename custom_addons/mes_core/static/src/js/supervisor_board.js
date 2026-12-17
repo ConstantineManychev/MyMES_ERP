@@ -5,6 +5,7 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 import { acceptLiveStatus, newerSavedStatus, savedStatusIsCurrent } from "./live_status";
+import { MesBoardProcessStrip } from "./board_process_strip";
 
 const VIEW_STORAGE_KEY = "mes_supervisor_board_view";
 const BUS_REFRESH_DELAY_MS = 1500;
@@ -86,6 +87,7 @@ export function oeeTone(value)
 export class MesSupervisorBoard extends Component
 {
     static template = "mes_core.SupervisorBoard";
+    static components = { MesBoardProcessStrip };
     static props = ["*"];
 
     setup()
@@ -471,6 +473,17 @@ export class MesSupervisorBoard extends Component
             res_id: help.open_id,
             views: [[false, "form"]],
             target: "current",
+        });
+    }
+
+    async openOee(machine)
+    {
+        await this.actionService.doActionButton({
+            type: "object",
+            name: "action_open_oee_breakdown",
+            resModel: "mrp.workcenter",
+            resId: machine.id,
+            context: {},
         });
     }
 

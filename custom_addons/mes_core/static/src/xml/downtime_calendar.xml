@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mes_core.DowntimeCalendar">
+        <div class="o_mes_dtc">
+            <div class="o_mes_dtc_toolbar">
+                <div class="o_mes_dtc_nav">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-secondary o_mes_dtc_prev" title="Previous"
+                                t-on-click="goPrevious">
+                            <i class="fa fa-chevron-left"/>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary o_mes_dtc_today" t-on-click="goToday">
+                            Today
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary o_mes_dtc_next" title="Next"
+                                t-on-click="goNext">
+                            <i class="fa fa-chevron-right"/>
+                        </button>
+                    </div>
+                    <h2 class="o_mes_dtc_title" t-esc="title"/>
+                    <input type="date" class="form-control form-control-sm o_mes_dtc_jump" title="Go to date"
+                           t-att-value="state.anchor" t-on-change="onJump"/>
+                    <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin text-muted"/>
+                </div>
+                <div class="o_mes_dtc_controls">
+                    <div class="btn-group o_mes_dtc_zoom" role="group">
+                        <t t-foreach="zooms" t-as="zoom" t-key="zoom.key">
+                            <button type="button" class="btn"
+                                    t-att-class="state.zoom === zoom.key ? 'btn-primary' : 'btn-outline-secondary'"
+                                    t-att-data-zoom="zoom.key"
+                                    t-on-click="() => this.setZoom(zoom.key)" t-esc="zoom.label"/>
+                        </t>
+                    </div>
+                    <div class="btn-group o_mes_dtc_kinds" role="group">
+                        <t t-foreach="allKinds" t-as="kind" t-key="kind.key">
+                            <button type="button" class="btn btn-outline-secondary o_mes_dtc_kind_toggle"
+                                    t-attf-class="o_kind_{{kind.key}} {{state.kinds[kind.key] ? 'active' : ''}}"
+                                    t-on-click="() => this.toggleKind(kind.key)">
+                                <span class="o_mes_dtc_swatch"/>
+                                <t t-esc="kind.label"/>
+                            </button>
+                        </t>
+                    </div>
+                    <div class="o_mes_dtc_machine_filter">
+                        <button type="button" class="btn btn-outline-secondary o_mes_dtc_machine_button"
+                                t-att-class="{'o_filtered': state.machineIds.length}" t-on-click="toggleMachineMenu">
+                            <i class="fa fa-cogs me-1"/>
+                            <t t-esc="machineFilterLabel"/>
+                            <i class="fa fa-caret-down ms-1"/>
+                        </button>
+                        <t t-if="state.machineMenu">
+                            <div class="o_mes_dtc_backdrop" t-on-click="closeMachineMenu"/>
+                            <div class="o_mes_dtc_popover">
+                                <DowntimeMachinePicker machines="state.options.machines"
+                                                       selected="state.draftMachineIds"
+                                                       onChange.bind="setDraftMachines"/>
+                                <div class="o_mes_dtc_popover_footer">
+                                    <button type="button" class="btn btn-sm btn-link" t-on-click="clearMachines">
+                                        Show all machines
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary o_mes_dtc_apply_machines"
+                                            t-on-click="applyMachines">
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary" title="All planned downtime records"
+                            t-on-click="openRecords">
+                        <i class="fa fa-list me-1"/>
+                        Records
+                    </button>
+                    <button type="button" class="btn btn-outline-primary o_mes_dtc_change_regular"
+                            title="Change the regular downtime of some machines from a chosen moment"
+                            t-on-click="openScheduleChange">
+                        <i class="fa fa-calendar-check-o me-1"/>
+                        Change regular
+                    </button>
+                    <button type="button" class="btn btn-primary o_mes_dtc_plan" t-on-click="openPlan">
+                        <i class="fa fa-plus me-1"/>
+                        Plan downtime
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="state.view" class="o_mes_dtc_summary">
+                <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                    <div class="o_mes_dtc_summary_item" t-att-class="'o_kind_' + section.key">
+                        <span class="o_mes_dtc_swatch"/>
+                        <strong t-esc="section.label"/>
+                        <span t-esc="totalText(section.key)"/>
+                    </div>
+                </t>
+                <div class="o_mes_dtc_legend text-muted">
+                    <span><span class="o_mes_dtc_legend_mark o_running"/>Running now</span>
+                    <span><span class="o_mes_dtc_legend_mark o_projected"/>Planned beyond the generated schedule</span>
+                    <span><span class="o_mes_dtc_legend_mark o_cancelled"/>Cancelled</span>
+                </div>
+            </div>
+
+            <t t-if="state.view">
+                <t t-if="state.view.zoom === 'week'" t-call="mes_core.DowntimeCalendar.Week"/>
+                <t t-elif="state.view.zoom === 'weeks'" t-call="mes_core.DowntimeCalendar.Weeks"/>
+                <t t-else="" t-call="mes_core.DowntimeCalendar.Months"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeCalendar.Week">
+        <div class="o_mes_dtc_week">
+            <t t-foreach="state.view.days" t-as="day" t-key="day.date">
+                <div class="o_mes_dtc_day" t-att-class="{'o_today': day.is_today, 'o_past': day.is_past}"
+                     t-att-data-date="day.date">
+                    <div class="o_mes_dtc_day_head">
+                        <span class="o_mes_dtc_day_name" t-esc="dayName(day)"/>
+                        <span class="o_mes_dtc_day_date" t-esc="dayDate(day)"/>
+                    </div>
+                    <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                        <div class="o_mes_dtc_section" t-att-class="'o_kind_' + section.key">
+                            <div class="o_mes_dtc_section_head">
+                                <span class="o_mes_dtc_swatch"/>
+                                <t t-esc="section.label"/>
+                                <span t-if="day.groups[section.key].length" class="o_mes_dtc_section_count"
+                                      t-esc="day.groups[section.key].length"/>
+                            </div>
+                            <div t-if="!day.groups[section.key].length" class="o_mes_dtc_empty">—</div>
+                            <t t-foreach="day.groups[section.key]" t-as="group" t-key="group.key">
+                                <div class="o_mes_dtc_card" role="button" t-att-class="cardClass(group)"
+                                     t-att-style="cardStyle(group)" t-att-data-rule="group.rule_id"
+                                     t-on-click="() => this.openGroup(group)">
+                                    <div class="o_mes_dtc_card_time">
+                                        <i t-if="group.starts_before" class="fa fa-angle-double-left"
+                                           title="Started on an earlier day"/>
+                                        <span t-esc="cardTime(group, day)"/>
+                                        <i t-if="group.ends_after" class="fa fa-angle-double-right"
+                                           title="Continues on the next day"/>
+                                    </div>
+                                    <div class="o_mes_dtc_card_name" t-esc="group.rule_name"/>
+                                    <div class="o_mes_dtc_card_machines">
+                                        <t t-if="group.count &lt;= visibleMachines">
+                                            <span t-esc="machineNames(group)"/>
+                                        </t>
+                                        <t t-else="">
+                                            <button type="button" class="btn btn-link p-0 o_mes_dtc_more"
+                                                    t-on-click.stop="() => this.toggleExpanded(group.key)">
+                                                <t t-esc="machineCount(group)"/>
+                                                <i t-att-class="state.expanded[group.key] ? 'fa fa-caret-up ms-1' : 'fa fa-caret-down ms-1'"/>
+                                            </button>
+                                            <ul t-if="state.expanded[group.key]" class="o_mes_dtc_machine_list">
+                                                <li t-foreach="group.machines" t-as="machine" t-key="machine.id"
+                                                    t-esc="machine.name"/>
+                                            </ul>
+                                        </t>
+                                    </div>
+                                    <div class="o_mes_dtc_badges">
+                                        <span t-if="group.status === 'running' and day.is_today" class="o_mes_dtc_badge o_running">Now</span>
+                                        <span t-if="group.cancelled" class="o_mes_dtc_badge o_cancelled">Cancelled</span>
+                                        <span t-if="group.moved" class="o_mes_dtc_badge o_moved">Changed</span>
+                                        <span t-if="group.open_ended" class="o_mes_dtc_badge">Until stopped</span>
+                                        <span t-if="isPm(group)" class="o_mes_dtc_badge">PM</span>
+                                        <span t-if="!group.rule_active" class="o_mes_dtc_badge">Archived</span>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeCalendar.Weeks">
+        <div class="o_mes_dtc_weeks">
+            <div class="o_mes_dtc_weeks_row o_mes_dtc_weeks_head">
+                <div>Week</div>
+                <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                    <div t-att-class="'o_kind_' + section.key">
+                        <span class="o_mes_dtc_swatch"/>
+                        <t t-esc="section.label"/>
+                    </div>
+                </t>
+            </div>
+            <t t-foreach="state.view.weeks" t-as="week" t-key="week.start">
+                <div class="o_mes_dtc_weeks_row"
+                     t-att-class="{'o_current': week.is_current, 'o_outside': week.outside}">
+                    <button type="button" class="btn btn-link o_mes_dtc_week_label" title="Open this week"
+                            t-on-click="() => this.setZoom('week', week.start)">
+                        <strong t-esc="weekNumber(week)"/>
+                        <span t-esc="weekRange(week)"/>
+                    </button>
+                    <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                        <t t-set="stats" t-value="week[section.key]"/>
+                        <t t-set="chipKey" t-value="week.start + section.key"/>
+                        <div class="o_mes_dtc_week_cell" t-att-class="'o_kind_' + section.key">
+                            <div class="o_mes_dtc_stat">
+                                <span t-esc="statText(stats)"/>
+                            </div>
+                            <div class="o_mes_dtc_chips">
+                                <t t-foreach="visibleChips(stats.machines, chipKey)" t-as="machine" t-key="machine.id">
+                                    <span class="o_mes_dtc_chip">
+                                        <t t-esc="machine.name"/>
+                                        <small><t t-esc="machine.count"/> · <t t-esc="hours(machine.hours)"/></small>
+                                    </span>
+                                </t>
+                                <button t-if="stats.machines.length > chipLimit" type="button"
+                                        class="btn btn-link btn-sm p-0"
+                                        t-on-click="() => this.toggleExpanded(chipKey)"
+                                        t-esc="moreLabel(stats.machines, chipKey)"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeCalendar.Months">
+        <div class="o_mes_dtc_months">
+            <t t-foreach="state.view.months" t-as="month" t-key="month.start">
+                <div class="o_mes_dtc_month" t-att-class="{'o_current': month.is_current}">
+                    <button type="button" class="btn btn-link o_mes_dtc_month_head" title="Open the weeks of this month"
+                            t-on-click="() => this.setZoom('weeks', month.start)" t-esc="monthName(month)"/>
+                    <div class="o_mes_dtc_month_totals">
+                        <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                            <div class="o_mes_dtc_month_total" t-att-class="'o_kind_' + section.key">
+                                <span class="o_mes_dtc_swatch"/>
+                                <span class="o_mes_dtc_month_kind" t-esc="section.label"/>
+                                <strong t-esc="month[section.key].count"/>
+                                <span class="o_mes_dtc_dot_sep">·</span>
+                                <strong t-esc="hours(month[section.key].hours)"/>
+                            </div>
+                        </t>
+                    </div>
+                    <t t-set="rows" t-value="monthRows(month)"/>
+                    <table t-if="rows.length" class="table table-sm o_mes_dtc_month_table">
+                        <thead>
+                            <tr>
+                                <th>Machine</th>
+                                <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                                    <th class="text-end" t-esc="section.label"/>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="visibleMonthRows(month)" t-as="row" t-key="row.id">
+                                <td t-esc="row.name"/>
+                                <t t-foreach="kindSections" t-as="section" t-key="section.key">
+                                    <td class="text-end text-nowrap">
+                                        <t t-if="row[section.key]">
+                                            <t t-esc="row[section.key].count"/> · <t t-esc="hours(row[section.key].hours)"/>
+                                        </t>
+                                    </td>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button t-if="rows.length > chipLimit" type="button" class="btn btn-link btn-sm p-0"
+                            t-on-click="() => this.toggleExpanded(month.start)"
+                            t-esc="moreLabel(rows, month.start)"/>
+                    <div t-if="!rows.length" class="o_mes_dtc_empty">No planned downtime</div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeMachinePicker">
+        <div class="o_mes_dtc_picker" t-att-class="{'o_disabled': props.disabled}">
+            <div class="o_mes_dtc_picker_bar">
+                <input type="search" class="form-control form-control-sm" placeholder="Find machine"
+                       t-model="state.term" t-att-disabled="props.disabled"/>
+                <button type="button" class="btn btn-sm btn-link" t-att-disabled="props.disabled"
+                        t-on-click="selectShown">Select all</button>
+                <button type="button" class="btn btn-sm btn-link" t-att-disabled="props.disabled"
+                        t-on-click="clearShown">Clear</button>
+                <span class="text-muted small text-nowrap">
+                    <t t-esc="props.selected.length"/> / <t t-esc="props.machines.length"/>
+                </span>
+            </div>
+            <div class="o_mes_dtc_picker_list">
+                <t t-foreach="filtered" t-as="machine" t-key="machine.id">
+                    <label class="o_mes_dtc_picker_item" t-att-class="{'o_checked': isSelected(machine.id)}">
+                        <input type="checkbox" class="form-check-input" t-att-checked="isSelected(machine.id)"
+                               t-att-disabled="props.disabled" t-on-change="() => this.toggle(machine.id)"/>
+                        <span t-esc="machine.name"/>
+                    </label>
+                </t>
+                <div t-if="!filtered.length" class="text-muted small p-2">No machine matches.</div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeEventPicker">
+        <div class="o_mes_dtc_event_picker">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text">
+                    <span class="o_mes_dtc_dot" t-att-style="props.event and props.event.color ? 'background:' + props.event.color : ''"/>
+                </span>
+                <input type="search" class="form-control"
+                       t-att-placeholder="placeholder"
+                       t-att-value="state.term" t-on-input="onInput" t-on-focus="onFocus"/>
+            </div>
+            <t t-if="state.open">
+                <div class="o_mes_dtc_backdrop" t-on-click="close"/>
+                <div class="o_mes_dtc_event_list">
+                    <t t-foreach="matches" t-as="event" t-key="event.id">
+                        <button type="button" class="dropdown-item" t-on-click="() => this.pick(event)">
+                            <span class="o_mes_dtc_dot me-2" t-att-style="event.color ? 'background:' + event.color : ''"/>
+                            <t t-esc="event.name"/>
+                        </button>
+                    </t>
+                    <div t-if="!matches.length" class="text-muted small p-2">Nothing found.</div>
+                </div>
+            </t>
+            <div class="small text-muted mt-1" t-if="props.event">
+                Selected: <strong t-esc="props.event.name"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="mes_core.DowntimeOccurrenceDialog">
+        <Dialog title="title" size="'lg'" contentClass="'o_mes_dtc_modal'">
+            <div class="o_mes_dtc_dialog">
+                <div class="o_mes_dtc_dialog_head">
+                    <span class="o_mes_dtc_kind_badge" t-att-class="'o_kind_' + group.kind" t-esc="kindText"/>
+                    <span class="o_mes_dtc_badge" t-att-class="'o_' + group.status" t-esc="statusText"/>
+                    <span t-if="isPm" class="o_mes_dtc_badge">PM</span>
+                    <span t-if="group.moved" class="o_mes_dtc_badge o_moved">Changed</span>
+                    <span t-if="group.event" class="o_mes_dtc_event">
+                        <span class="o_mes_dtc_dot" t-att-style="group.event.color ? 'background:' + group.event.color : ''"/>
+                        <t t-esc="group.event.name"/>
+                    </span>
+                </div>
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+                <t t-if="group.cancelled">
+                    <p class="o_mes_dtc_hint">This occurrence is cancelled: the machines work as usual during this time. Restore it to plan the downtime again.</p>
+                </t>
+                <t t-else="">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_start">Start</label>
+                            <input id="o_mes_dtc_start" type="datetime-local" class="form-control"
+                                   t-model="state.start"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_end">End</label>
+                            <input id="o_mes_dtc_end" type="datetime-local" class="form-control"
+                                   t-model="state.end" t-att-disabled="state.untilStopped"/>
+                            <div t-if="!isWeekly" class="form-check mt-2">
+                                <input id="o_mes_dtc_until" type="checkbox" class="form-check-input"
+                                       t-model="state.untilStopped"/>
+                                <label class="form-check-label" for="o_mes_dtc_until">Until stopped (no end date; counted until now)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="isWeekly" class="o_mes_dtc_scopes">
+                        <div class="form-label">Apply the change to</div>
+                        <t t-foreach="scopes" t-as="scope" t-key="scope.key">
+                            <label class="o_mes_dtc_scope" t-att-class="{'o_selected': state.scope === scope.key}">
+                                <input type="radio" class="form-check-input" name="o_mes_dtc_scope"
+                                       t-att-value="scope.key" t-att-checked="state.scope === scope.key"
+                                       t-on-change="() => this.setScope(scope.key)"/>
+                                <span>
+                                    <strong t-esc="scope.label"/>
+                                    <small class="d-block text-muted" t-esc="scope.hint"/>
+                                </span>
+                            </label>
+                        </t>
+                    </div>
+                </t>
+
+                <div class="o_mes_dtc_dialog_machines">
+                    <div class="form-label">
+                        Machines
+                        <t t-if="group.count > 1 and !machinesLocked">
+                            <button type="button" class="btn btn-link btn-sm p-0 ms-2"
+                                    t-on-click="() => this.setAllMachines(true)">All</button>
+                            <button type="button" class="btn btn-link btn-sm p-0 ms-2"
+                                    t-on-click="() => this.setAllMachines(false)">None</button>
+                        </t>
+                    </div>
+                    <div t-if="machinesLocked" class="small text-muted mb-1">
+                        A schedule change applies to all its machines.
+                    </div>
+                    <div class="o_mes_dtc_machine_checks">
+                        <t t-foreach="group.machines" t-as="machine" t-key="machine.id">
+                            <label class="o_mes_dtc_picker_item" t-att-class="{'o_checked': machineChecked(machine.id)}">
+                                <input type="checkbox" class="form-check-input"
+                                       t-att-checked="machineChecked(machine.id)"
+                                       t-att-disabled="machinesLocked or group.count === 1"
+                                       t-on-change="() => this.toggleMachine(machine.id)"/>
+                                <span t-esc="machine.name"/>
+                            </label>
+                        </t>
+                    </div>
+                </div>
+
+                <div t-if="state.rule" class="o_mes_dtc_rule_info">
+                    <div t-if="isWeekly">
+                        <span class="text-muted">Every week:</span>
+                        <t t-foreach="chainTexts" t-as="text" t-key="text_index">
+                            <span class="o_mes_dtc_chain" t-esc="text"/>
+                        </t>
+                    </div>
+                    <div t-if="isWeekly" t-esc="works(state.rule)"/>
+                    <div t-if="state.rule.started_by" t-esc="peopleText(state.rule)"/>
+                    <div t-if="state.rule.predecessor or state.rule.successors.length" class="o_mes_dtc_versions">
+                        <button t-if="state.rule.predecessor" type="button" class="btn btn-link btn-sm p-0 me-3"
+                                t-on-click="() => this.openVersion(state.rule.predecessor.id)">
+                            <i class="fa fa-arrow-left me-1"/><t t-esc="previousVersionText"/>
+                        </button>
+                        <t t-foreach="state.rule.successors" t-as="successor" t-key="successor.id">
+                            <button type="button" class="btn btn-link btn-sm p-0 me-3"
+                                    t-on-click="() => this.openVersion(successor.id)">
+                                <t t-esc="nextVersion(successor)"/><i class="fa fa-arrow-right ms-1"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <t t-if="group.cancelled">
+                    <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="restore">
+                        Restore occurrence
+                    </button>
+                </t>
+                <t t-else="">
+                    <button type="button" class="btn btn-primary o_mes_dtc_save" t-att-disabled="state.busy"
+                            t-on-click="save">Save</button>
+                    <button t-if="canStop" type="button" class="btn btn-outline-primary" t-att-disabled="state.busy"
+                            t-on-click="stopNow">End now</button>
+                    <button t-if="resetVisible" type="button" class="btn btn-outline-secondary"
+                            t-att-disabled="state.busy" t-on-click="restore">Back to schedule</button>
+                    <button type="button" class="btn btn-outline-danger o_mes_dtc_delete" t-att-disabled="state.busy"
+                            t-on-click="remove">
+                        <t t-if="state.confirmDelete">Click again to confirm</t>
+                        <t t-else="" t-esc="deleteLabel"/>
+                    </button>
+                </t>
+                <button t-if="isWeekly" type="button" class="btn btn-outline-secondary o_mes_dtc_edit_schedule"
+                        t-on-click="editSchedule">Edit schedule</button>
+                <button type="button" class="btn btn-link" t-on-click="openRecord">Open record</button>
+                <button type="button" class="btn btn-secondary ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="mes_core.DowntimeScheduleDialog">
+        <Dialog title="state.rule ? state.rule.name : ''" size="'lg'" contentClass="'o_mes_dtc_modal'">
+            <div class="o_mes_dtc_dialog" t-if="state.rule">
+                <div class="o_mes_dtc_dialog_head">
+                    <span class="o_mes_dtc_kind_badge o_kind_weekly">Regular</span>
+                    <span t-if="state.rule.running" class="o_mes_dtc_badge o_running">Running now</span>
+                    <span t-if="!state.rule.active" class="o_mes_dtc_badge">Archived</span>
+                    <span class="text-muted small" t-esc="works(state.rule)"/>
+                </div>
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+                <t t-if="state.choice">
+                    <div class="o_mes_dtc_choice">
+                        <p t-esc="choiceQuestion"/>
+                        <button type="button" class="o_mes_dtc_choice_option o_mes_dtc_choice_replace"
+                                t-att-disabled="state.busy" t-on-click="() => this.save('replace')">
+                            <strong>Stop the current downtime now and switch to the new schedule</strong>
+                            <small t-if="state.choice.covers_now">The new schedule also has a downtime at this moment, so the machines stay in planned downtime until it ends.</small>
+                            <small t-else="">The new schedule has no downtime at this moment, so the machines become available now.</small>
+                        </button>
+                        <button type="button" class="o_mes_dtc_choice_option o_mes_dtc_choice_keep"
+                                t-att-disabled="state.busy" t-on-click="() => this.save('keep')">
+                            <strong>Let the current downtime finish, then switch</strong>
+                            <small t-esc="keepHint"/>
+                        </button>
+                        <button type="button" class="btn btn-link" t-on-click="clearChoice">Back</button>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_rule_name">Name</label>
+                            <input id="o_mes_dtc_rule_name" type="text" class="form-control" t-model="state.name"/>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-label">Reason</div>
+                            <DowntimeEventPicker events="props.options.events" event="state.event"
+                                                 onChange.bind="setEvent"/>
+                        </div>
+                    </div>
+
+                    <div class="o_mes_dtc_block">
+                        <div class="form-label">Every week</div>
+                        <t t-foreach="state.chains" t-as="chain" t-key="chain_index">
+                            <div class="o_mes_dtc_chain_row">
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.setChainDay(chain, 'from_day', ev)">
+                                    <t t-foreach="dayOptions" t-as="option" t-key="option.value">
+                                        <option t-att-value="option.value" t-att-selected="option.value === chain.from_day" t-esc="option.name"/>
+                                    </t>
+                                </select>
+                                <input type="time" class="form-control form-control-sm" t-model="chain.from_time"/>
+                                <span class="o_mes_dtc_arrow">→</span>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.setChainDay(chain, 'to_day', ev)">
+                                    <t t-foreach="dayOptions" t-as="option" t-key="option.value">
+                                        <option t-att-value="option.value" t-att-selected="option.value === chain.to_day" t-esc="option.name"/>
+                                    </t>
+                                </select>
+                                <input type="time" class="form-control form-control-sm" t-model="chain.to_time"/>
+                                <span class="o_mes_dtc_chain_hours" t-esc="chainHours(chain)"/>
+                                <button type="button" class="btn btn-sm btn-link text-danger" title="Remove"
+                                        t-on-click="() => this.removeChain(chain_index)">
+                                    <i class="fa fa-trash"/>
+                                </button>
+                            </div>
+                        </t>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="addChain">
+                            <i class="fa fa-plus me-1"/>Add period
+                        </button>
+                    </div>
+
+                    <div class="o_mes_dtc_block">
+                        <div class="form-label">Machines</div>
+                        <DowntimeMachinePicker machines="machines" selected="state.machineIds"
+                                               onChange.bind="setMachines"/>
+                    </div>
+
+                    <div class="o_mes_dtc_hint">
+                        <t t-if="state.rule.started">Downtime of this schedule already happened, so a change of the periods or machines starts a new version from now; the history stays as it was.</t>
+                        <t t-else="">Nothing of this schedule has happened yet, so the change is applied directly.</t>
+                    </div>
+
+                    <div class="o_mes_dtc_block o_mes_dtc_stop">
+                        <div class="form-label">Stop this schedule</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="button" class="btn btn-sm btn-outline-danger" t-att-disabled="state.busy"
+                                    t-on-click="() => this.stop('now')">Now</button>
+                            <button t-if="state.rule.running" type="button" class="btn btn-sm btn-outline-danger"
+                                    t-att-disabled="state.busy" t-on-click="() => this.stop('after_current')">
+                                After the current downtime
+                            </button>
+                            <input type="datetime-local" class="form-control form-control-sm w-auto"
+                                   t-model="state.stopAt"/>
+                            <button type="button" class="btn btn-sm btn-outline-danger" t-att-disabled="state.busy"
+                                    t-on-click="() => this.stop('at')">At this time</button>
+                        </div>
+                    </div>
+
+                    <div t-if="state.rule.predecessor or state.rule.successors.length" class="o_mes_dtc_versions">
+                        <button t-if="state.rule.predecessor" type="button" class="btn btn-link btn-sm p-0 me-3"
+                                t-on-click="() => this.openVersion(state.rule.predecessor.id)">
+                            <i class="fa fa-arrow-left me-1"/><t t-esc="previousVersionText"/>
+                        </button>
+                        <t t-foreach="state.rule.successors" t-as="successor" t-key="successor.id">
+                            <button type="button" class="btn btn-link btn-sm p-0 me-3"
+                                    t-on-click="() => this.openVersion(successor.id)">
+                                <t t-esc="nextVersion(successor)"/><i class="fa fa-arrow-right ms-1"/>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <t t-if="!state.choice">
+                    <button type="button" class="btn btn-primary o_mes_dtc_save_schedule" t-att-disabled="state.busy"
+                            t-on-click="() => this.save()">Save</button>
+                    <button t-if="state.rule and state.rule.started" type="button" class="btn btn-outline-warning"
+                            t-att-disabled="state.busy" t-on-click="saveSeries">
+                        <t t-if="state.confirmSeries">Click again: rewrite the past and recalculate closed shifts</t>
+                        <t t-else="">Apply to the past too</t>
+                    </button>
+                </t>
+                <button type="button" class="btn btn-secondary ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="mes_core.DowntimePlanWizard">
+        <Dialog title="title" size="'lg'" contentClass="'o_mes_dtc_modal'">
+            <div class="o_mes_dtc_wizard">
+                <ol class="o_mes_dtc_steps">
+                    <t t-foreach="steps" t-as="step" t-key="step.key">
+                        <li t-att-class="{'o_done': step_index &lt; state.step, 'o_active': step_index === state.step}"
+                            t-on-click="() => this.goTo(step_index)">
+                            <span class="o_mes_dtc_step_number" t-esc="step_index + 1"/>
+                            <span class="o_mes_dtc_step_label" t-esc="step.label"/>
+                        </li>
+                    </t>
+                </ol>
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+                <div t-if="state.step === 0" class="o_mes_dtc_kind_choice">
+                    <button type="button" class="o_mes_dtc_kind_card o_kind_one_time"
+                            t-att-class="{'o_selected': state.kind === 'one_time'}"
+                            t-on-click="() => this.chooseKind('one_time')">
+                        <i class="fa fa-wrench"/>
+                        <strong>One-time</strong>
+                        <span>A single stop with a start and an end: maintenance, repair, a holiday. It can also run until someone stops it.</span>
+                    </button>
+                    <button type="button" class="o_mes_dtc_kind_card o_kind_weekly"
+                            t-att-class="{'o_selected': state.kind === 'weekly'}"
+                            t-on-click="() => this.chooseKind('weekly')">
+                        <i class="fa fa-repeat"/>
+                        <strong>Regular</strong>
+                        <span>Repeats every week: weekends, night shifts without production, weekly cleaning.</span>
+                    </button>
+                </div>
+
+                <div t-if="state.step === 1">
+                    <p class="o_mes_dtc_hint">Which machines stop?</p>
+                    <DowntimeMachinePicker machines="options.machines" selected="state.machineIds"
+                                           onChange.bind="setMachines"/>
+                </div>
+
+                <div t-if="state.step === 2 and state.kind === 'one_time'" class="o_mes_dtc_when">
+                    <div t-if="options.shifts.length" class="o_mes_dtc_block">
+                        <div class="form-label">Quick pick: a whole shift</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <input type="date" class="form-control form-control-sm w-auto" t-model="state.day"/>
+                            <t t-foreach="options.shifts" t-as="shift" t-key="shift.id">
+                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                        t-on-click="() => this.pickShift(shift)" t-esc="shiftLabel(shift)"/>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_new_start">Start</label>
+                            <input id="o_mes_dtc_new_start" type="datetime-local" class="form-control"
+                                   t-model="state.start"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_new_end">End</label>
+                            <input id="o_mes_dtc_new_end" type="datetime-local" class="form-control"
+                                   t-model="state.end" t-att-disabled="state.untilStopped"/>
+                            <div class="form-check mt-2">
+                                <input id="o_mes_dtc_new_until" type="checkbox" class="form-check-input"
+                                       t-model="state.untilStopped"/>
+                                <label class="form-check-label" for="o_mes_dtc_new_until">
+                                    End not known yet: until stopped
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-if="oneTimeHours" class="o_mes_dtc_hint">Duration: <strong t-esc="oneTimeHours"/></div>
+                </div>
+
+                <div t-if="state.step === 2 and state.kind === 'weekly'" class="o_mes_dtc_when">
+                    <div class="btn-group mb-3" role="group">
+                        <button type="button" class="btn btn-sm"
+                                t-att-class="state.weeklyMode === 'days' ? 'btn-primary' : 'btn-outline-secondary'"
+                                t-on-click="() => this.setMode('days')">Same hours on chosen days</button>
+                        <button type="button" class="btn btn-sm"
+                                t-att-class="state.weeklyMode === 'block' ? 'btn-primary' : 'btn-outline-secondary'"
+                                t-on-click="() => this.setMode('block')">One block across days</button>
+                    </div>
+
+                    <t t-if="state.weeklyMode === 'days'">
+                        <div class="o_mes_dtc_block">
+                            <div class="form-label">Days</div>
+                            <div class="o_mes_dtc_days">
+                                <t t-foreach="weekdays" t-as="name" t-key="name_index">
+                                    <button type="button" class="btn btn-sm o_mes_dtc_day_toggle"
+                                            t-att-class="state.days.includes(name_index) ? 'btn-primary' : 'btn-outline-secondary'"
+                                            t-on-click="() => this.toggleDay(name_index)" t-esc="name"/>
+                                </t>
+                                <span class="o_mes_dtc_presets">
+                                    <t t-foreach="presets" t-as="preset" t-key="preset.key">
+                                        <button type="button" class="btn btn-sm btn-link"
+                                                t-on-click="() => this.applyPreset(preset)" t-esc="preset.label"/>
+                                    </t>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="o_mes_dtc_block">
+                            <div class="form-label">Hours</div>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <input type="time" class="form-control form-control-sm w-auto" t-model="state.timeFrom"/>
+                                <span>→</span>
+                                <input type="time" class="form-control form-control-sm w-auto" t-model="state.timeTo"/>
+                                <span class="text-muted small" t-esc="dailyHours"/>
+                                <span t-if="crossesMidnight" class="badge text-bg-light">ends on the next day</span>
+                            </div>
+                            <div t-if="options.shifts.length" class="d-flex flex-wrap gap-2 mt-2">
+                                <span class="small text-muted">Shift hours:</span>
+                                <t t-foreach="options.shifts" t-as="shift" t-key="shift.id">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                            t-on-click="() => this.pickShift(shift)" t-esc="shiftLabel(shift)"/>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="o_mes_dtc_block">
+                            <div class="form-label">From → to</div>
+                            <div class="o_mes_dtc_chain_row">
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.setBlockDay('from_day', ev)">
+                                    <t t-foreach="dayOptions" t-as="option" t-key="option.value">
+                                        <option t-att-value="option.value" t-att-selected="option.value === state.block.from_day" t-esc="option.name"/>
+                                    </t>
+                                </select>
+                                <input type="time" class="form-control form-control-sm" t-model="state.block.from_time"/>
+                                <span class="o_mes_dtc_arrow">→</span>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.setBlockDay('to_day', ev)">
+                                    <t t-foreach="dayOptions" t-as="option" t-key="option.value">
+                                        <option t-att-value="option.value" t-att-selected="option.value === state.block.to_day" t-esc="option.name"/>
+                                    </t>
+                                </select>
+                                <input type="time" class="form-control form-control-sm" t-model="state.block.to_time"/>
+                                <span class="o_mes_dtc_chain_hours" t-esc="blockHours"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_active_from">Starts working</label>
+                            <input id="o_mes_dtc_active_from" type="datetime-local" class="form-control"
+                                   t-model="state.activeFrom"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="o_mes_dtc_active_until">Stops working (optional)</label>
+                            <input id="o_mes_dtc_active_until" type="datetime-local" class="form-control"
+                                   t-model="state.activeUntil"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="state.step === 3" class="o_mes_dtc_reason">
+                    <div class="o_mes_dtc_block">
+                        <div class="form-label">Reason</div>
+                        <DowntimeEventPicker events="options.events" event="state.event" onChange.bind="setEvent"/>
+                    </div>
+                    <div class="o_mes_dtc_block">
+                        <label class="form-label" for="o_mes_dtc_new_name">Name</label>
+                        <input id="o_mes_dtc_new_name" type="text" class="form-control"
+                               t-att-value="finalName" t-on-input="onNameInput"/>
+                        <div class="small text-muted mt-1">Shown in the calendar and in the records list.</div>
+                    </div>
+                </div>
+
+                <div t-if="state.step === 4" class="o_mes_dtc_review">
+                    <dl class="o_mes_dtc_review_list">
+                        <dt>Type</dt><dd t-esc="kindText"/>
+                        <dt>Machines</dt><dd t-esc="machineSummary"/>
+                        <dt>When</dt><dd t-esc="whenSummary"/>
+                        <t t-if="state.kind === 'weekly'">
+                            <dt>Period</dt>
+                            <dd t-esc="periodText"/>
+                        </t>
+                        <dt>Reason</dt><dd t-esc="state.event ? state.event.name : '—'"/>
+                        <dt>Name</dt><dd t-esc="finalName"/>
+                    </dl>
+                    <t t-if="state.preview">
+                        <div t-if="state.kind === 'weekly'" class="o_mes_dtc_hint">
+                            <span>Every week:</span>
+                            <t t-foreach="state.preview.chains" t-as="chain" t-key="chain_index">
+                                <span class="o_mes_dtc_chain" t-esc="chainText(chain)"/>
+                            </t>
+                            <span class="text-muted" t-esc="perMachineText"/>
+                        </div>
+                        <div class="o_mes_dtc_block">
+                            <div class="form-label">
+                                <t t-if="state.kind === 'weekly'">Next occurrences</t>
+                                <t t-else="">Downtime</t>
+                            </div>
+                            <ul class="o_mes_dtc_occurrences">
+                                <li t-foreach="state.preview.occurrences" t-as="occurrence" t-key="occurrence_index"
+                                    t-esc="occurrenceText(occurrence)"/>
+                            </ul>
+                        </div>
+                        <div t-if="state.preview.conflict_count" class="alert alert-warning">
+                            <strong t-esc="conflictTitle"/> <span>Overlapping time is counted once, you can still create it.</span>
+                            <ul class="mb-0 mt-1">
+                                <li t-foreach="state.preview.conflicts" t-as="conflict" t-key="conflict_index">
+                                    <t t-esc="conflictLine(conflict)"/>
+                                </li>
+                            </ul>
+                        </div>
+                        <div t-else="" class="o_mes_dtc_hint text-success">
+                            <i class="fa fa-check me-1"/>No overlap with existing planned downtime.
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button t-if="state.step > 0" type="button" class="btn btn-secondary" t-on-click="back">Back</button>
+                <button t-if="state.step > 0 and state.step &lt; 4" type="button"
+                        class="btn btn-primary o_mes_dtc_next_step" t-att-disabled="state.busy" t-on-click="next">
+                    Next
+                </button>
+                <button t-if="state.step === 4" type="button" class="btn btn-primary o_mes_dtc_create"
+                        t-att-disabled="state.busy" t-on-click="create">Create</button>
+                <button type="button" class="btn btn-link ms-auto" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

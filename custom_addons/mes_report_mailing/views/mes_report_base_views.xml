@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_report_base_form_mailing" model="ir.ui.view">
+        <field name="name">mes.report.base.form.mailing</field>
+        <field name="model">mes.report.base.wizard</field>
+        <field name="inherit_id" ref="mes_core.view_mes_report_base_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer/button[@name='action_generate_report']" position="after">
+                <button name="action_mailing_save" type="object" string="Save For Report Mailing"
+                        class="btn btn-secondary" icon="fa-envelope-o" groups="mes_core.group_mes_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

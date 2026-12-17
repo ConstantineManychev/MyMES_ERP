@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_mes_verify" model="ir.ui.view">
+        <field name="name">res.users.form.mes.verify</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="inside">
+                <group string="VerifySystem" name="mes_verify_access" invisible="share">
+                    <field name="mes_verify_access"/>
+                    <field name="mes_verify_visible" invisible="1"/>
+                    <div class="text-muted" colspan="2" invisible="not mes_verify_access or mes_verify_visible">
+                        VerifySystem Sync is off in Settings, so the user does not see VerifySystem yet.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

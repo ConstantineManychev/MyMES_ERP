@@ -95,18 +95,11 @@ msgstr "La acción ha fallado."
 #: model:ir.model.fields,field_description:mes_core.field_mes_signal_base__active
 #: model:ir.model.fields,field_description:mes_core.field_mes_stream__active
 #: model:ir.model.fields,field_description:mes_core.field_mes_workcenter_part__active
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__active
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__active
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__active
 msgid "Active"
 msgstr "Activo"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__valid_from
-msgid "Active From"
-msgstr "Activo desde"
-
-#. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
-msgid "Active Period"
-msgstr "Periodo de vigencia"
 
 #. module: mes_core
 #: model:ir.actions.act_window,name:mes_core.action_kiosk_active_sessions_dashboard
@@ -115,20 +108,10 @@ msgid "Active Sessions"
 msgstr "Sesiones activas"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__valid_to
-msgid "Active Until"
-msgstr "Activo hasta"
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_performance_running__loss_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_form
 msgid "Activity Type"
 msgstr "Tipo de actividad"
-
-#. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
-msgid "Add / Create Rule"
-msgstr "Añadir o crear regla"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_form
@@ -235,6 +218,8 @@ msgstr "Tendencia de alarmas"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "All"
 msgstr "Todos"
 
@@ -291,6 +276,9 @@ msgstr "Aplicado el"
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_mass_update_cumulative_wizard_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_copy_signals_wizard_form
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_schedule_change_form
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -312,13 +300,13 @@ msgstr "Archivar"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_logger_release__state__archived
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
 msgid "Archived"
 msgstr "Archivado"
-
-#. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
-msgid "Are you sure you want to completely delete this downtime?"
-msgstr "¿Seguro que desea eliminar por completo esta parada?"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_form
@@ -381,6 +369,7 @@ msgstr "Autor"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_signal_base__param_type__auto
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_board_process__decimals__auto
 msgid "Auto"
 msgstr "Automático"
 
@@ -423,20 +412,9 @@ msgid "Available Streams"
 msgstr "Flujos disponibles"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__avg_duration
-msgid "Average Duration (min)"
-msgstr "Duración media (min)"
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_telemetry_hourly_fdw__avg_val
 msgid "Average Value"
 msgstr "Valor medio"
-
-#. module: mes_core
-#. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
-msgid "Avg (min)"
-msgstr "Prom. (min)"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__avg_time_per_stop
@@ -474,6 +452,9 @@ msgstr "Ventana de confirmación pendiente"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Back"
 msgstr "Atrás"
 
@@ -595,7 +576,6 @@ msgstr "Solicitar ayuda"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_copy_signals_wizard_form
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_hist_performance_wiz_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_import_dictionaries_wizard_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_logger_config_copy_wizard_form
@@ -606,6 +586,10 @@ msgstr "Solicitar ayuda"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_raw_data_csv_import_wizard_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_recalc_downtime_wiz_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_report_base_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_wizard_form
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_schedule_change_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_rebuild_form
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -617,6 +601,11 @@ msgstr "Cancelar edición"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_task__state__cancel
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_exception__action__cancel
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -753,6 +742,8 @@ msgstr "Pulse para añadir un comentario"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Close"
 msgstr "Cerrar"
 
@@ -792,6 +783,7 @@ msgstr "Color"
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__col_group_label
 #: model:ir.model.fields,field_description:mes_core.field_mes_analytics_report_line__col_group_label
 #: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__col_group_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__col_group_label
 msgid "Columns Level"
 msgstr "Nivel de columnas"
 
@@ -864,6 +856,8 @@ msgstr "Comentario:"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__company_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_link_outage__company_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__company_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__company_id
 msgid "Company"
 msgstr "Compañía"
 
@@ -1021,6 +1015,8 @@ msgstr "Copiar a otras máquinas"
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_copy_signals_conflict__signal_type__count
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__count_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
 msgid "Count"
 msgstr "Contador"
 
@@ -1060,6 +1056,9 @@ msgstr "Tipo de contador"
 #: model:ir.ui.menu,name:mes_core.menu_mes_counts
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_stream_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_entry__login_count_ids
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_history_tree
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_form
 msgid "Counts"
 msgstr "Contadores"
 
@@ -1095,11 +1094,6 @@ msgstr "Crear subtarea"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
 msgid "Creation Day"
 msgstr "Día de creación"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_planner_wizard__creation_mode
-msgid "Creation Mode"
-msgstr "Modo de creación"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_anomaly_report__status__critical
@@ -1173,21 +1167,6 @@ msgstr "Conectado actualmente"
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 msgid "Custom Chart"
 msgstr "Gráfico personalizado"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_planner_wizard__custom_end
-msgid "Custom End"
-msgstr "Fin personalizado"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_planner_wizard__custom_start
-msgid "Custom Start"
-msgstr "Inicio personalizado"
-
-#. module: mes_core
-#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_planner_wizard__creation_mode__custom
-msgid "Custom Time"
-msgstr "Hora personalizada"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_signal_base__poll_type__cyclic
@@ -1280,11 +1259,14 @@ msgstr "Error al importar en la base de datos: %s"
 #: model:ir.model.fields,field_description:mes_core.field_mes_task_status_history__change_date
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_link_outage_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__date
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Date"
 msgstr "Fecha"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_line__weekday
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
 msgid "Day"
 msgstr "Día"
 
@@ -1448,6 +1430,17 @@ msgstr "Descartar"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_kiosk_session__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__display_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
 
@@ -1499,7 +1492,6 @@ msgstr "Pérdida por parada (%)"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mrp_workcenter__current_downtime_losses
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_loss_stat_tree
 msgid "Downtime Losses"
 msgstr "Pérdidas por parada"
 
@@ -1529,6 +1521,7 @@ msgstr "Arrastre cada botón de flujo a su posición en la ventana del quiosco."
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Duration"
 msgstr "Duración"
 
@@ -1547,10 +1540,11 @@ msgstr "Duración (min)"
 
 #. module: mes_core
 #. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #. odoo-python
 #: model:ir.model.fields,field_description:mes_core.field_mes_link_outage__duration_minutes
 #: code:addons/mes_core/models/mes_link_outage.py:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__duration
 msgid "Duration (min)"
 msgstr "Duración (min)"
 
@@ -1590,6 +1584,16 @@ msgstr "Solo el elemento"
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_task_status_history__employee_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__employee_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_wizard_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__employee_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__employee_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__employee_id
+#: model:ir.model.fields.selection,name:mes_core.selection__res_company__maintainx_default_assignee_kind__employee
 msgid "Employee"
 msgstr "Empleado"
 
@@ -1620,7 +1624,9 @@ msgstr "Active MaintainX y configure el token de API primero."
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__date_end
 #: model:ir.model.fields,field_description:mes_core.field_mes_production_packer__end_time
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__end_time
 msgid "End"
 msgstr "Fin"
 
@@ -1698,9 +1704,11 @@ msgstr "Error:"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__name
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__name
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_copy_signals_conflict__signal_type__event
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__kind
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Event"
 msgstr "Evento"
 
@@ -1720,8 +1728,8 @@ msgid "Event Reason"
 msgstr "Motivo del evento"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_name
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_id
 msgid "Event/Alarm"
 msgstr "Evento / alarma"
 
@@ -1830,13 +1838,8 @@ msgid "Force Overwrite"
 msgstr "Forzar sobrescritura"
 
 #. module: mes_core
-#. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
-msgid "Freq"
-msgstr "Frec."
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_signal_base__poll_frequency
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__poll_frequency
 msgid "Freq (ms)"
 msgstr "Frecuencia (ms)"
 
@@ -1846,14 +1849,7 @@ msgid "Freq per Hour"
 msgstr "Frecuencia por hora"
 
 #. module: mes_core
-#. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
-msgid "Freq/h"
-msgstr "Frec./h"
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__frequency
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__frequency
 msgid "Frequency"
 msgstr "Frecuencia"
 
@@ -1863,17 +1859,17 @@ msgid "Frequency (Count)"
 msgstr "Frecuencia (número)"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__freq_per_hour
-msgid "Frequency per Hour"
-msgstr "Frecuencia por hora"
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__show_freq_per_hour
 msgid "Frequency per Hour Run"
 msgstr "Frecuencia por hora en marcha"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_line__hour_from
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__date_start
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__from_time
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__date_from
 msgid "From"
 msgstr "Desde"
 
@@ -1896,11 +1892,6 @@ msgstr "Generar documentos"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_report_base_form
 msgid "Generate Matrix"
 msgstr "Generar matriz"
-
-#. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
-msgid "Generate now"
-msgstr "Generar ahora"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_dictionary_import_wizard__import_mode__global
@@ -1937,6 +1928,10 @@ msgstr "Hasta luego, %s."
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_kiosk_help_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_link_outage_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Group By"
 msgstr "Agrupar por"
 
@@ -2097,6 +2092,7 @@ msgstr "Intervalo horario"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Hours"
 msgstr "Horas"
 
@@ -2245,6 +2241,7 @@ msgstr "Es módulo (filas)"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__is_module_count
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_is_module
 msgid "Is Module Count"
 msgstr "Es contador de módulos"
 
@@ -2530,6 +2527,7 @@ msgstr "No se encuentra el archivo del registrador: %(path)s"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__login_entry_id
 msgid "Login"
 msgstr "Entrar"
 
@@ -2627,11 +2625,9 @@ msgstr "Actualizado en MX"
 
 #. module: mes_core
 #. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_analytics_report_line__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__machine_id
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_hist_dashboard_wiz__wc_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_logger_config_line__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__machine_id
@@ -2645,7 +2641,6 @@ msgstr "Actualizado en MX"
 #: model:ir.model.fields,field_description:mes_core.field_mes_stream_layout__workcenter_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_task__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_telemetry_hourly_fdw__machine_name
-#: model:ir.model.fields,field_description:mes_core.field_mes_waste_loss_stat__machine_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_search
@@ -2658,6 +2653,18 @@ msgstr "Actualizado en MX"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_link_outage_search
 #: code:addons/mes_core/models/mes_link_outage.py:0
 #: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__workcenter_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__machine_id
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__machine_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__machine_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__machine_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__machine_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Machine"
 msgstr "Máquina"
 
@@ -2743,6 +2750,13 @@ msgstr "Nombre de la máquina"
 #: model:ir.model.fields,field_description:mes_core.field_mes_shift__workcenter_ids
 #: model:ir.model.fields,field_description:mes_core.field_mes_stream__workcenter_ids
 #: model:ir.ui.menu,name:mes_core.menu_mes_workcenters
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__workcenter_ids
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__machine_ids
 msgid "Machines"
 msgstr "Máquinas"
 
@@ -2810,6 +2824,7 @@ msgstr "Conexión con MaintainX correcta"
 #: model:ir.model.fields,field_description:mes_core.field_hr_employee__maintainx_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_task__maintainx_id
 #: model:ir.model.fields,field_description:mes_core.field_mrp_workcenter__maintainx_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__maintainx_id
 msgid "MaintainX ID"
 msgstr "ID de MaintainX"
 
@@ -2873,6 +2888,7 @@ msgstr "Manual"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_event_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_is_manual_stop
 msgid "Manual Stop"
 msgstr "Parada manual"
 
@@ -2955,6 +2971,7 @@ msgstr "Módulo"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_module
 msgid "Module Number"
 msgstr "Número de módulo"
 
@@ -2995,6 +3012,10 @@ msgstr "Lector NFC activado."
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__name
 #: model:ir.model.fields,field_description:mes_core.field_mes_kiosk_role__name
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Name"
 msgstr "Nombre"
 
@@ -3028,6 +3049,7 @@ msgstr "Nueva versión del registrador registrada: %(name)s"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "No Wheel"
 msgstr "Sin rueda"
 
@@ -3058,6 +3080,7 @@ msgstr "Sin cambios: el archivo coincide con la versión %(name)s"
 #. module: mes_core
 #. odoo-python
 #: code:addons/mes_core/wizard/mes_alarm_report.py:0
+#: code:addons/mes_core/models/mes_machine_settings.py:0
 msgid "No comment"
 msgstr "Sin comentario"
 
@@ -3076,7 +3099,9 @@ msgstr "Ningún contador está vinculado a señales de la máquina."
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/js/kiosk/kiosk_action.js:0
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "No data for current shift."
 msgstr "Sin datos del turno actual."
 
@@ -3166,6 +3191,8 @@ msgstr "Sin datos de desperdicio."
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_wizard__col_by_cnt__none
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_wizard__row_by_cnt__none
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "None"
 msgstr "Ninguno"
 
@@ -3231,6 +3258,7 @@ msgstr "No hay resultados para este filtro."
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Nothing recorded for this shift."
 msgstr "No se ha registrado nada en este turno."
 
@@ -3360,6 +3388,12 @@ msgstr "Solicitudes de ayuda abiertas"
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_task_reason_contribution__role__operator
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
 #: model:mes.kiosk.role,name:mes_core.kiosk_role_operator
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_alarm_report_line__login_role__operator
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_line__login_role__operator
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_report_line_mixin__login_role__operator
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 msgid "Operator"
 msgstr "Operario"
 
@@ -3446,6 +3480,7 @@ msgstr "Paradas de operario por explicar"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__origin
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
 msgid "Origin"
 msgstr "Origen"
 
@@ -3544,14 +3579,12 @@ msgid "Parent Task"
 msgstr "Tarea padre"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__part_name
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__part_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_event__part_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_part__name
 #: model:ir.model.fields,field_description:mes_core.field_mes_part_sync_line__part_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_piece__part_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_process__part_id
-#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__part_name
 #: model:ir.model.fields,field_description:mes_core.field_mes_task__part_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_workcenter_part__part_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
@@ -3563,6 +3596,10 @@ msgstr "Tarea padre"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_part_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_part_id
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
 msgid "Part"
 msgstr "Pieza"
 
@@ -3645,6 +3682,9 @@ msgstr "Documento de rendimiento"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_report_base_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__period_name
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Period"
 msgstr "Periodo"
 
@@ -3670,12 +3710,10 @@ msgid "Pick an existing part..."
 msgstr "Elija una pieza existente..."
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__piece_name
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__piece_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_event__piece_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_piece__name
 #: model:ir.model.fields,field_description:mes_core.field_mes_process__piece_id
-#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__piece_name
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_wizard_form
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_counts_search
@@ -3683,6 +3721,10 @@ msgstr "Elija una pieza existente..."
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_piece_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_piece_id
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
 msgid "Piece"
 msgstr "Componente"
 
@@ -3722,26 +3764,10 @@ msgid "Pilot Machines"
 msgstr "Máquinas piloto"
 
 #. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
-msgid "Plan Downtime"
-msgstr "Planificar parada"
-
-#. module: mes_core
-#: model:ir.actions.act_window,name:mes_core.action_mes_downtime_planner
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_tree
-msgid "Plan New Downtime"
-msgstr "Planificar nueva parada"
-
-#. module: mes_core
-#: model:ir.actions.act_window,name:mes_core.action_mes_planned_downtime
 #: model:ir.ui.menu,name:mes_core.menu_mes_planned_downtime
+#: model:ir.actions.client,name:mes_core.action_mes_downtime_calendar
 msgid "Planned Downtime"
 msgstr "Paradas planificadas"
-
-#. module: mes_core
-#: model:ir.ui.menu,name:mes_core.menu_mes_planned_downtime
-msgid "Planned Downtime Rules"
-msgstr "Reglas de paradas planificadas"
 
 #. module: mes_core
 #. odoo-javascript
@@ -3896,6 +3922,13 @@ msgstr "Producido/h en marcha"
 #: model:ir.model.fields,field_description:mes_core.field_mes_production_shipper__product_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__product_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__product_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__product_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__product_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__product_id
 msgid "Product"
 msgstr "Producto"
 
@@ -3934,12 +3967,6 @@ msgid "QC Checks"
 msgstr "Controles de calidad"
 
 #. module: mes_core
-#. odoo-javascript
-#: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
-msgid "Qty"
-msgstr "Cant."
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__qty_per_hour
 msgid "Qty per Hour"
 msgstr "Cantidad por hora"
@@ -3966,6 +3993,7 @@ msgstr "Calidad (%)"
 #: model:ir.model.fields,field_description:mes_core.field_mes_performance_rejection__qty
 #: model:ir.model.fields,field_description:mes_core.field_mes_production_shipper__qty
 #: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__qty
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__qty
 msgid "Quantity"
 msgstr "Cantidad"
 
@@ -3987,8 +4015,12 @@ msgid "Rate/h"
 msgstr "Ritmo/h"
 
 #. module: mes_core
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__subject
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
 msgid "Reason"
 msgstr "Motivo"
 
@@ -4025,6 +4057,7 @@ msgstr "Motivo:"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_recalc_downtime_wiz_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_wizard_form
 msgid "Recalculate"
 msgstr "Recalcular"
 
@@ -4059,6 +4092,8 @@ msgstr "Registrado por"
 #: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_tree
 #: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -4079,9 +4114,9 @@ msgid "Reject Analysis"
 msgstr "Análisis de rechazos"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_name
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_task_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_id
 msgid "Reject Count"
 msgstr "Contador de rechazo"
 
@@ -4255,6 +4290,8 @@ msgstr "Reanudar"
 #: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_entry__role
 #: model:ir.model.fields,field_description:mes_core.field_mes_task_reason_contribution__role
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__role
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
 msgid "Role"
 msgstr "Rol"
 
@@ -4268,6 +4305,7 @@ msgstr "Causa raíz"
 #: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__row_group_label
 #: model:ir.model.fields,field_description:mes_core.field_mes_analytics_report_line__row_group_label
 #: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__row_group_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__row_group_label
 msgid "Rows Level"
 msgstr "Nivel de filas"
 
@@ -4360,6 +4398,8 @@ msgstr "SV:"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: code:addons/mes_core/static/src/xml/stream_layout_editor.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Save"
 msgstr "Guardar"
 
@@ -4435,11 +4475,6 @@ msgid "Select Parent Group..."
 msgstr "Seleccione el grupo padre..."
 
 #. module: mes_core
-#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_planner_wizard__creation_mode__shift
-msgid "Select Shift"
-msgstr "Seleccione el turno"
-
-#. module: mes_core
 #. odoo-python
 #: code:addons/mes_core/models/mes_tasks.py:0
 msgid "Select a defect type for the Defect area."
@@ -4481,6 +4516,7 @@ msgstr "Seleccione un motivo de parada."
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Select all"
 msgstr "Seleccionar todo"
 
@@ -4503,13 +4539,9 @@ msgid "Select at least one stop."
 msgstr "Seleccione al menos una parada."
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_planner_wizard__selected_date
-msgid "Selected Date"
-msgstr "Fecha seleccionada"
-
-#. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Selected:"
 msgstr "Seleccionados:"
 
@@ -4524,6 +4556,8 @@ msgstr "Enviar al supervisor"
 #: model:ir.model.fields,field_description:mes_core.field_mes_shift__sequence
 #: model:ir.model.fields,field_description:mes_core.field_mes_stream__sequence
 #: model:ir.model.fields,field_description:mes_core.field_mes_kiosk_role__sequence
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__sequence
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__sequence
 msgid "Sequence"
 msgstr "Secuencia"
 
@@ -4551,6 +4585,15 @@ msgstr "Severidad"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_shift_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__shift_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__shift_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__shift_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__shift_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__shift_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Shift"
 msgstr "Turno"
 
@@ -4570,11 +4613,6 @@ msgstr "Comparación de turnos: anterior y actual"
 #: model:ir.model.fields,field_description:mes_core.field_mes_shift__name
 msgid "Shift Name"
 msgstr "Nombre del turno"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_waste_loss_stat__waste_sum
-msgid "Shift Total (pcs)"
-msgstr "Total del turno (uds)"
 
 #. module: mes_core
 #: model:ir.actions.act_window,name:mes_core.action_mes_shift
@@ -4618,6 +4656,7 @@ msgstr "Visibles en el quiosco"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_signal_base__tag_name
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__tag_name
 msgid "Signal Tag"
 msgstr "Etiqueta de señal"
 
@@ -4669,7 +4708,10 @@ msgstr "Momento de división"
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__date_start
 #: model:ir.model.fields,field_description:mes_core.field_mes_production_packer__start_time
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_planner_wizard
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__start_time
 msgid "Start"
 msgstr "Inicio"
 
@@ -4779,11 +4821,9 @@ msgid "Stops to explain"
 msgstr "Paradas por explicar"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__stream_name
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__stream_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_event__stream_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_process__stream_id
-#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__stream_name
 #: model:ir.model.fields,field_description:mes_core.field_mes_stream_layout__stream_id
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_wizard_form
@@ -4792,6 +4832,10 @@ msgstr "Paradas por explicar"
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_stream_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_stream_id
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
 msgid "Stream"
 msgstr "Flujo"
 
@@ -4892,6 +4936,12 @@ msgstr "Se han importado %s registros de telemetría."
 #: model:res.groups,name:mes_core.group_mes_supervisor
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
 #: model:mes.kiosk.role,name:mes_core.kiosk_role_supervisor
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_alarm_report_line__login_role__supervisor
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_line__login_role__supervisor
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_report_line_mixin__login_role__supervisor
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 msgid "Supervisor"
 msgstr "Supervisor"
 
@@ -5016,6 +5066,12 @@ msgstr "Técnico"
 #: model:res.groups,name:mes_core.group_mes_technician
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
 #: model:mes.kiosk.role,name:mes_core.kiosk_role_technician
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_alarm_report_line__login_role__technician
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_line__login_role__technician
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_report_line_mixin__login_role__technician
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
 msgid "Technician"
 msgstr "Técnico"
 
@@ -5131,11 +5187,6 @@ msgid "Time Aggregation"
 msgstr "Agregación temporal"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__time_per_hour
-msgid "Time per Hour (min/h)"
-msgstr "Tiempo por hora (min/h)"
-
-#. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 msgid "Timeline events"
@@ -5148,12 +5199,18 @@ msgstr "Zona horaria"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_line__hour_to
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__to_time
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__date_to
 msgid "To"
 msgstr "Hasta"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_entry_search
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_search
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Today"
 msgstr "Hoy"
 
@@ -5198,6 +5255,10 @@ msgstr "Rechazo principal"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_tree
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_form
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_tree
 msgid "Total"
 msgstr "Total"
 
@@ -5225,11 +5286,6 @@ msgid "Total Quantity (pcs)"
 msgstr "Cantidad total (uds)"
 
 #. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_loss_stat__total_time
-msgid "Total Time (min)"
-msgstr "Tiempo total (min)"
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_machine_settings__transitional_state_values
 msgid "Transitional nMachineState Values"
 msgstr "Valores transitorios de nMachineState"
@@ -5242,6 +5298,9 @@ msgstr "IP de TwinCAT / datos"
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_logger_config_line__value_type
 #: model:ir.model.fields,field_description:mes_core.field_mes_copy_signals_conflict__signal_type
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Type"
 msgstr "Tipo"
 
@@ -5307,11 +5366,15 @@ msgstr "Actualizado:"
 #: model:ir.model.fields,field_description:mes_core.field_mes_analytics_report_line__user_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__user_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_task_status_history__user_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__user_id
 msgid "User"
 msgstr "Usuario"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_logger_config_line__value
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__value
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__value_text
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Value"
 msgstr "Valor"
 
@@ -5364,30 +5427,20 @@ msgstr "Pérdida por desperdicio (%)"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mrp_workcenter__current_waste_losses
-#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_waste_loss_stat_tree
 msgid "Waste Losses"
 msgstr "Pérdidas por desperdicio"
 
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Waste Type"
 msgstr "Tipo de desperdicio"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_waste_loss_stat__name
-msgid "Waste Type (Count)"
-msgstr "Tipo de desperdicio (contador)"
 
 #. module: mes_core
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mrp_workcenter_search_mes
 msgid "Waste losses"
 msgstr "Pérdidas por desperdicio"
-
-#. module: mes_core
-#: model:ir.model.fields,field_description:mes_core.field_mes_waste_loss_stat__waste_per_hour
-msgid "Waste per Hour (pcs/h)"
-msgstr "Desperdicio por hora (uds/h)"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__weekly_line_ids
@@ -5415,12 +5468,14 @@ msgstr "Qué ha cambiado en esta versión..."
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
 #: model:ir.model.fields,field_description:mes_core.field_mes_counts__wheel
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
 msgid "Wheel"
 msgstr "Rueda"
 
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_part__wheel_number
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_wheel
 msgid "Wheel Number"
 msgstr "Número de rueda"
 
@@ -5455,6 +5510,9 @@ msgstr "Con comentario"
 #: model:ir.model.fields,field_description:mes_core.field_mes_part_sync_wizard__workcenter_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_pending_comment__machine_id
 #: model:ir.model.fields,field_description:mes_core.field_mes_workcenter_part__workcenter_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__workcenter_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__workcenter_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__workcenter_id
 msgid "Work Center"
 msgstr "Centro de trabajo"
 
@@ -5659,6 +5717,8 @@ msgstr "Opciones"
 
 #. module: mes_core
 #: model:ir.model.fields.selection,name:mes_core.selection__mes_copy_signals_conflict__signal_type__process
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__process_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
 msgid "Process"
 msgstr "Proceso"
 
@@ -5780,6 +5840,9 @@ msgstr "Parada (% de la marcha)"
 #. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__kind
 #: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_flat_downtime__kind
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
 msgid "Kind"
 msgstr "Tipo"
 
@@ -5804,11 +5867,6 @@ msgstr "Paradas / hora de marcha"
 #: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__stops_per_hour_std
 msgid "Stops / Run Hour Std Dev"
 msgstr "Desv. est. de paradas / hora"
-
-#. module: mes_core
-#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__z_score
-msgid "The highest deviation among the metrics of this row."
-msgstr "La mayor desviación entre las métricas de esta fila."
 
 #. module: mes_core
 #. odoo-python
@@ -6408,31 +6466,6 @@ msgid "Extra Waste (pcs)"
 msgstr "Desperdicio extra (uds)"
 
 #. module: mes_core
-#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_minutes
-msgid "Downtime of this reason above its historical average, for the runtime of this shift so far."
-msgstr "Parada por este motivo por encima de su media histórica, para el tiempo de marcha de este turno."
-
-#. module: mes_core
-#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_stops
-msgid "Stops of this reason above the historical average, for the runtime of this shift so far."
-msgstr "Paradas por este motivo por encima de la media histórica, para el tiempo de marcha de este turno."
-
-#. module: mes_core
-#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_pieces
-msgid "Waste of this counter above the historical average, for the runtime of this shift so far."
-msgstr "Desperdicio de este contador por encima de la media histórica, para el tiempo de marcha de este turno."
-
-#. module: mes_core
-#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__status
-msgid "Data Gap: the machine lost its connection during this shift, so its stops and waste are incomplete and are not judged. Such shifts are also left out of the history. Warning and Critical need both a statistical deviation and an excess above the limits in the MES settings; smaller deviations stay Normal."
-msgstr "Hueco de datos: la máquina perdió la conexión durante este turno, por lo que sus paradas y desperdicios están incompletos y no se evalúan. Esos turnos también quedan fuera del historial. Warning y Critical necesitan una desviación estadística y un exceso por encima de los límites de los ajustes de MES; las desviaciones menores siguen en Normal."
-
-#. module: mes_core
-#: model_terms:ir.actions.act_window,help:mes_core.action_mes_anomaly_dashboard
-msgid "Each shift is compared with the most recent completed shifts of the same machine (up to 20, within 45 days), for the same product only, per hour of runtime: stops per run hour, downtime as a share of runtime, average stop length and waste per run hour. Shifts where a problem did not occur count as zero. Stops during planned downtime or technician work, and reasons excluded on the event, are left out; unclosed stops end with their shift. A problem never seen before in those shifts is flagged as new. Warning and Critical also need an excess above the limits in the MES settings. The Current Shift filter shows only the shifts running now; remove it to see the last day."
-msgstr "Cada turno se compara con los turnos completados más recientes de la misma máquina (hasta 20, en 45 días), solo del mismo producto, por hora de marcha: paradas por hora de marcha, parada como parte del tiempo de marcha, duración media de parada y desperdicio por hora de marcha. Los turnos sin el problema cuentan como cero. Las paradas durante parada planificada o trabajo de técnicos, y los motivos excluidos en el evento, no se tienen en cuenta; las paradas sin cerrar terminan con su turno. Un problema nunca visto antes en esos turnos se marca como nuevo. Warning y Critical también necesitan un exceso por encima de los límites de los ajustes de MES. El filtro Turno actual muestra solo los turnos en marcha; quítelo para ver el último día."
-
-#. module: mes_core
 #: model:ir.model.fields,field_description:mes_core.field_mes_event__exclude_from_anomalies
 msgid "Exclude From Anomaly Report"
 msgstr "Excluir del informe de anomalías"
@@ -6541,6 +6574,8 @@ msgstr "Inicio y fin"
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
 #: code:addons/mes_core/static/src/xml/kiosk/kiosk_templates.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "PM"
 msgstr "PM"
 
@@ -6578,6 +6613,7 @@ msgstr "PM:"
 #. module: mes_core
 #. odoo-javascript
 #: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
 msgid "Find machine"
 msgstr "Buscar máquina"
 
@@ -6768,3 +6804,2645 @@ msgstr "Motivo de la parada actual pendiente"
 #: model:ir.model.fields,help:mes_core.field_mrp_workcenter__pm_active
 msgid "On while a one-time planned downtime (PM) runs on the machine; the weekly downtime schedule is not shown here. Managers can switch it in the work center list or the supervisor dashboard: on starts PM now until it is switched off or an operator logs in, also on top of scheduled downtime; off ends it now and leaves scheduled downtime as it is."
 msgstr "Activado mientras una parada planificada puntual (PM) está en curso en la máquina; el calendario semanal de paradas no se muestra aquí. Los responsables lo cambian en la lista de centros de trabajo o en el panel del supervisor: activarlo inicia el PM ahora hasta desactivarlo o hasta que un operador inicie sesión, también sobre una parada programada; desactivarlo termina el PM ahora y deja la parada programada como está."
+
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_planned_downtime__started_at
+msgid "Start of this PM. Changing it moves the start of the downtime."
+msgstr "Inicio de este PM. Cambiarlo mueve el inicio de la parada."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_planned_downtime__finished_at
+msgid "End of this PM. Set it to end the downtime at that moment; clear it to let the PM run until someone stops it."
+msgstr "Fin de este PM. Indíquelo para terminar la parada en ese momento; bórrelo para que el PM siga hasta que alguien lo detenga."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__pm_runs_until
+msgid "Runs Until"
+msgstr "Activa hasta"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_planned_downtime.py:0
+msgid "PM '%s' must stop after it starts."
+msgstr "El PM '%s' debe terminar después de empezar."
+
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__counts_working_only
+msgid "Counts Exclude Planned Downtime"
+msgstr "Conteos sin parada planificada"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_machine_performance__counts_working_only
+msgid "Production and reject counts of this shift leave out planned downtime."
+msgstr "La producción y los rechazos de este turno no incluyen la parada planificada."
+
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__current_label
+msgid "Now"
+msgstr "Ahora"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+msgid "Back to the current period"
+msgstr "Volver al periodo actual"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/count_dashboard.xml:0
+msgid "Fixed period, not refreshed"
+msgstr "Periodo fijo, sin actualización"
+
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_login_count_wizard.py:0
+msgid "%(done)s shifts recalculated, %(queued)s queued for the background job, %(skipped)s skipped, %(failed)s failed."
+msgstr "Turnos recalculados: %(done)s, en cola para el proceso en segundo plano: %(queued)s, omitidos: %(skipped)s, con error: %(failed)s."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_wizard_form
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "All machines"
+msgstr "Todas las máquinas"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__filled_count
+msgid "Already Have Counts"
+msgstr "Ya tienen recuentos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__shift_count
+msgid "Closed Shifts"
+msgstr "Turnos cerrados"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_login_count_wizard.py:0
+#: model:ir.actions.act_window,name:mes_core.action_mes_login_count
+#: model:ir.model,name:mes_core.model_mes_performance_login_count
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__login_count_ids
+#: model:ir.ui.menu,name:mes_core.menu_mes_login_count
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_pivot
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_tree
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_performance_form
+msgid "Counts By Login"
+msgstr "Recuentos por inicio de sesión"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__login_counts_state
+msgid "Counts By Login Status"
+msgstr "Estado de recuentos por inicio de sesión"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_login_count.py:0
+msgid "Counts By Login: %s"
+msgstr "Recuentos por inicio de sesión: %s"
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_login_count
+msgid "Counts of every closed shift split by who was logged in on the machine and which product ran."
+msgstr "Recuentos de cada turno cerrado, divididos por quién tenía la sesión iniciada en la máquina y qué producto se fabricaba."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_performance_login_entry.py:0
+msgid "Counts: %(employee)s, %(machine)s"
+msgstr "Recuentos: %(employee)s, %(machine)s"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__create_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__create_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__col_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__col_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__col_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__col_by_employee
+msgid "Employee (Columns)"
+msgstr "Empleado (columnas)"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__row_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__row_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__row_by_employee
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__row_by_employee
+msgid "Employee (Rows)"
+msgstr "Empleado (filas)"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_performance_login_count__employee_id
+msgid "Empty when nobody was logged in on the machine."
+msgstr "Vacío cuando nadie tenía la sesión iniciada en la máquina."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_machine_performance__login_counts_state__failed
+msgid "Failed"
+msgstr "Error"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_machine_performance__login_counts_state__filled
+msgid "Filled"
+msgstr "Completado"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__date_from
+msgid "From Shift Date"
+msgstr "Desde la fecha de turno"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__id
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__write_uid
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__write_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event_rebuild__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_login_count_wizard__workcenter_ids
+msgid "Leave empty to recalculate every machine."
+msgstr "Déjelo vacío para recalcular todas las máquinas."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__login_counts_signature
+msgid "Login Counts Signature"
+msgstr "Huella de la división por inicios de sesión"
+
+#. module: mes_core
+#: model:ir.actions.server,name:mes_core.ir_cron_fill_login_counts_ir_actions_server
+msgid "MES: Fill Counts By Login"
+msgstr "MES: Rellenar recuentos por inicio de sesión"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_report_base.py:0
+msgid "No operator"
+msgstr "Sin operador"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_report_base.py:0
+msgid "No product"
+msgstr "Sin producto"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Nobody Logged In"
+msgstr "Sin sesión iniciada"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_wizard_form
+msgid "Only closed shifts are recalculated. Counts are split by the logins of each shift and by product; time when nobody was logged in gets no employee, a shift without logins goes entirely without an employee. Large ranges finish in the background."
+msgstr "Solo se recalculan los turnos cerrados. Los recuentos se dividen por los inicios de sesión del turno y por producto; el tiempo sin nadie con sesión iniciada queda sin empleado y un turno sin inicios de sesión va entero sin empleado. Los rangos grandes terminan en segundo plano."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__col_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__col_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__col_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__col_by_product
+msgid "Product (Columns)"
+msgstr "Producto (columnas)"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__row_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__row_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__row_by_product
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__row_by_product
+msgid "Product (Rows)"
+msgstr "Producto (filas)"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_machine_performance__login_counts_state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: mes_core
+#: model:ir.actions.act_window,name:mes_core.action_mes_login_count_wizard
+#: model:ir.model,name:mes_core.model_mes_login_count_wizard
+#: model:ir.ui.menu,name:mes_core.menu_mes_login_count_wizard
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_wizard_form
+msgid "Recalculate Counts By Login"
+msgstr "Recalcular recuentos por inicio de sesión"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_login_count_wizard__mode__overwrite
+msgid "Recalculate every shift"
+msgstr "Recalcular todos los turnos"
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_login_count
+msgid "Rows without an employee cover the time when nobody was logged in."
+msgstr "Las filas sin empleado corresponden al tiempo en que nadie tenía la sesión iniciada."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__shift_date
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__shift_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__shift_date
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__shift_date
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Shift Date"
+msgstr "Fecha del turno"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__performance_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__performance_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__performance_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__performance_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_wizard_form
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_wizard_form
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__performance_id
+msgid "Shift Report"
+msgstr "Informe de turno"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__mode
+msgid "Shifts With Counts"
+msgstr "Turnos con recuentos"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_login_count_wizard__mode__skip
+msgid "Skip shifts that already have counts"
+msgstr "Omitir los turnos que ya tienen recuentos"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_login_count_wizard.py:0
+msgid "The end date must not be before the start date."
+msgstr "La fecha final no puede ser anterior a la fecha inicial."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_login_count_wizard__date_to
+msgid "To Shift Date"
+msgstr "Hasta la fecha de turno"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__date_end
+msgid "Until"
+msgstr "Hasta"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_alarm_report_wizard__col_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_alarm_report_wizard__row_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_analytics_wizard__col_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_analytics_wizard__row_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_reject_report_wizard__col_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_reject_report_wizard__row_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_report_base_wizard__col_by_employee
+#: model:ir.model.fields,help:mes_core.field_mes_report_base_wizard__row_by_employee
+msgid "Who was logged in on the machine; nobody logged in shows as No operator."
+msgstr "Quién tenía la sesión iniciada en la máquina; el tiempo sin sesión aparece como Sin operador."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Without Product"
+msgstr "Sin producto"
+
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_user_reason_mixin
+msgid "Reason Picked By A Person"
+msgstr "Motivo elegido por una persona"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_alarm__reason_set_manually
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_running__reason_set_manually
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_slowing__reason_set_manually
+#: model:ir.model.fields,field_description:mes_core.field_mes_user_reason_mixin__reason_set_manually
+msgid "Reason Set By User"
+msgstr "Motivo elegido manualmente"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_performance_alarm__reason_set_manually
+#: model:ir.model.fields,help:mes_core.field_mes_performance_running__reason_set_manually
+#: model:ir.model.fields,help:mes_core.field_mes_performance_slowing__reason_set_manually
+#: model:ir.model.fields,help:mes_core.field_mes_user_reason_mixin__reason_set_manually
+msgid "Somebody picked this reason by hand. Recalculating the shift keeps it."
+msgstr "Alguien eligió este motivo a mano. Al recalcular el turno se conserva."
+
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__col_shared_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__col_shared_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__col_shared_label
+msgid "Columns Level Without Facts"
+msgstr "Nivel de columnas sin hechos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__count_parent_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__count_parent_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Count Group"
+msgstr "Grupo de recuentos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__employee_department_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__employee_department_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__employee_department_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__employee_department_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Department"
+msgstr "Departamento"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__event_parent_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+msgid "Event Group"
+msgstr "Grupo de eventos"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_alarm_report_line__row_kind__fact
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_line__row_kind__fact
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_report_line_mixin__row_kind__fact
+msgid "Fact"
+msgstr "Hecho"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__employee_job_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__employee_job_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__employee_job_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__employee_job_id
+msgid "Job Position"
+msgstr "Puesto de trabajo"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__login_role
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__login_role
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__login_role
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Login Role"
+msgstr "Rol de inicio de sesión"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__employee_parent_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__employee_parent_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__employee_parent_id
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+msgid "Manual Stops"
+msgstr "Paradas manuales"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_alarm_report_line__event_is_manual_stop
+msgid "Marks a stoppage reason that an operator can pick manually from the kiosk instead of it arriving from the PLC."
+msgstr "Marca un motivo de parada que el operador puede elegir manualmente en el quiosco en lugar de recibirlo del PLC."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_report_base.py:0
+msgid "No shift report"
+msgstr "Sin informe de turno"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__product_categ_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_login_count__product_categ_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__product_categ_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__product_categ_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_login_count_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_search
+msgid "Product Category"
+msgstr "Categoría de producto"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__product_tmpl_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__product_tmpl_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__product_tmpl_id
+msgid "Product Template"
+msgstr "Plantilla de producto"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_report_line_mixin
+msgid "Report Line Dimensions"
+msgstr "Dimensiones de línea de informe"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__row_kind
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__row_kind
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__row_kind
+msgid "Row Kind"
+msgstr "Tipo de fila"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__row_shared_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__row_shared_label
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__row_shared_label
+msgid "Rows Level Without Facts"
+msgstr "Nivel de filas sin hechos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_line__run_hours
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_line__run_hours
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_line_mixin__run_hours
+msgid "Run Hours"
+msgstr "Horas de funcionamiento"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_alarm_report_line__row_kind__runtime
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_reject_report_line__row_kind__runtime
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_report_line_mixin__row_kind__runtime
+msgid "Run Time"
+msgstr "Tiempo de funcionamiento"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_alarm_report_line__run_hours
+#: model:ir.model.fields,help:mes_core.field_mes_reject_report_line__run_hours
+#: model:ir.model.fields,help:mes_core.field_mes_report_line_mixin__run_hours
+msgid "Running time of the machines, shifts, people and products in the cell."
+msgstr "Tiempo de funcionamiento de las máquinas, turnos, personas y productos de la celda."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__col_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__col_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__col_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__col_by_report
+msgid "Shift Report (Columns)"
+msgstr "Informe de turno (columnas)"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_alarm_report_wizard__row_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_analytics_wizard__row_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_reject_report_wizard__row_by_report
+#: model:ir.model.fields,field_description:mes_core.field_mes_report_base_wizard__row_by_report
+msgid "Shift Report (Rows)"
+msgstr "Informe de turno (filas)"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_alarm_report_line__employee_id
+#: model:ir.model.fields,help:mes_core.field_mes_reject_report_line__employee_id
+#: model:ir.model.fields,help:mes_core.field_mes_report_line_mixin__employee_id
+msgid "Who was logged in on the machine; empty when nobody was."
+msgstr "Quién tenía la sesión iniciada en la máquina; vacío si no había nadie."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_alarm_report_search
+msgid "Without Comment"
+msgstr "Sin comentario"
+
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "%(count)s downtimes · %(hours)s"
+msgstr "%(count)s paradas · %(hours)s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "%(count)s downtimes · %(hours)s · %(machines)s machines"
+msgstr "%(count)s paradas · %(hours)s · %(machines)s máquinas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "%s h"
+msgstr "%s h"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "%s machines"
+msgstr "%s máquinas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "%s, until stopped"
+msgstr "%s, hasta detenerla"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "'%s' already stops before this moment."
+msgstr "«%s» ya termina antes de este momento."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "'%s' is not a valid date and time."
+msgstr "«%s» no es una fecha y hora válidas."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "'%s' is not a valid time."
+msgstr "«%s» no es una hora válida."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_planned_downtime.py:0
+msgid "'%s' must stop working after it starts."
+msgstr "«%s» debe dejar de aplicarse después de empezar."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "(%s per machine)"
+msgstr "(%s por máquina)"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "+%s more"
+msgstr "%s más"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "1 machine"
+msgstr "1 máquina"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "A downtime of this schedule is running now (%(start)s → %(end)s). How should the new schedule start?"
+msgstr "Ahora mismo hay una parada de esta programación (%(start)s → %(end)s). ¿Cómo debe empezar la nueva programación?"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "A regular downtime lasts at most one week."
+msgstr "Una parada regular dura como máximo una semana."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "A schedule change applies to all its machines."
+msgstr "Un cambio de la programación se aplica a todas sus máquinas."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "A single stop with a start and an end: maintenance, repair, a holiday. It can also run until someone stops it."
+msgstr "Una sola parada con inicio y fin: mantenimiento, reparación, un festivo. También puede durar hasta que alguien la detenga."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__active_from
+msgid "Active From"
+msgstr "Activo desde"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__active_until
+msgid "Active Until"
+msgstr "Activo hasta"
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Add at least one downtime period to the week."
+msgstr "Añada al menos un periodo de parada a la semana."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Add period"
+msgstr "Añadir periodo"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "After the current downtime"
+msgstr "Después de la parada actual"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "All planned downtime records"
+msgstr "Todos los registros de paradas planificadas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "All week from %s"
+msgstr "Toda la semana desde %s"
+
+#. module: mes_core
+#: model:ir.model.constraint,message:mes_core.constraint_mes_planned_downtime_exception_occurrence_uniq
+msgid "An occurrence can only be changed once per machine."
+msgstr "Una parada solo puede cambiarse una vez por máquina."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Apply the change to"
+msgstr "Aplicar el cambio a"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Apply to the past too"
+msgstr "Aplicar también al pasado"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "At this time"
+msgstr "En este momento"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Back to schedule"
+msgstr "Volver a la programación"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_tree
+msgid "Calendar"
+msgstr "Calendario"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Cancel this occurrence"
+msgstr "Cancelar esta parada"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__action
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__change_id
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__action__change
+msgid "Change"
+msgstr "Cambio"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Changed"
+msgstr "Cambiada"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__exception_ids
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Changed Occurrences"
+msgstr "Paradas cambiadas"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_planned_downtime_exception
+msgid "Changed Planned Downtime Occurrence"
+msgstr "Parada planificada cambiada"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "Changed versions"
+msgstr "Versiones cambiadas"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Changing the weekly intervals or machines here applies from now on. To change a single occurrence, start a new version or rewrite the past, use the planned downtime calendar."
+msgstr "Los cambios de intervalos semanales o máquinas aquí se aplican desde ahora. Para cambiar una sola parada, empezar una nueva versión o reescribir el pasado, use el calendario de paradas planificadas."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "Choose a one-time or a regular downtime."
+msgstr "Elija una parada puntual o regular."
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Choose at least one day of the week."
+msgstr "Elija al menos un día de la semana."
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Choose at least one machine."
+msgstr "Elija al menos una máquina."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Choose the kind of downtime."
+msgstr "Elija el tipo de parada."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Clear"
+msgstr "Limpiar"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Click again to confirm"
+msgstr "Pulse otra vez para confirmar"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Click again: rewrite the past and recalculate closed shifts"
+msgstr "Pulse otra vez: reescribir el pasado y recalcular los turnos cerrados"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Continues on the next day"
+msgstr "Continúa al día siguiente"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Days"
+msgstr "Días"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__action__delete
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Downtime"
+msgstr "Parada"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Downtime of this schedule already happened, so a change of the periods or machines starts a new version from now; the history stays as it was."
+msgstr "Esta programación ya tuvo paradas, así que un cambio de periodos o máquinas inicia una nueva versión desde ahora; el historial queda como estaba."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Duration:"
+msgstr "Duración:"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Edit schedule"
+msgstr "Editar programación"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "End not known yet: until stopped"
+msgstr "Fin aún desconocido: hasta detenerla"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "End now"
+msgstr "Terminar ahora"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Every day"
+msgstr "Todos los días"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Every occurrence of this schedule changes, past ones too. Closed shifts are recalculated in the background."
+msgstr "Cambian todas las paradas de esta programación, también las pasadas. Los turnos cerrados se recalculan en segundo plano."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Every week"
+msgstr "Cada semana"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Every week:"
+msgstr "Cada semana:"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Every week: %s"
+msgstr "Cada semana: %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Finished"
+msgstr "Terminada"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "From %(from)s until %(until)s"
+msgstr "Desde %(from)s hasta %(until)s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "From %s, with no end"
+msgstr "Desde %s, sin fin"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "From → to"
+msgstr "Desde → hasta"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Go to date"
+msgstr "Ir a la fecha"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Intervals that touch each other, also across midnight, form one downtime: Saturday 06:00–24:00 and Sunday 00:00–24:00 make one stop from Saturday 06:00 to Monday 00:00."
+msgstr "Los intervalos que se tocan, también pasando la medianoche, forman una sola parada: sábado 06:00–24:00 y domingo 00:00–24:00 dan una parada desde el sábado 06:00 hasta el lunes 00:00."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Let the current downtime finish, then switch"
+msgstr "Dejar terminar la parada actual y luego cambiar"
+
+#. module: mes_core
+#: model:ir.actions.server,name:mes_core.ir_cron_recount_after_downtime_change_ir_actions_server
+msgid "MES: Recount Shifts After Planned Downtime Changes"
+msgstr "MES: recálculo de turnos tras cambios de paradas planificadas"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Months"
+msgstr "Meses"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Mon–Fri"
+msgstr "Lun–Vie"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_exception__action__move
+msgid "Moved"
+msgstr "Movida"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__new_end
+msgid "New End"
+msgstr "Nuevo fin"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__new_start
+msgid "New Start"
+msgstr "Nuevo inicio"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Next"
+msgstr "Siguiente"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Next occurrences"
+msgstr "Próximas paradas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Next version from %s"
+msgstr "Versión siguiente desde %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "No machine matches."
+msgstr "Ninguna máquina coincide."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "No overlap with existing planned downtime."
+msgstr "No se solapa con paradas planificadas existentes."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "No planned downtime"
+msgstr "Sin paradas planificadas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Nothing found."
+msgstr "No se encontró nada."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Nothing of this schedule has happened yet, so the change is applied directly."
+msgstr "Esta programación aún no tuvo paradas, así que el cambio se aplica directamente."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__slot_count
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Occurrences"
+msgstr "Paradas"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_planned_downtime.py:0
+msgid "Occurrences: %s"
+msgstr "Paradas: %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "One block across days"
+msgstr "Un bloque a lo largo de varios días"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "One-time"
+msgstr "Puntuales"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Only this occurrence"
+msgstr "Solo esta parada"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Open calendar"
+msgstr "Abrir calendario"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Open record"
+msgstr "Abrir registro"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Open the weeks of this month"
+msgstr "Abrir las semanas de este mes"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Open this week"
+msgstr "Abrir esta semana"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Overlapping time is counted once, you can still create it."
+msgstr "El tiempo solapado se cuenta una sola vez; aun así puede crearla."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Overlaps with planned downtime that already exists (%s)."
+msgstr "Se solapa con paradas planificadas existentes (%s)."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "PM started on the floor"
+msgstr "PM iniciados en planta"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Plan downtime"
+msgstr "Planificar parada"
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_planned_downtime
+msgid "Plan downtime in the planned downtime calendar"
+msgstr "Planifique paradas en el calendario de paradas planificadas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Planned"
+msgstr "Planificada"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_downtime_calendar
+msgid "Planned Downtime Calendar"
+msgstr "Calendario de paradas planificadas"
+
+#. module: mes_core
+#: model:ir.actions.act_window,name:mes_core.action_mes_planned_downtime
+#: model:ir.ui.menu,name:mes_core.menu_mes_planned_downtime_records
+msgid "Planned Downtime Records"
+msgstr "Registros de paradas planificadas"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__original_end
+msgid "Planned End"
+msgstr "Fin planificado"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_flat_downtime__occurrence_start
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__original_start
+msgid "Planned Start"
+msgstr "Inicio planificado"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Planned beyond the generated schedule"
+msgstr "Planificada más allá de la programación generada"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "Planned by managers"
+msgstr "Planificadas por responsables"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+msgid "Planned downtime"
+msgstr "Parada planificada"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Planned downtime %s"
+msgstr "Parada planificada %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Planned downtime created."
+msgstr "Parada planificada creada."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_machine_performance__recount_queued
+msgid "Planned downtime inside this closed shift changed; its counts are recalculated in the background."
+msgstr "Las paradas planificadas de este turno cerrado cambiaron; sus contadores se recalculan en segundo plano."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Planned downtime saved."
+msgstr "Parada planificada guardada."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Previous"
+msgstr "Anterior"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Previous version"
+msgstr "Versión anterior"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Quick pick: a whole shift"
+msgstr "Selección rápida: un turno completo"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Reason and name"
+msgstr "Motivo y nombre"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Records"
+msgstr "Registros"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__recount_queued
+msgid "Recount Queued"
+msgstr "Recálculo en cola"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_flat_downtime_search
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "Regular"
+msgstr "Regulares"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Remove"
+msgstr "Quitar"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Repeats every week: weekends, night shifts without production, weekly cleaning."
+msgstr "Se repite cada semana: fines de semana, turnos de noche sin producción, limpieza semanal."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime__predecessor_id
+msgid "Replaces"
+msgstr "Sustituye a"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Restore occurrence"
+msgstr "Restaurar parada"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Review"
+msgstr "Revisión"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Running now"
+msgstr "En curso"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Same hours on chosen days"
+msgstr "Mismas horas en los días elegidos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_planned_downtime_exception__rule_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__rule_id
+msgid "Schedule"
+msgstr "Programación"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Search a reason"
+msgstr "Buscar un motivo"
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Set when the downtime starts."
+msgstr "Indique cuándo empieza la parada."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Set when the schedule starts working."
+msgstr "Indique desde cuándo se aplica la programación."
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Set when the schedule stops."
+msgstr "Indique cuándo deja de aplicarse la programación."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Shift hours:"
+msgstr "Horas del turno:"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Show all machines"
+msgstr "Mostrar todas las máquinas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Show less"
+msgstr "Mostrar menos"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Shown in the calendar and in the records list."
+msgstr "Se muestra en el calendario y en la lista de registros."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_flat_downtime__occurrence_start
+msgid "Start of the occurrence as the schedule planned it."
+msgstr "Inicio de la parada según la programación."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Started by %(start)s, stopped by %(stop)s"
+msgstr "Iniciada por %(start)s, detenida por %(stop)s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Started by %s"
+msgstr "Iniciada por %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Started on an earlier day"
+msgstr "Empezó un día anterior"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Starts working"
+msgstr "Se aplica desde"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Stop the current downtime now and switch to the new schedule"
+msgstr "Detener ahora la parada actual y pasar a la nueva programación"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Stop this schedule"
+msgstr "Detener esta programación"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Stops working (optional)"
+msgstr "Se aplica hasta (opcional)"
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The downtime must end after it starts."
+msgstr "La parada debe terminar después de empezar."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "The new schedule also has a downtime at this moment, so the machines stay in planned downtime until it ends."
+msgstr "La nueva programación también tiene una parada en este momento, así que las máquinas siguen en parada planificada hasta que termine."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "The new schedule has no downtime at this moment, so the machines become available now."
+msgstr "La nueva programación no tiene parada en este momento, así que las máquinas quedan disponibles ahora."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The old schedule ends at %s, the new one starts at that moment."
+msgstr "La programación antigua termina el %s y la nueva empieza en ese momento."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "The planned downtime calendar is available to MES managers only."
+msgstr "El calendario de paradas planificadas solo está disponible para responsables de MES."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The schedule changes from this occurrence on; earlier downtime stays as it was."
+msgstr "La programación cambia a partir de esta parada; las paradas anteriores quedan como estaban."
+
+#. module: mes_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The schedule must stop working after it starts."
+msgstr "La programación debe dejar de aplicarse después de empezar."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_planned_downtime__active_from
+msgid "The schedule starts working at this moment. Empty means it has always worked."
+msgstr "La programación se aplica desde este momento. Vacío significa que siempre se aplicó."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The schedule stays as it is, only this downtime moves."
+msgstr "La programación no cambia, solo se mueve esta parada."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_planned_downtime__active_until
+msgid "The schedule stops working at this moment. Empty means it has no end."
+msgstr "La programación deja de aplicarse en este momento. Vacío significa que no tiene fin."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_planned_downtime__predecessor_id
+msgid "The schedule this one continues after a change."
+msgstr "La programación que esta versión continúa tras un cambio."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "The whole schedule"
+msgstr "Toda la programación"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "This action does not fit this kind of planned downtime."
+msgstr "Esta acción no corresponde a este tipo de parada planificada."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "This and all following"
+msgstr "Esta y todas las siguientes"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "This downtime is not running now."
+msgstr "Esta parada no está en curso."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "This occurrence is cancelled: the machines work as usual during this time. Restore it to plan the downtime again."
+msgstr "Esta parada está cancelada: las máquinas trabajan con normalidad durante este tiempo. Restáurela para volver a planificar la parada."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "This occurrence is not part of the schedule any more. Refresh the calendar."
+msgstr "Esta parada ya no forma parte de la programación. Actualice el calendario."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_planned_downtime.py:0
+msgid "This planned downtime already has occurrences in the past. Archive it instead, or delete single occurrences in the planned downtime calendar."
+msgstr "Esta parada planificada ya tiene paradas en el pasado. Archívela o elimine paradas sueltas en el calendario de paradas planificadas."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_downtime_calendar.py:0
+msgid "This planned downtime no longer exists. Refresh the calendar."
+msgstr "Esta parada planificada ya no existe. Actualice el calendario."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Until stopped"
+msgstr "Hasta detenerla"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Until stopped (no end date; counted until now)"
+msgstr "Hasta detenerla (sin fecha de fin; se cuenta hasta ahora)"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "W%s"
+msgstr "S%s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Week"
+msgstr "Semana"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Weekend"
+msgstr "Fin de semana"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Weeks"
+msgstr "Semanas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__conditions_text
+msgid "When"
+msgstr "Cuándo"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "Which machines stop?"
+msgstr "¿Qué máquinas se detienen?"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_search
+msgid "Without end"
+msgstr "Sin fin"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "Works"
+msgstr "Vigencia"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Works from %(from)s until %(until)s"
+msgstr "Se aplica desde %(from)s hasta %(until)s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Works from %s with no end"
+msgstr "Se aplica desde %s sin fin"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Works until %s"
+msgstr "Se aplica hasta %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/downtime_calendar.js:0
+msgid "Works with no end"
+msgstr "Se aplica sin fin"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_planned_downtime_form
+msgid "e.g. Weekend stop"
+msgstr "p. ej. Parada de fin de semana"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+msgid "ends on the next day"
+msgstr "termina al día siguiente"
+
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "/h"
+msgstr "/h"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Current shift, planned working time only"
+msgstr "Turno actual, solo tiempo de trabajo planificado"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Details"
+msgstr "Detalles"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Downtime: share, stops, per hour, duration, average"
+msgstr "Paradas: proporción, paradas, por hora, duración, media"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+msgid "Hide related counts"
+msgstr "Ocultar contadores relacionados"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.mrp_workcenter_tree_view_mes_override
+msgid "OEE Details"
+msgstr "Detalles de OEE"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
+#: code:addons/mes_core/static/src/xml/supervisor_board.xml:0
+msgid "OEE details"
+msgstr "Detalles de OEE"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_dictionaries.py:0
+msgid "OEE: %s"
+msgstr "OEE: %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Qty"
+msgstr "Cant."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+msgid "Runtime %(runtime)s h of %(planned)s h planned"
+msgstr "Funcionamiento %(runtime)s h de %(planned)s h planificadas"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+msgid "Show related counts"
+msgstr "Mostrar contadores relacionados"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_dictionaries.py:0
+msgid "This machine has no connection settings."
+msgstr "Esta máquina no tiene configuración de conexión."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_dictionaries.py:0
+msgid "Waste Losses: %s"
+msgstr "Pérdidas por desperdicio: %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Waste: share, quantity, per hour"
+msgstr "Desperdicio: proporción, cantidad, por hora"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "per Hour"
+msgstr "por hora"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "ø"
+msgstr "ø"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__status
+msgid "Data Gap: the machine lost its connection during this shift, so its stops and waste are incomplete and are not judged. Such shifts are also left out of the history. Warning and Critical need both a statistical deviation and an excess above the limits in the MES settings; smaller deviations stay Normal. Improved and Much Improved are the same tests in the other direction: clearly fewer stops, less downtime or less waste than usual, and a saving above the same limits."
+msgstr "Hueco de datos: la máquina perdió la conexión durante este turno, por lo que sus paradas y desperdicios están incompletos y no se evalúan. Esos turnos también quedan fuera del historial. Warning y Critical necesitan una desviación estadística y un exceso por encima de los límites de los ajustes de MES; las desviaciones menores siguen en Normal. Mejorado y Muy mejorado son las mismas pruebas en sentido contrario: claramente menos paradas, menos tiempo de parada o menos desperdicio de lo habitual, y un ahorro por encima de los mismos límites."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_anomaly_report__deviation
+msgid "Deviation"
+msgstr "Desviación"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_minutes
+msgid "Downtime of this reason above its historical average, for the runtime of this shift so far. Negative when it is below the average."
+msgstr "Parada por este motivo por encima de su media histórica, para el tiempo de marcha de este turno. Negativa cuando está por debajo de la media."
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_anomaly_dashboard
+msgid "Each shift is compared with the most recent completed shifts of the same machine (up to 20, within 45 days), for the same product only, per hour of runtime: stops per run hour, downtime as a share of runtime, average stop length and waste per run hour. Shifts where a problem did not occur count as zero. Stops during planned downtime or technician work, and reasons excluded on the event, are left out; unclosed stops end with their shift. A problem never seen before in those shifts is flagged as new. Warning and Critical also need an excess above the limits in the MES settings. Reasons that are clearly better than usual, with a saving above the same limits, are marked Improved or Much Improved; a reason that has not happened at all this shift is listed only then. The Current Shift filter shows only the shifts running now; remove it to see the last day."
+msgstr "Cada turno se compara con los turnos completados más recientes de la misma máquina (hasta 20, en 45 días), solo del mismo producto, por hora de marcha: paradas por hora de marcha, parada como parte del tiempo de marcha, duración media de parada y desperdicio por hora de marcha. Los turnos sin el problema cuentan como cero. Las paradas durante parada planificada o trabajo de técnicos, y los motivos excluidos en el evento, no se tienen en cuenta; las paradas sin cerrar terminan con su turno. Un problema nunca visto antes en esos turnos se marca como nuevo. Warning y Critical también necesitan un exceso por encima de los límites de los ajustes de MES. Los motivos claramente mejores de lo habitual, con un ahorro por encima de los mismos límites, se marcan como Mejorado o Muy mejorado; un motivo que no ha ocurrido en absoluto en este turno solo se muestra en ese caso. El filtro Turno actual muestra solo los turnos en marcha; quítelo para ver el último día."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_anomaly_report__status__improved
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
+msgid "Improved"
+msgstr "Mejorado"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_anomaly_report__status__much_improved
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_anomaly_search
+msgid "Much Improved"
+msgstr "Muy mejorado"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_stops
+msgid "Stops of this reason above the historical average, for the runtime of this shift so far. Negative when there were fewer than usual."
+msgstr "Paradas por este motivo por encima de la media histórica, para el tiempo de marcha de este turno. Negativo cuando hubo menos de lo habitual."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__z_score
+msgid "The deviation that decided the severity of this row: positive when worse than usual, negative when better."
+msgstr "La desviación que decidió la gravedad de esta fila: positiva cuando es peor de lo habitual, negativa cuando es mejor."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_anomaly_report__excess_pieces
+msgid "Waste of this counter above the historical average, for the runtime of this shift so far. Negative when it counted less than usual."
+msgstr "Desperdicio de este contador por encima de la media histórica, para el tiempo de marcha de este turno. Negativo cuando contó menos de lo habitual."
+
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Avg (min)"
+msgstr "Prom. (min)"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_dictionaries.py:0
+msgid "Downtime Losses: %s"
+msgstr "Pérdidas por parada: %s"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Freq"
+msgstr "Frec."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "Freq/h"
+msgstr "Frec./h"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+msgid "Hide comments"
+msgstr "Ocultar comentarios"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/loss_breakdown.js:0
+msgid "Show comments"
+msgstr "Mostrar comentarios"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/loss_breakdown.xml:0
+msgid "min/h"
+msgstr "min/h"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_board_process.py:0
+#, python-format
+msgid "%(signal)s does not belong to %(machine)s."
+msgstr "%(signal)s no pertenece a %(machine)s."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/board_process_strip.js:0
+#, python-format
+msgid "%s more: show all values"
+msgstr "%s más: ver todos los valores"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_board_process__decimals
+msgid "Auto keeps four significant digits, for example 0.01111, 50.13 or 201."
+msgstr "Auto mantiene cuatro cifras significativas, por ejemplo 0.01111, 50.13 o 201."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
+msgid "Dashboard"
+msgstr "Panel"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_settings__board_process_ids
+msgid "Dashboard Processes"
+msgstr "Procesos en el panel"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__decimals
+msgid "Decimals"
+msgstr "Decimales"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_board_process__show_as__auto
+msgid "From Data Type"
+msgstr "Según el tipo de datos"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_board_process__show_as
+msgid "From Data Type follows the signal: Boolean is shown as a switch, Integer and Double as a number, String as text. With Auto the latest value decides between number and text, so pick On/Off for flags that are logged as 0 and 1."
+msgstr "«Según el tipo de datos» sigue a la señal: Boolean se muestra como interruptor, Integer y Double como número y String como texto. Con Auto el último valor decide entre número y texto, así que elija Encendido/Apagado para indicadores que se registran como 0 y 1."
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/board_process_strip.js:0
+#, python-format
+msgid "No fresh value from the machine"
+msgstr "No hay un valor reciente de la máquina"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_board_process__show_as__number
+msgid "Number"
+msgstr "Número"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/board_process_format.js:0
+#, python-format
+msgid "Off"
+msgstr "Apagado"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/board_process_format.js:0
+#, python-format
+msgid "On"
+msgstr "Encendido"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_board_process__show_as__bool
+msgid "On/Off"
+msgstr "Encendido/Apagado"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_board_process
+msgid "Process Shown On The Supervisor Dashboard"
+msgstr "Proceso mostrado en el panel del supervisor"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__signal_id
+msgid "Process Signal"
+msgstr "Señal de proceso"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
+msgid "Processes shown in this machine's tile header on the supervisor dashboard, in this\n                                        order. What does not fit is behind the … button."
+msgstr "Procesos que se muestran en la cabecera del mosaico de esta máquina en el panel del supervisor, en este orden. Los que no caben están tras el botón «…»."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__label
+msgid "Short Name"
+msgstr "Nombre corto"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__show_as
+msgid "Show As"
+msgstr "Mostrar como"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_board_process__unit
+msgid "Shown in the full list and the tooltip, not in the header."
+msgstr "Se muestra en la lista completa y en la información emergente, no en la cabecera."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_board_process__label
+msgid "Shown in the tile header of the supervisor dashboard; keep it short, for example Glue or Width."
+msgstr "Se muestra en la cabecera del mosaico del panel del supervisor; manténgalo corto, por ejemplo Glue o Width."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_board_process__show_as__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_board_process__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/js/board_process_strip.js:0
+#, python-format
+msgid "Updated %s"
+msgstr "Actualizado %s"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "%(machines)s leave %(rule)s; it stays for the other machines."
+msgstr "%(machines)s salen de %(rule)s; sigue para las demás máquinas."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "%s ends at the change."
+msgstr "%s termina en el momento del cambio."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "%s: the new period must end after it starts."
+msgstr "%s: el nuevo periodo debe terminar después de empezar."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "%s: times must be between 00:00 and 24:00."
+msgstr "%s: las horas deben estar entre 00:00 y 24:00."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__action
+msgid "Action"
+msgstr "Acción"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__until
+msgid "Back To Current Schedule At"
+msgstr "Volver al horario actual el"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "Back to %s at the return date."
+msgstr "Vuelta a %s en la fecha de retorno."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__chain_length
+msgid "Chain Length"
+msgstr "Duración del periodo"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__chain_offset
+msgid "Chain Offset"
+msgstr "Inicio del periodo"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__at
+msgid "Change From"
+msgstr "Cambiar desde"
+
+#. module: mes_core
+#: model:ir.actions.act_window,name:mes_core.action_mes_downtime_schedule_change
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_schedule_change_form
+msgid "Change Regular Downtime"
+msgstr "Cambiar paradas regulares"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_downtime_schedule_change
+msgid "Change Regular Planned Downtime From A Moment"
+msgstr "Cambio de paradas planificadas regulares desde un momento"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#, python-format
+msgid "Change regular"
+msgstr "Cambiar regulares"
+
+#. module: mes_core
+#. odoo-javascript
+#: code:addons/mes_core/static/src/xml/downtime_calendar.xml:0
+#, python-format
+msgid "Change the regular downtime of some machines from a chosen moment"
+msgstr "Cambiar las paradas regulares de algunas máquinas desde un momento elegido"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__machine_ids
+msgid "For Machines"
+msgstr "Para máquinas"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__4
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__4
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__4
+msgid "Friday"
+msgstr "Viernes"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__from_day
+msgid "From Day"
+msgstr "Desde el día"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__action__keep
+msgid "Keep"
+msgstr "Mantener"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_downtime_schedule_change__until
+msgid "Leave empty to keep the change. Set it, for example a month later, to return these machines to the schedule they have now."
+msgstr "Déjelo vacío para que el cambio sea permanente. Indíquelo, por ejemplo un mes después, para devolver estas máquinas a su horario actual."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_downtime_schedule_change__machine_ids
+msgid "Leave empty to see the regular downtime of every machine."
+msgstr "Déjelo vacío para ver las paradas regulares de todas las máquinas."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__rule_machine_ids
+msgid "Machines In Schedule"
+msgstr "Máquinas del horario"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__0
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__0
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__0
+msgid "Monday"
+msgstr "Lunes"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "Nothing changes yet: pick Change or Delete on the periods that should change."
+msgstr "Aún no cambia nada: elija Cambiar o Eliminar en los periodos que deben cambiar."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "Nothing to change: pick Change or Delete on the periods that should change."
+msgstr "Nada que cambiar: elija Cambiar o Eliminar en los periodos que deben cambiar."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__machine_ids
+msgid "Only Machines"
+msgstr "Solo máquinas"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__line_ids
+msgid "Regular Downtime"
+msgstr "Paradas regulares"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_downtime_schedule_change_line
+msgid "Regular Planned Downtime Period To Change"
+msgstr "Periodo de parada planificada regular a cambiar"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "Regular downtime changed for %s."
+msgstr "Paradas regulares cambiadas para %s."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__5
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__5
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__5
+msgid "Saturday"
+msgstr "Sábado"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__6
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__6
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__6
+msgid "Sunday"
+msgstr "Domingo"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_downtime_schedule_change_line__machine_ids
+msgid "The change applies only to these machines of the schedule."
+msgstr "El cambio se aplica solo a estas máquinas del horario."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_schedule_change_form
+msgid "The list shows the regular downtime that works at the chosen moment. Change or delete any\n                    period, for some or all machines of its schedule. On Apply the schedules end or lose these\n                    machines at that moment, and new schedules with the new periods start from it. Changing the\n                    moment or the machines reloads the list."
+msgstr "La lista muestra las paradas regulares vigentes en el momento elegido. Cambie o elimine cualquier periodo, para algunas o todas las máquinas de su horario. Al aplicar, los horarios terminan o pierden estas máquinas en ese momento y desde él empiezan horarios nuevos con los nuevos periodos. Cambiar el momento o las máquinas recarga la lista."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "The return to the current schedule must be after the change."
+msgstr "La vuelta al horario actual debe ser posterior al cambio."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__3
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__3
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__3
+msgid "Thursday"
+msgstr "Jueves"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change_line__to_day
+msgid "To Day"
+msgstr "Hasta el día"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__1
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__1
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__1
+msgid "Tuesday"
+msgstr "Martes"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__from_day__2
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_downtime_schedule_change_line__to_day__2
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_planned_downtime_line__weekday__2
+msgid "Wednesday"
+msgstr "Miércoles"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_downtime_schedule_change__preview_html
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_downtime_schedule_change_form
+msgid "What Will Change"
+msgstr "Qué cambiará"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/wizard/mes_downtime_schedule_change.py:0
+#, python-format
+msgid "no downtime"
+msgstr "sin paradas"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/res_company.py:0
+#, python-format
+msgid "%(count)s MaintainX teams loaded for %(company)s."
+msgstr "Equipos de MaintainX cargados para %(company)s: %(count)s."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_res_company__maintainx_default_assignee_kind
+#: model:ir.model.fields,field_description:mes_core.field_res_config_settings__maintainx_default_assignee_kind
+msgid "Assign New Work Orders To"
+msgstr "Asignar nuevas órdenes de trabajo a"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_res_company__maintainx_default_team_id
+#: model:ir.model.fields,field_description:mes_core.field_res_config_settings__maintainx_default_team_id
+msgid "Default MaintainX Team"
+msgstr "Equipo de MaintainX por defecto"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.res_config_settings_view_form_gemba
+msgid "Load Teams From MaintainX"
+msgstr "Cargar equipos de MaintainX"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_maintainx_team
+msgid "MaintainX Team"
+msgstr "Equipo de MaintainX"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/res_company.py:0
+#, python-format
+msgid "MaintainX did not return the team list for %s. Check the API token."
+msgstr "MaintainX no devolvió la lista de equipos para %s. Compruebe el token de la API."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_res_company__maintainx_default_team_id
+#: model:ir.model.fields,help:mes_core.field_res_config_settings__maintainx_default_team_id
+msgid "MaintainX team assigned to a new work order. Load the teams from MaintainX first."
+msgstr "Equipo de MaintainX asignado a una nueva orden de trabajo. Cargue antes los equipos de MaintainX."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_maintainx_team__name
+#: model:ir.model.fields.selection,name:mes_core.selection__res_company__maintainx_default_assignee_kind__team
+msgid "Team"
+msgstr "Equipo"
+
+#. module: mes_core
+#: model:ir.model.constraint,message:mes_core.constraint_mes_maintainx_team_company_team_uniq
+msgid "This MaintainX team is already loaded."
+msgstr "Este equipo de MaintainX ya está cargado."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_res_company__maintainx_default_assignee_kind
+#: model:ir.model.fields,help:mes_core.field_res_config_settings__maintainx_default_assignee_kind
+msgid "Who a work order created from a help request is assigned to until a technician takes it over: one employee or a MaintainX team."
+msgstr "A quién se asigna la orden de trabajo creada desde una solicitud de ayuda hasta que la tome un técnico: un empleado o un equipo de MaintainX."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_reject_report_graph
+msgid "Rejects Trend"
+msgstr "Tendencia de rechazos"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_analytics_report_line_pivot
+msgid "Shift Analytics Matrix"
+msgstr "Matriz analítica de turnos"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_analytics_report_line_graph
+msgid "Shift Analytics Trend"
+msgstr "Tendencia analítica de turnos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__operator
+msgid "Check"
+msgstr "Comprobación"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__condition_ids
+msgid "Conditions"
+msgstr "Condiciones"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_running_override_condition__operator__bits
+msgid "Has Bits"
+msgstr "Contiene bits"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_running_override.py:0
+#, python-format
+msgid "Has Bits needs a positive whole number, for example 16384."
+msgstr "Contiene bits necesita un número entero positivo, por ejemplo 16384."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_performance_alarm__override_rule_id
+msgid "Recorded while the machine state was running, because the conditions of this rule held."
+msgstr "Registrado mientras el estado de la máquina era en marcha, porque se cumplían las condiciones de esta regla."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override__event_id
+msgid "Reported As"
+msgstr "Registrar como"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_running_override
+#: model:ir.model.fields,field_description:mes_core.field_mes_performance_alarm__override_rule_id
+#: model:ir.model.fields,field_description:mes_core.field_mes_running_override_condition__override_id
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
+msgid "Stop While Running"
+msgstr "Parada en marcha"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_running_override_condition
+msgid "Stop While Running Condition"
+msgstr "Condición de parada en marcha"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_running_override.py:0
+#, python-format
+msgid "Stop while running %s needs at least one condition."
+msgstr "La parada en marcha %s necesita al menos una condición."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_settings__running_override_ids
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
+msgid "Stops While Running"
+msgstr "Paradas en marcha"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_running_override__event_id
+msgid "The stop reason written to the alarms while the conditions hold and the machine state is running. That time is cut out of running and counts as downtime in every report."
+msgstr "El motivo de parada que se escribe en las alarmas mientras se cumplen las condiciones y el estado de la máquina es en marcha. Ese tiempo se quita de la marcha y cuenta como parada en todos los informes."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_machine_settings_form
+msgid "While the machine state is running and every condition of a rule holds, that time\n                                        is recorded as an alarm with the rule's reason instead of running, so it counts as\n                                        downtime everywhere. A rule with more conditions wins over one with fewer; among\n                                        rules with as many conditions the upper one wins. The tags are logged on change."
+msgstr "Mientras el estado de la máquina es en marcha y se cumplen todas las condiciones de una regla, ese tiempo se registra como alarma con el motivo de la regla en lugar de marcha, y cuenta como parada en todas partes. Una regla con más condiciones gana a una con menos; entre reglas con igual número de condiciones gana la de arriba. Las etiquetas se registran al cambiar."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_process_event.py:0
+#, python-format
+msgid "%s shift reports are queued; the events appear within a few minutes."
+msgstr "Informes de turno en cola: %s; los eventos aparecerán en unos minutos."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "1, White"
+msgstr "1, White"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "<span>min</span>"
+msgstr "<span>min</span>"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "<span>within</span>"
+msgstr "<span>en</span>"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__value_after
+msgid "After"
+msgstr "Después"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_mode
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "Analysis"
+msgstr "Análisis"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__value_before
+msgid "Before"
+msgstr "Antes"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_rebuild_form
+msgid "Build"
+msgstr "Construir"
+
+#. module: mes_core
+#: model:ir.actions.act_window,name:mes_core.action_mes_process_event_rebuild
+#: model:ir.model,name:mes_core.model_mes_process_event_rebuild
+#: model:ir.ui.menu,name:mes_core.menu_mes_process_event_rebuild
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_rebuild_form
+msgid "Build Process Events Again"
+msgstr "Reconstruir eventos de procesos"
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_process_event
+msgid "Choose an analysis on a process in Master Data / Processes, for example Level for a bobbin radius."
+msgstr "Elija un análisis en un proceso del maestro de procesos, por ejemplo Nivel para el radio de la bobina."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_core
+msgid "Core Radius (mm)"
+msgstr "Radio del núcleo (mm)"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
+msgid "Cycle Breaks"
+msgstr "Fallos de ciclo"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_mode__cycle
+msgid "Cycle: Steps In A Fixed Order"
+msgstr "Ciclo: pasos en orden fijo"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process_event_rebuild__machine_ids
+msgid "Empty means every machine."
+msgstr "Vacío significa todas las máquinas."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "Events are built for every machine that logs this process, for the running shift every 15\n                        minutes and once more when the shift is closed. See Analytics / Process Events."
+msgstr "Los eventos se construyen para cada máquina que registra este proceso: para el turno en curso cada 15 minutos y otra vez al cerrar el turno. Vea Analítica / Eventos de procesos."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_first
+msgid "First Step"
+msgstr "Primer paso"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_valid_max
+msgid "Ignore Values Above"
+msgstr "Ignorar valores superiores a"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_valid_min
+msgid "Ignore Values Below"
+msgstr "Ignorar valores inferiores a"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_jump
+msgid "Jump Up Of At Least"
+msgstr "Salto hacia arriba de al menos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_last
+msgid "Last Step"
+msgstr "Último paso"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "Length (radius in mm)"
+msgstr "Longitud (radio en mm)"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__left_length
+msgid "Length Left (m)"
+msgstr "Longitud restante (m)"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__used_length
+msgid "Length Used (m)"
+msgstr "Longitud usada (m)"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_thickness
+msgid "Level with a radius in mm: with the thickness the length left on the bobbin and the length used are shown in metres."
+msgstr "Nivel con radio en mm: con el espesor se muestran en metros la longitud restante en la bobina y la usada."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_mode__level
+msgid "Level: Refills And Jumps Up"
+msgstr "Nivel: recargas y saltos hacia arriba"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_jump
+msgid "Level: a rise of at least this much within the time below counts as a refill."
+msgstr "Nivel: una subida de al menos esto en el tiempo indicado cuenta como recarga."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_mode
+msgid "Level: a value that falls slowly and jumps up when something is refilled, such as a bobbin radius. State: a sensor, flag or text value; records when and for how long it held a value. Cycle: a value that must step through a fixed order, such as the row being filled; records skipped steps and restarts."
+msgstr "Nivel: un valor que baja despacio y sube de golpe al recargar, como el radio de una bobina. Estado: un sensor, indicador o texto; registra cuándo y cuánto tiempo tuvo un valor. Ciclo: un valor que debe pasar por pasos en orden fijo, como la fila que se llena; registra pasos saltados y reinicios."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_valid_min
+msgid "Level: readings below this, for example 0 while no bobbin is mounted, are ignored."
+msgstr "Nivel: las lecturas por debajo, por ejemplo 0 sin bobina montada, se ignoran."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_core
+msgid "Level: the radius of the empty core; the length left is counted down to it."
+msgstr "Nivel: el radio del núcleo vacío; la longitud restante se cuenta hasta él."
+
+#. module: mes_core
+#: model:ir.actions.server,name:mes_core.ir_cron_process_events_ir_actions_server
+msgid "MES: Build Process Events"
+msgstr "MES: construir eventos de procesos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_thickness
+msgid "Material Thickness (mm)"
+msgstr "Espesor del material (mm)"
+
+#. module: mes_core
+#: model_terms:ir.actions.act_window,help:mes_core.action_mes_process_event
+msgid "No process events yet"
+msgstr "Aún no hay eventos de procesos"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_mode__none
+msgid "Not Analysed"
+msgstr "Sin análisis"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_values
+msgid "Only These Values"
+msgstr "Solo estos valores"
+
+#. module: mes_core
+#: model:ir.model,name:mes_core.model_mes_process_event
+msgid "Process Event"
+msgstr "Evento de proceso"
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_process_event.py:0
+#: model:ir.actions.act_window,name:mes_core.action_mes_process_event
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__process_event_ids
+#: model:ir.ui.menu,name:mes_core.menu_mes_process_events
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_graph
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_pivot
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_tree
+#, python-format
+msgid "Process Events"
+msgstr "Eventos de procesos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__process_events_done
+msgid "Process Events Built"
+msgstr "Eventos de procesos construidos"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_machine_performance__process_events_requested
+msgid "Process Events Requested"
+msgstr "Eventos de procesos solicitados"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "Refill"
+msgstr "Recarga"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process_event__kind__refill
+msgid "Refill / Change"
+msgstr "Recarga / cambio"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process_event__value_after
+msgid "Refill: the value after the change. Cycle: the step reached."
+msgstr "Recarga: el valor tras el cambio. Ciclo: el paso alcanzado."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process_event__value_before
+msgid "Refill: the value left when it was changed. Cycle: the step before."
+msgstr "Recarga: el valor restante al cambiar. Ciclo: el paso anterior."
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
+msgid "Refills"
+msgstr "Recargas"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process_event__kind__reset
+msgid "Restarted Before The Last Step"
+msgstr "Reinicio antes del último paso"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process_event__kind__skip
+msgid "Skipped Step"
+msgstr "Paso saltado"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_mode__state
+msgid "State: When And How Long A Value Held"
+msgstr "Estado: cuándo y cuánto duró un valor"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_values
+msgid "State: comma-separated values to record, for example 1 or White. Empty records every value."
+msgstr "Estado: valores separados por comas, por ejemplo 1 o White. Vacío registra todos."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_process_event.py:0
+#, python-format
+msgid "The jump up of %s must be above zero."
+msgstr "El salto hacia arriba de %s debe ser mayor que cero."
+
+#. module: mes_core
+#. odoo-python
+#: code:addons/mes_core/models/mes_process_event.py:0
+#, python-format
+msgid "The last step of %s must be above the first step."
+msgstr "El último paso de %s debe ser mayor que el primero."
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_use_valid_min
+msgid "Use Lower Limit"
+msgstr "Usar límite inferior"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_use_valid_max
+msgid "Use Upper Limit"
+msgstr "Usar límite superior"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process_event__used
+msgid "Used Since Last Refill"
+msgstr "Usado desde la última recarga"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process_event__kind__interval
+msgid "Value Held"
+msgstr "Valor mantenido"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_event_search
+msgid "Values Held"
+msgstr "Valores mantenidos"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process_event__kind__back
+msgid "Went Back"
+msgstr "Retrocedió"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_window_min
+msgid "Within (min)"
+msgstr "En (min)"
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_measure__diameter
+msgid "Diameter"
+msgstr "Diámetro"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_core
+msgid "Empty Core (mm)"
+msgstr "Núcleo vacío (mm)"
+
+#. module: mes_core
+#: model_terms:ir.ui.view,arch_db:mes_core.view_mes_process_form_analysis
+msgid "Length (mm)"
+msgstr "Longitud (mm)"
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_thickness
+msgid "Level with a radius or diameter in mm: with the thickness the length left on the bobbin and the length used are shown in metres."
+msgstr "Nivel con radio o diámetro en mm: con el espesor se muestran en metros la longitud restante en la bobina y la usada."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_core
+msgid "Level: the radius or diameter of the empty core, in the same measure as the value; the length left is counted down to it."
+msgstr "Nivel: el radio o diámetro del núcleo vacío, en la misma medida que el valor; la longitud restante se cuenta hasta él."
+
+#. module: mes_core
+#: model:ir.model.fields,help:mes_core.field_mes_process__analysis_measure
+msgid "Level: whether the value is the radius or the diameter of the bobbin; used for the length in metres."
+msgstr "Nivel: si el valor es el radio o el diámetro de la bobina; se usa para la longitud en metros."
+
+#. module: mes_core
+#: model:ir.model.fields.selection,name:mes_core.selection__mes_process__analysis_measure__radius
+msgid "Radius"
+msgstr "Radio"
+
+#. module: mes_core
+#: model:ir.model.fields,field_description:mes_core.field_mes_process__analysis_measure
+msgid "Value Is"
+msgstr "El valor es"

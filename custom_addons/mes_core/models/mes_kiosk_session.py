@@ -101,11 +101,11 @@ class MesKioskSession(models.Model):
         return {'action': 'login', 'role': session.role, 'session': session}
 
     @api.model
-    def login(self, workcenter_id, employee, login_method='manual', force_role=None):
+    def login(self, workcenter_id, employee, login_method='manual'):
         if not employee:
             raise UserError(_("Authentication failed."))
             
-        role = force_role or self._classify_role(employee) or 'operator'
+        role = self._classify_role(employee) or 'operator'
         now = fields.Datetime.now()
         
         self._end_existing_active(workcenter_id, now)

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_event_insight_tree" model="ir.ui.view">
+        <field name="name">mes.event.insight.tree</field>
+        <field name="model">mes.event</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <tree string="Stop Reasons In Insights" editable="bottom" create="0" delete="0">
+                <field name="complete_name" readonly="1"/>
+                <field name="insight_role"/>
+                <field name="exclude_from_anomalies" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_event_insight_search" model="ir.ui.view">
+        <field name="name">mes.event.insight.search</field>
+        <field name="model">mes.event</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name"/>
+                <filter name="problem" string="Problem" domain="[('insight_role', '=', 'problem')]"/>
+                <filter name="routine" string="Routine" domain="[('insight_role', '=', 'routine')]"/>
+                <filter name="ignore" string="Not A Problem" domain="[('insight_role', '=', 'ignore')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_role" string="In Insights" context="{'group_by': 'insight_role'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_mes_event_form_insight" model="ir.ui.view">
+        <field name="name">mes.event.form.insight</field>
+        <field name="model">mes.event</field>
+        <field name="inherit_id" ref="mes_core.view_mes_event_form"/>
+        <field name="arch" type="xml">
+            <field name="exclude_from_anomalies" position="after">
+                <field name="insight_role"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_mes_insight_event_roles" model="ir.actions.act_window">
+        <field name="name">Stop Reasons In Insights</field>
+        <field name="res_model">mes.event</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_mes_event_insight_tree"/>
+        <field name="search_view_id" ref="view_mes_event_insight_search"/>
+        <field name="context">{'search_default_group_role': 1}</field>
+    </record>
+
+</odoo>

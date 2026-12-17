@@ -114,6 +114,23 @@ class MaintainXClient:
                 break
         return comments
 
+    def get_teams(self, limit: int = 100, max_pages: int = 50) -> Optional[List[dict]]:
+        teams = []
+        cursor = None
+        for _page in range(max_pages):
+            params = {'limit': limit}
+            if cursor:
+                params['cursor'] = cursor
+            data = self._request("GET", "/teams", params=params)
+            if not isinstance(data, dict):
+                return teams or None
+            page = data.get('teams') or []
+            teams.extend(page)
+            cursor = data.get('nextCursor')
+            if not cursor or not page:
+                break
+        return teams
+
     def get_assets(self, limit: int = 200, max_pages: int = 100) -> List[dict]:
         assets = []
         cursor = None

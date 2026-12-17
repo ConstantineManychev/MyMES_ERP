@@ -271,6 +271,8 @@ class MesTelemetryApi(http.Controller):
             add_tag(et.tag_name, 'event', et.poll_type, et.poll_frequency)
         for pt in mac.process_tag_ids:
             add_tag(pt.tag_name, 'process', pt.poll_type, pt.poll_frequency)
+        for tag_name, frequency in mac._override_tag_polls():
+            add_tag(tag_name, 'event', 'on_change', frequency)
         return {'tags': tags}
 
     @http.route('/mes/api/logger/missing_tags', type='json', auth='user', csrf=False)

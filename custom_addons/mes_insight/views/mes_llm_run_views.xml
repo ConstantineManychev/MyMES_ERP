@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_llm_run_tree" model="ir.ui.view">
+        <field name="name">mes.llm.run.tree</field>
+        <field name="model">mes.llm.run</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="state == 'error'" decoration-warning="state == 'invalid'">
+                <field name="create_date"/>
+                <field name="purpose"/>
+                <field name="state"/>
+                <field name="model"/>
+                <field name="prompt_version" optional="hide"/>
+                <field name="input_tokens" sum="Total"/>
+                <field name="output_tokens" sum="Total"/>
+                <field name="duration"/>
+                <field name="res_model" optional="hide"/>
+                <field name="res_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_llm_run_form" model="ir.ui.view">
+        <field name="name">mes.llm.run.form</field>
+        <field name="model">mes.llm.run</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="purpose"/>
+                            <field name="state"/>
+                            <field name="provider"/>
+                            <field name="model"/>
+                            <field name="prompt_version"/>
+                        </group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="duration"/>
+                            <field name="input_tokens"/>
+                            <field name="output_tokens"/>
+                            <field name="input_hash"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="error" invisible="not error"/>
+                        <field name="validation" invisible="not validation"/>
+                    </group>
+                    <notebook>
+                        <page string="Answer" name="answer">
+                            <field name="output_json" nolabel="1"/>
+                        </page>
+                        <page string="Input" name="input">
+                            <field name="input_json" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_llm_run_search" model="ir.ui.view">
+        <field name="name">mes.llm.run.search</field>
+        <field name="model">mes.llm.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="failed" string="Failed Or Rejected" domain="[('state', '!=', 'done')]"/>
+                <filter name="create_date" string="Date" date="create_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_purpose" string="Purpose" context="{'group_by': 'purpose'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_llm_run" model="ir.actions.act_window">
+        <field name="name">AI Calls</field>
+        <field name="res_model">mes.llm.run</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

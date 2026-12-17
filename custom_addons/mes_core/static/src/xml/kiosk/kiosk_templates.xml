@@ -106,60 +106,7 @@
                         <i class="fa fa-spinner fa-spin fa-2x"/>
                     </div>
                     <div t-elif="state.oeeError" class="alert alert-warning" t-esc="state.oeeError"/>
-                    <t t-else="">
-                        <div class="o_mes_oee_row o_mes_oee_machine">
-                            <div class="o_mes_oee_name">Machine</div>
-                            <t t-call="mes_core.OeeBlocks">
-                                <t t-set="node" t-value="state.oeeData.machine"/>
-                            </t>
-                            <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more"
-                                    t-on-click="(ev) => this.openOeeDetail(state.oeeData.machine, 'Machine', ev)">…</button>
-                        </div>
-
-                        <t t-foreach="state.oeeData.streams" t-as="stream" t-key="stream.key">
-                            <div class="o_mes_oee_row o_mes_oee_stream"
-                                 t-on-click="() => this.toggleOeeNode(stream.key)">
-                                <div class="o_mes_oee_name">
-                                    <span class="o_mes_oee_toggle"
-                                          t-esc="state.oeeOpen.includes(stream.key) ? '−' : '+'"/>
-                                    <t t-esc="stream.name"/>
-                                </div>
-                                <t t-call="mes_core.OeeBlocks">
-                                    <t t-set="node" t-value="stream"/>
-                                </t>
-                                <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more"
-                                        t-on-click="(ev) => this.openOeeDetail(stream, 'Stream', ev)">…</button>
-                            </div>
-                            <t t-if="state.oeeOpen.includes(stream.key)">
-                                <t t-foreach="stream.parts" t-as="part" t-key="part.key">
-                                    <div class="o_mes_oee_row o_mes_oee_part"
-                                         t-on-click="() => this.toggleOeeNode(part.key)">
-                                        <div class="o_mes_oee_name">
-                                            <span class="o_mes_oee_toggle" t-if="part.pieces.length"
-                                                  t-esc="state.oeeOpen.includes(part.key) ? '−' : '+'"/>
-                                            <t t-esc="part.name"/>
-                                        </div>
-                                        <t t-call="mes_core.OeeBlocks">
-                                            <t t-set="node" t-value="part"/>
-                                        </t>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more"
-                                                t-on-click="(ev) => this.openOeeDetail(part, 'Part', ev)">…</button>
-                                    </div>
-                                    <t t-if="state.oeeOpen.includes(part.key)">
-                                        <div t-foreach="part.pieces" t-as="piece" t-key="piece.key"
-                                             class="o_mes_oee_row o_mes_oee_piece">
-                                            <div class="o_mes_oee_name"><t t-esc="piece.name"/></div>
-                                            <t t-call="mes_core.OeeBlocks">
-                                                <t t-set="node" t-value="piece"/>
-                                            </t>
-                                            <button type="button" class="btn btn-sm btn-outline-secondary o_mes_oee_more"
-                                                    t-on-click="(ev) => this.openOeeDetail(piece, 'Piece', ev)">…</button>
-                                        </div>
-                                    </t>
-                                </t>
-                            </t>
-                        </t>
-                    </t>
+                    <OeeBreakdownTree t-else="" data="state.oeeData" onDetail.bind="openOeeDetail"/>
 
                     <div class="o_mes_kiosk_modal_actions">
                         <button class="btn btn-secondary" t-on-click="closeOeeModal">Close</button>
@@ -173,27 +120,7 @@
                     <div t-if="!state.oeeDetail.items.length" class="text-muted p-2">
                         Nothing recorded for this shift.
                     </div>
-                    <table t-else="" class="table table-sm o_mes_oee_detail">
-                        <thead>
-                            <tr>
-                                <th>Name</th><th class="text-end">%</th>
-                                <th class="text-end">Qty</th><th class="text-end">/h</th>
-                                <th class="text-end">Duration</th><th class="text-end">ø</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr t-foreach="state.oeeDetail.items" t-as="item" t-key="item.kind + item.name">
-                                <td t-attf-class="{{ item.calculable ? 'o_mes_oee_calc' : '' }}">
-                                    <t t-esc="item.name"/>
-                                </td>
-                                <td class="text-end"><t t-esc="item.pct"/>%</td>
-                                <td class="text-end"><t t-esc="item.qty"/></td>
-                                <td class="text-end"><t t-esc="item.per_hour"/></td>
-                                <td class="text-end"><t t-esc="item.duration_text"/></td>
-                                <td class="text-end"><t t-esc="item.avg_text"/></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <OeeDetailTable t-else="" items="state.oeeDetail.items"/>
                     <div class="o_mes_kiosk_modal_actions">
                         <button class="btn btn-secondary" t-on-click="closeOeeDetail">Close</button>
                     </div>
@@ -380,6 +307,7 @@
                                sessions="state.data.sessions"
                                workcenterId="state.workcenterId"
                                supervisorConfirmationRequired="state.data.supervisor_confirmation_required"
+                               helpRoles="helpRoles"
                                onRefresh="() => this.refresh()"/>
             </div>
 
@@ -437,99 +365,12 @@
                     <h2 t-if="state.lossModal === 'downtime'">Downtime Losses</h2>
                     <h2 t-else="">Waste Losses</h2>
 
-                    <div t-if="state.lossModal === 'waste'" class="o_mes_kiosk_loss_tabs">
-                        <button class="btn btn-sm"
-                                t-att-class="{'btn-primary': state.lossActiveTab === 'all', 'btn-outline-secondary': state.lossActiveTab !== 'all'}"
-                                t-on-click="() => this.selectLossTab('all')">
-                            All
-                        </button>
-                        <button class="btn btn-sm"
-                                t-att-class="{'btn-primary': state.lossActiveTab === 'no_wheel', 'btn-outline-secondary': state.lossActiveTab !== 'no_wheel'}"
-                                t-on-click="() => this.selectLossTab('no_wheel')">
-                            No Wheel
-                        </button>
-                        <t t-foreach="lossWheelTabs" t-as="w" t-key="w">
-                            <button class="btn btn-sm"
-                                    t-att-class="{'btn-primary': state.lossActiveTab === 'wheel_' + w, 'btn-outline-secondary': state.lossActiveTab !== 'wheel_' + w}"
-                                    t-on-click="() => this.selectLossTab('wheel_' + w)">
-                                Wheel <t t-esc="w"/>
-                                <span class="o_mes_kiosk_wheel_total">
-                                    (<t t-esc="Math.round(lossWheelTotals[w] || 0)"/>)
-                                </span>
-                            </button>
-                        </t>
+                    <div t-if="state.lossLoading" class="text-center p-4">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
                     </div>
-
-                    <div class="o_mes_kiosk_loss_body">
-                        <div t-if="state.lossLoading" class="text-center p-4">
-                            <i class="fa fa-spinner fa-spin fa-2x"/>
-                        </div>
-                        <div t-elif="!visibleLossItems.length" class="text-center text-muted p-4">
-                            No data for current shift.
-                        </div>
-                        <table t-else="" class="o_mes_kiosk_loss_table table table-sm">
-                            <thead>
-                                <tr t-if="state.lossModal === 'downtime'">
-                                    <th t-on-click="() => this.sortLossBy('name')">
-                                        Event
-                                        <span t-if="state.lossSortField === 'name'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('frequency')">
-                                        Freq
-                                        <span t-if="state.lossSortField === 'frequency'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('freq_per_hour')">
-                                        Freq/h
-                                        <span t-if="state.lossSortField === 'freq_per_hour'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('duration_min')">
-                                        Duration (min)
-                                        <span t-if="state.lossSortField === 'duration_min'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('avg_duration_per_stop')">
-                                        Avg (min)
-                                        <span t-if="state.lossSortField === 'avg_duration_per_stop'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('duration_per_hour')">
-                                        min/h
-                                        <span t-if="state.lossSortField === 'duration_per_hour'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                </tr>
-                                <tr t-else="">
-                                    <th t-on-click="() => this.sortLossBy('name')">
-                                        Waste Type
-                                        <span t-if="state.lossSortField === 'name'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('total')">
-                                        Total
-                                        <span t-if="state.lossSortField === 'total'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                    <th class="text-end" t-on-click="() => this.sortLossBy('per_hour')">
-                                        per Hour
-                                        <span t-if="state.lossSortField === 'per_hour'" t-esc="state.lossSortDir === 'asc' ? '▲' : '▼'"/>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <t t-foreach="visibleLossItems" t-as="item" t-key="item_index">
-                                    <tr t-if="state.lossModal === 'downtime'">
-                                        <td t-esc="item.name"/>
-                                        <td class="text-end" t-esc="item.frequency"/>
-                                        <td class="text-end" t-esc="(item.freq_per_hour || 0).toFixed(1)"/>
-                                        <td class="text-end" t-esc="Math.round(item.duration_min)"/>
-                                        <td class="text-end" t-esc="(item.avg_duration_per_stop || 0).toFixed(1)"/>
-                                        <td class="text-end" t-esc="item.duration_per_hour.toFixed(1)"/>
-                                    </tr>
-                                    <tr t-else="" class="o_mes_kiosk_loss_row_clickable"
-                                        t-on-click="() => this.selectLossCount(item.count_id)">
-                                        <td t-esc="item.name"/>
-                                        <td class="text-end" t-esc="Math.round(item.total)"/>
-                                        <td class="text-end" t-esc="item.per_hour.toFixed(1)"/>
-                                    </tr>
-                                </t>
-                            </tbody>
-                        </table>
-                    </div>
+                    <WasteLossTable t-elif="state.lossModal === 'waste'" items="state.lossItems"
+                                    related="state.lossRelated" variant="'kiosk'" onSelect.bind="selectLossCount"/>
+                    <DowntimeLossTable t-else="" items="state.lossItems" variant="'kiosk'"/>
 
                     <div class="o_mes_kiosk_modal_actions">
                         <button class="btn btn-secondary" t-on-click="closeModal">Close</button>
@@ -674,6 +515,7 @@
                                    sessions="state.data.sessions"
                                    workcenterId="state.workcenterId"
                                    supervisorConfirmationRequired="state.data.supervisor_confirmation_required"
+                                   helpRoles="helpRoles"
                                    readonly="viewerMode"
                                    onRefresh="() => this.refresh()"/>
 
@@ -876,14 +718,24 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <t t-foreach="compareWasteRows" t-as="row" t-key="row_index">
-                                        <tr>
-                                            <td t-esc="row.name"/>
-                                            <td class="text-end" t-esc="row.previous.per_hour.toFixed(1)"/>
-                                            <td class="text-end" t-esc="row.current.per_hour.toFixed(1)"/>
+                                    <t t-foreach="compareWasteRows" t-as="row" t-key="row.key">
+                                        <t t-set="item" t-value="row.item"/>
+                                        <tr t-att-class="{'o_mes_lb_child': row.depth > 0, 'o_mes_lb_zero': item.placeholder}">
+                                            <td>
+                                                <span class="o_mes_lb_name" t-attf-style="padding-left: {{row.depth * 1.5}}rem;">
+                                                    <button t-if="row.childCount" type="button" class="o_mes_lb_toggle"
+                                                            t-on-click.stop="() => this.toggleCompareGroup(row)"
+                                                            t-esc="row.open ? '−' : '+'"/>
+                                                    <span t-else="" class="o_mes_lb_toggle_space"/>
+                                                    <span t-esc="item.name"/>
+                                                    <span t-if="row.childCount" class="o_mes_lb_child_count" t-esc="'(' + row.childCount + ')'"/>
+                                                </span>
+                                            </td>
+                                            <td class="text-end" t-esc="item.previous.per_hour.toFixed(1)"/>
+                                            <td class="text-end" t-esc="item.current.per_hour.toFixed(1)"/>
                                             <td class="text-end"
-                                                t-att-class="{'text-danger': row.current.per_hour > row.previous.per_hour, 'text-success': row.current.per_hour &lt; row.previous.per_hour}"
-                                                t-esc="(row.current.per_hour - row.previous.per_hour >= 0 ? '+' : '') + (row.current.per_hour - row.previous.per_hour).toFixed(1)"/>
+                                                t-att-class="{'text-danger': item.current.per_hour > item.previous.per_hour, 'text-success': item.current.per_hour &lt; item.previous.per_hour}"
+                                                t-esc="(item.current.per_hour - item.previous.per_hour >= 0 ? '+' : '') + (item.current.per_hour - item.previous.per_hour).toFixed(1)"/>
                                         </tr>
                                     </t>
                                     <tr t-if="!compareWasteRows.length">
@@ -1092,7 +944,7 @@
                         Awaiting confirmation window<t t-if="task.confirmation_prompt_remaining_sec">
                             — opens in <t t-esc="formatRemaining(task.confirmation_prompt_remaining_sec)"/></t>.
                     </div>
-                    <t t-elif="operatorSession">
+                    <t t-elif="confirmSession">
                         <div t-if="task.last_closed_summary" class="o_mes_work_summary">
                             <div class="o_mes_work_summary_title">
                                 Work reported<t t-if="task.last_closed_summary.technician">
@@ -1105,12 +957,12 @@
                         </div>
                         <div class="o_mes_kiosk_confirm_box">
                         <input type="text" t-model="state.confirmComment" placeholder="Comment (optional)"/>
-                        <button class="btn btn-success" t-on-click="() => this.onOperatorConfirm(true)">Confirm Completion</button>
-                        <button class="btn btn-danger" t-on-click="() => this.onOperatorConfirm(false)">Not Done — Reopen</button>
+                        <button class="btn btn-success" t-on-click="() => this.onConfirmCompletion(true)">Confirm Completion</button>
+                        <button class="btn btn-danger" t-on-click="() => this.onConfirmCompletion(false)">Not Done — Reopen</button>
                         </div>
                     </t>
                     <div t-else="" class="o_mes_kiosk_confirm_pending">
-                        Scan an operator badge to confirm or reject this request.
+                        Log in with a role allowed to call for help to confirm or reject this request.
                     </div>
                 </t>
             </div>

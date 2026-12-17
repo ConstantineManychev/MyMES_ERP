@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_verify_line_tree" model="ir.ui.view">
+        <field name="name">mes.verify.line.tree</field>
+        <field name="model">mes.verify.line</field>
+        <field name="arch" type="xml">
+            <tree string="VerifySystem Lines" create="0" decoration-muted="not workcenter_id"
+                  decoration-danger="error">
+                <field name="name"/>
+                <field name="verify_line_id"/>
+                <field name="workcenter_id"/>
+                <field name="verify_product_name"/>
+                <field name="product_id" optional="show"/>
+                <field name="job_id" optional="show" options="{'format': false}"/>
+                <field name="batch" optional="show"/>
+                <field name="last_shipper_serial" optional="show"/>
+                <field name="last_outer_serial" optional="show"/>
+                <field name="last_outer_at" optional="show"/>
+                <field name="last_qc_outer_serial" optional="show"/>
+                <field name="last_qc_at" optional="show"/>
+                <field name="last_qc_status" optional="show"/>
+                <field name="snapshot_at" optional="show"/>
+                <field name="snapshot_seconds" optional="hide"/>
+                <field name="override_pending" optional="show"/>
+                <field name="error" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_verify_line_form" model="ir.ui.view">
+        <field name="name">mes.verify.line.form</field>
+        <field name="model">mes.verify.line</field>
+        <field name="arch" type="xml">
+            <form string="VerifySystem Line" create="0">
+                <header>
+                    <button name="action_snapshot_now" type="object" string="Read Job Now" icon="fa-refresh"
+                            invisible="not report_id" groups="mes_core.group_mes_manager"/>
+                    <button name="action_download_raw" type="object" string="Download Raw Verify Data"
+                            icon="fa-download" groups="mes_core.group_mes_administrator"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not error">
+                        <field name="error"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not override_pending">
+                        Verify changed the product. The correction is made on the next sync once the Verify product
+                        is mapped, the machine has the Verify Line ID and Settings allow product changes from Verify.
+                    </div>
+                    <group>
+                        <group string="Line">
+                            <field name="verify_line_id"/>
+                            <field name="workcenter_id"/>
+                            <field name="seen_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Job">
+                            <field name="job_id" options="{'format': false}"/>
+                            <field name="order_number"/>
+                            <field name="batch"/>
+                            <field name="job_changed_at"/>
+                            <field name="job_time_is_receipt"/>
+                            <field name="report_id"/>
+                        </group>
+                        <group string="Product">
+                            <field name="verify_product_name"/>
+                            <field name="verify_product_code"/>
+                            <field name="shipper_product_name"/>
+                            <field name="mapping_id"/>
+                            <field name="product_id"/>
+                            <field name="product_changed_at"/>
+                            <field name="product_time_is_receipt"/>
+                            <field name="override_pending"/>
+                            <field name="override_id"/>
+                        </group>
+                        <group string="Last Packed">
+                            <field name="last_shipper_serial"/>
+                            <field name="last_shipper_number"/>
+                            <field name="last_shipper_at"/>
+                            <field name="last_shipper_is_receipt"/>
+                            <field name="last_outer_serial"/>
+                            <field name="last_outer_at"/>
+                            <field name="last_outer_is_receipt"/>
+                        </group>
+                        <group string="Last QC Check">
+                            <field name="last_qc_outer_serial"/>
+                            <field name="last_qc_at"/>
+                            <field name="last_qc_is_receipt"/>
+                            <field name="last_qc_status"/>
+                            <field name="last_qc_found"/>
+                            <field name="last_qc_rejected"/>
+                            <field name="last_qc_id"/>
+                        </group>
+                        <group string="Sync">
+                            <field name="snapshot_at"/>
+                            <field name="snapshot_tried_at"/>
+                            <field name="snapshot_seconds"/>
+                        </group>
+                        <group string="Verify Step Keys" groups="mes_core.group_mes_administrator">
+                            <field name="outer_job_id" options="{'format': false}"/>
+                            <field name="outer_matrix_id" options="{'format': false}"/>
+                            <field name="shipper_job_id" options="{'format': false}"/>
+                            <field name="shipper_matrix_id" options="{'format': false}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_verify_line_search" model="ir.ui.view">
+        <field name="name">mes.verify.line.search</field>
+        <field name="model">mes.verify.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="verify_line_id"/>
+                <field name="workcenter_id"/>
+                <filter name="linked" string="Linked To A Machine" domain="[('workcenter_id', '!=', False)]"/>
+                <filter name="not_linked" string="No Machine" domain="[('workcenter_id', '=', False)]"/>
+                <separator/>
+                <filter name="with_error" string="With Error" domain="[('error', '!=', False)]"/>
+                <filter name="pending" string="Product Change Waiting" domain="[('override_pending', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_verify_line" model="ir.actions.act_window">
+        <field name="name">VerifySystem Lines</field>
+        <field name="res_model">mes.verify.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No Verify lines yet</p>
+            <p>Press Load Lines From Verify in Settings, or wait for the first sync.</p>
+        </field>
+    </record>
+</odoo>

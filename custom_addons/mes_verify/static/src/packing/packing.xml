@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mes_verify.PackingWastePopup">
+        <div class="o_mes_lb o_mes_lb_popup o_mes_packing_popup">
+            <div t-if="state.loading" class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+            <div t-elif="state.error" class="alert alert-warning m-3" t-esc="state.error"/>
+            <t t-else="">
+                <t t-set="data" t-value="state.data"/>
+                <div class="o_mes_lb_toolbar">
+                    <span class="text-muted">Current shift since <t t-esc="data.since"/>, planned working time only</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="Refresh" t-on-click="load">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+                <t t-call="mes_verify.PackingBreakdownBody">
+                    <t t-set="tableClass" t-value="'table table-sm table-hover o_mes_lb_table'"/>
+                </t>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="mes_verify.PackingBreakdownBody">
+        <div class="o_mes_packing_summary">
+            <div><span>Produced</span><strong t-esc="packingNumber(data.produced)"/></div>
+            <div><span>Packed</span><strong t-esc="packingNumber(data.packed)"/>
+                <small class="text-muted"><t t-esc="data.packed_outers"/> outers</small></div>
+            <div><span>Packing Waste</span><strong t-esc="packingNumber(data.waste)"/>
+                <small class="text-muted" t-esc="packingPercent(data.waste_pct)"/></div>
+        </div>
+        <div t-if="data.unsized" class="alert alert-warning py-1 px-2 mb-2">
+            <t t-esc="data.unsized"/> outers have no Cones Per Outer and are not counted as packed.
+        </div>
+        <table t-att-class="tableClass">
+            <thead>
+                <tr>
+                    <th>Defect</th>
+                    <th>Group</th>
+                    <th class="text-end">Rejected</th>
+                    <th class="text-end">Found</th>
+                    <th class="text-end">Share Of Waste</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="data.defects" t-as="row" t-key="row.defect">
+                    <td>
+                        <t t-esc="row.name"/>
+                        <span t-if="!row.in_catalog" class="badge text-bg-light ms-1" title="Not in Defect Types yet">Verify code</span>
+                    </td>
+                    <td t-esc="row.severity_label"/>
+                    <td class="text-end" t-esc="packingNumber(row.rejected)"/>
+                    <td class="text-end" t-esc="packingNumber(row.found)"/>
+                    <td class="text-end" t-esc="packingShare(row.rejected, data)"/>
+                </tr>
+                <tr t-if="data.not_accounted > 0" class="text-muted fst-italic">
+                    <td colspan="2">Not accounted</td>
+                    <td class="text-end" t-esc="packingNumber(data.not_accounted)"/>
+                    <td/>
+                    <td class="text-end" t-esc="packingShare(data.not_accounted, data)"/>
+                </tr>
+                <tr t-if="!data.defects.length and !(data.not_accounted > 0)">
+                    <td colspan="5" class="text-muted">No QC defects recorded in this shift.</td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="mes_verify.PackingDefectTrend">
+        <section class="o_mes_packing_trend" t-att-class="{'o_mes_packing_trend_kiosk': props.kiosk}">
+            <div class="o_mes_packing_trend_controls">
+                <span class="o_mes_packing_trend_title">Packing Defects</span>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="[['shift', 'Shift'], ['24h', '24 h'], ['7d', '7 days'], ['30d', '30 days']]"
+                            t-as="option" t-key="option[0]" class="btn"
+                            t-att-class="state.range === option[0] ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-on-click="() => this.setRange(option[0])" t-esc="option[1]"/>
+                </div>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="[['total', 'Total'], ['group', 'By Group'], ['defect', 'One Defect']]"
+                            t-as="option" t-key="option[0]" class="btn"
+                            t-att-class="state.mode === option[0] ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-on-click="() => this.setMode(option[0])" t-esc="option[1]"/>
+                </div>
+                <select t-if="state.mode === 'defect' and state.data and state.data.defects and state.data.defects.length"
+                        class="form-select form-select-sm o_mes_packing_trend_select" t-on-change="setDefect">
+                    <option t-foreach="state.data.defects" t-as="defect" t-key="defect.key" t-att-value="defect.key"
+                            t-att-selected="defect.key === state.defect">
+                        <t t-esc="defect.name"/> (<t t-esc="formatNumber(defect.rejected)"/>)
+                    </option>
+                </select>
+                <span t-if="state.data and state.data.ok" class="o_mes_packing_trend_total">
+                    Rejected: <strong t-esc="formatNumber(state.data.total)"/>
+                </span>
+            </div>
+            <div class="o_mes_packing_trend_canvas">
+                <canvas t-ref="canvas"/>
+                <div t-if="state.loading" class="o_mes_packing_trend_note">Loading…</div>
+                <div t-elif="state.error" class="o_mes_packing_trend_note text-danger" t-esc="state.error"/>
+                <div t-elif="state.data and !state.data.total" class="o_mes_packing_trend_note">No QC defects in this period.</div>
+            </div>
+        </section>
+    </t>
+
+    <t t-name="mes_verify.PackingDefectTrendWidget">
+        <PackingDefectTrend t-if="props.record.resId" workcenterId="props.record.resId"/>
+    </t>
+
+    <t t-name="mes_verify.KioskCharts" t-inherit="mes_core.KioskCharts" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_mes_kiosk_proc_selects')]" position="after">
+            <div t-if="state.packing" class="o_mes_kiosk_packing_toggle"
+                 title="Cones rejected at packing, on the same time intervals as the chart. Click the active button again to hide them.">
+                <span class="o_mes_kiosk_label">Packer</span>
+                <button type="button" class="btn btn-sm"
+                        t-att-class="state.packingShowPacked ? 'btn-primary' : 'btn-outline-secondary'"
+                        title="Cones packed per interval, on the main axis" t-on-click="togglePacked">Packed</button>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="[['total', 'Total'], ['group', 'By Group'], ['defect', 'One Defect']]"
+                            t-as="option" t-key="option[0]" type="button" class="btn btn-sm"
+                            t-att-class="state.packingMode === option[0] ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-on-click="() => this.setPackingMode(option[0])" t-esc="option[1]"/>
+                </div>
+                <select t-if="state.packingMode === 'defect' and packingDefects.length"
+                        class="o_mes_kiosk_select o_mes_kiosk_packing_select" t-att-title="packingDefectLabel"
+                        t-on-change="setPackingDefect">
+                    <option t-foreach="packingDefects" t-as="defect" t-key="defect.key" t-att-value="defect.key"
+                            t-att-selected="defect.key === state.packingDefect">
+                        <t t-esc="defect.name"/> (<t t-esc="Math.round(defect.rejected)"/>)
+                    </option>
+                </select>
+                <span t-elif="state.packingMode === 'defect'" class="o_mes_kiosk_label">No packing defects</span>
+                <label t-if="state.packingMode !== 'none'" class="o_mes_kiosk_packing_axis"
+                       title="Draw the packing defects on their own axis on the right">
+                    <input type="checkbox" t-att-checked="state.packingOwnAxis" t-on-change="toggleOwnAxis"/>
+                    Separate axis
+                </label>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="mes_verify.KioskAction" t-inherit="mes_core.KioskAction" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_mes_metric_oee')]/div[hasclass('o_mes_metric_value')]" position="inside">
+            <t t-if="verifyShown"><span class="o_mes_metric_split">/</span><span class="o_mes_metric_packed_part" title="Packed OEE"><t t-esc="Math.round(state.data.workcenter.current_packed_oee || 0)"/>%</span></t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_kiosk_compare_tabs')]" position="inside">
+            <button t-if="verifyShown" class="btn btn-sm"
+                    t-att-class="{'btn-primary': state.compareTab === 'packing', 'btn-outline-secondary': state.compareTab !== 'packing'}"
+                    t-on-click="() => this.setCompareTab('packing')">Defects</button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_kiosk_compare_body')]" position="inside">
+            <t t-if="state.compareTab === 'packing'">
+                <div class="o_mes_kiosk_packing_since">
+                    Cones rejected at packing per planned hour: previous shift
+                    <t t-esc="state.compareData.packing?.previous_hours || 0"/> h, current shift
+                    <t t-esc="state.compareData.packing?.current_hours || 0"/> h
+                </div>
+                <table class="o_mes_kiosk_loss_table table table-sm">
+                    <thead>
+                        <tr>
+                            <th t-on-click="() => this.sortCompareBy('name')">
+                                Defect
+                                <span t-if="state.compareSortField === 'name'" t-esc="state.compareSortDir === 'asc' ? '▲' : '▼'"/>
+                            </th>
+                            <th>Group</th>
+                            <th class="text-end" t-on-click="() => this.sortCompareBy('previous.rejected')">
+                                Prev
+                                <span t-if="state.compareSortField === 'previous.rejected'" t-esc="state.compareSortDir === 'asc' ? '▲' : '▼'"/>
+                            </th>
+                            <th class="text-end" t-on-click="() => this.sortCompareBy('current.rejected')">
+                                Curr
+                                <span t-if="state.compareSortField === 'current.rejected'" t-esc="state.compareSortDir === 'asc' ? '▲' : '▼'"/>
+                            </th>
+                            <th class="text-end" t-on-click="() => this.sortCompareBy('previous.per_hour')">
+                                Prev /h
+                                <span t-if="state.compareSortField === 'previous.per_hour'" t-esc="state.compareSortDir === 'asc' ? '▲' : '▼'"/>
+                            </th>
+                            <th class="text-end" t-on-click="() => this.sortCompareBy('current.per_hour')">
+                                Curr /h
+                                <span t-if="state.compareSortField === 'current.per_hour'" t-esc="state.compareSortDir === 'asc' ? '▲' : '▼'"/>
+                            </th>
+                            <th class="text-end">Δ /h</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="comparePackingRows" t-as="row" t-key="row.key">
+                            <td t-esc="row.name"/>
+                            <td t-esc="row.severity_label"/>
+                            <td class="text-end" t-esc="packingNumber(row.previous.rejected)"/>
+                            <td class="text-end" t-esc="packingNumber(row.current.rejected)"/>
+                            <td class="text-end" t-esc="row.previous.per_hour.toFixed(1)"/>
+                            <td class="text-end" t-esc="row.current.per_hour.toFixed(1)"/>
+                            <td class="text-end"
+                                t-att-class="{'text-danger': row.current.per_hour > row.previous.per_hour, 'text-success': row.current.per_hour &lt; row.previous.per_hour}"
+                                t-esc="(row.current.per_hour - row.previous.per_hour >= 0 ? '+' : '') + (row.current.per_hour - row.previous.per_hour).toFixed(1)"/>
+                        </tr>
+                        <tr t-if="!comparePackingRows.length">
+                            <td colspan="7" class="text-center text-muted">No packing defects in these shifts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_metric_waste')]" position="after">
+            <div t-if="verifyShown" class="o_mes_metric o_mes_metric_loss o_mes_metric_clickable o_mes_metric_packed_loss"
+                 title="Produced minus packed, current shift. Click for the defects recorded by the packer."
+                 t-on-click="openPackingModal">
+                <div class="o_mes_metric_label">Packed Losses</div>
+                <div class="o_mes_metric_value"><t t-esc="Math.round(state.data.workcenter.current_packing_waste_pct || 0)"/>%</div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_metric_produced')]" position="after">
+            <div t-if="verifyShown" class="o_mes_metric o_mes_metric_packed" title="Cones in the outers packed in this shift">
+                <div class="o_mes_metric_label">Packed</div>
+                <div class="o_mes_metric_value" t-esc="Math.round(state.data.workcenter.current_packed || 0)"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_metric_avg_planned')]/div[hasclass('o_mes_metric_value')]" position="inside">
+            <t t-if="verifyShown"><span class="o_mes_metric_split">/</span><span class="o_mes_metric_packed_part" title="Packed per planned hour" t-esc="Math.round(state.data.workcenter.current_packed_per_planned_hour || 0)"/></t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_metric_avg_runtime')]/div[hasclass('o_mes_metric_value')]" position="inside">
+            <t t-if="verifyShown"><span class="o_mes_metric_split">/</span><span class="o_mes_metric_packed_part" title="Packed per runtime hour" t-esc="Math.round(state.data.workcenter.current_packed_per_hour || 0)"/></t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_metric_top_rejection')]" position="after">
+            <div t-if="verifyShown" class="o_mes_metric o_mes_metric_top_defect" title="Defect with the most cones rejected at packing in this shift">
+                <div class="o_mes_metric_label">Top Defect</div>
+                <div class="o_mes_metric_value o_mes_metric_text" t-att-title="state.data.workcenter.current_top_packing_defect || ''"><t t-esc="state.data.workcenter.current_top_packing_defect || '--'"/></div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_prev_shift_grid')]" position="attributes">
+            <attribute name="t-att-class">{'o_mes_prev_shift_grid_packed': state.prevShift.packing}</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_prev_oee')]" position="inside">
+            <t t-if="state.prevShift.packing"> / <span t-esc="Math.round(state.prevShift.packing.packed_oee || 0)"/>%</t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_prev_waste')]" position="after">
+            <div t-if="state.prevShift.packing" class="o_mes_prev_pack_waste"><span class="o_mes_prev_lbl">Pack Waste</span> <span t-esc="state.prevShift.packing.packing_waste_pct"/>%</div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_prev_plan')]" position="inside">
+            <t t-if="state.prevShift.packing"> / <span t-esc="Math.round(state.prevShift.packing.packed_per_planned_hour || 0)"/></t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_prev_run')]" position="inside">
+            <t t-if="state.prevShift.packing"> / <span t-esc="Math.round(state.prevShift.packing.packed_per_hour || 0)"/></t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_kiosk')]" position="inside">
+            <div t-if="state.packingModal" class="o_mes_kiosk_modal_backdrop" t-on-click="closePackingModal">
+                <div class="o_mes_kiosk_modal o_mes_kiosk_loss_modal o_mes_kiosk_packing_modal" t-on-click.stop="">
+                    <h2>Packed Losses</h2>
+                    <div t-if="state.packingLoading" class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+                    <div t-elif="state.packingError" class="alert alert-warning" t-esc="state.packingError"/>
+                    <div t-elif="state.packingBreakdown" class="o_mes_kiosk_loss_body">
+                        <div class="o_mes_kiosk_packing_since">Current shift since <t t-esc="state.packingBreakdown.since"/>, planned working time only</div>
+                        <t t-call="mes_verify.PackingBreakdownBody">
+                            <t t-set="data" t-value="state.packingBreakdown"/>
+                            <t t-set="tableClass" t-value="'o_mes_kiosk_loss_table table table-sm'"/>
+                        </t>
+                    </div>
+                    <div class="o_mes_kiosk_modal_actions">
+                        <button class="btn btn-secondary" t-on-click="closePackingModal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="mes_verify.SupervisorBoardOee">
+        <t t-if="machine.verify_linked">
+            <span class="o_mes_split_oee" title="Machine OEE / packed OEE">
+                <span class="o_mes_split_oee_top" t-att-class="oeeClass(machine)" t-esc="formatPercent(machine.oee)"/>
+                <span class="o_mes_split_oee_bottom" t-att-class="packedOeeClass(machine)"
+                      t-esc="formatPercent(machine.packed_oee)"/>
+            </span>
+        </t>
+        <span t-else="" class="o_mes_board_metric_value" t-att-class="oeeClass(machine)" t-esc="formatPercent(machine.oee)"/>
+    </t>
+
+    <t t-name="mes_verify.SupervisorBoard" t-inherit="mes_core.SupervisorBoard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_mes_board_metrics')]/div[@title='OEE details']/span[hasclass('o_mes_board_metric_value')]" position="replace">
+            <t t-call="mes_verify.SupervisorBoardOee"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_board_metrics')]/div[@title='Waste details']" position="after">
+            <div t-if="machine.verify_linked" class="o_mes_board_metric o_mes_board_metric_link" title="Packing waste details"
+                 t-on-click.stop="() => this.openPacking(machine)">
+                <span class="o_mes_board_metric_label">Pack Waste</span>
+                <span class="o_mes_board_metric_value" t-esc="formatPercent(machine.packing_waste_pct)"/>
+            </div>
+        </xpath>
+        <xpath expr="//thead//th[text()='OEE (%)']" position="replace">
+            <th class="text-end">OEE (%) <small t-if="verifyColumns" class="text-muted">machine / packed</small></th>
+            <th t-if="verifyColumns" class="text-end">Pack Waste (%)</th>
+        </xpath>
+        <xpath expr="//tbody//td[@title='OEE details']" position="replace">
+            <td class="text-end o_mes_board_metric_link" title="OEE details" t-on-click.stop="() => this.openOee(machine)">
+                <t t-call="mes_verify.SupervisorBoardOee"/>
+            </td>
+            <td t-if="verifyColumns" class="text-end" t-att-class="{'o_mes_board_metric_link': machine.verify_linked}"
+                title="Packing waste details"
+                t-on-click.stop="() => machine.verify_linked and this.openPacking(machine)"
+                t-esc="machine.verify_linked ? formatPercent(machine.packing_waste_pct) : '—'"/>
+        </xpath>
+    </t>
+</templates>

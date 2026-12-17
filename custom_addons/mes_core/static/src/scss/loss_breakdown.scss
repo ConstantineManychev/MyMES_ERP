@@ -1,0 +1,152 @@
+.o_mes_lb {
+    --mes-kiosk-border: #e9ecef;
+    --mes-kiosk-warning: #b45309;
+    --mes-kiosk-muted: #6c757d;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
+    min-height: 12rem;
+
+    .o_mes_oee_machine {
+        background: #f1f3f5;
+    }
+
+    .o_mes_oee_stream:hover,
+    .o_mes_oee_part:hover {
+        background: #f8f9fa;
+    }
+
+    .o_mes_oee_waste {
+        background: rgba(245, 158, 11, 0.16);
+    }
+
+    .o_mes_oee_dt {
+        background: rgba(239, 68, 68, 0.12);
+    }
+}
+
+.o_mes_lb_toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.o_mes_lb_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.o_mes_lb_swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+.o_mes_lb_waste {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.o_mes_lb_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.o_mes_lb_body {
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.o_mes_lb_table {
+    margin-bottom: 0;
+    font-variant-numeric: tabular-nums;
+
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f8f9fa;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+    }
+}
+
+.o_mes_lb_name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.o_mes_lb_toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-family: monospace;
+    font-size: 0.9rem;
+    line-height: 1;
+    opacity: 0.8;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.o_mes_lb_toggle_space {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 1.3rem;
+}
+
+.o_mes_lb_child_count {
+    opacity: 0.6;
+    font-size: 0.85em;
+}
+
+.o_mes_lb_child td {
+    font-size: 0.92em;
+    opacity: 0.85;
+}
+
+.o_mes_lb_zero td {
+    opacity: 0.55;
+}
+
+.o_mes_lb_comment {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.o_mes_lb_no_comment {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.o_mes_lb_dt_table {
+    tfoot td {
+        border-top: 2px solid currentColor;
+        font-weight: 700;
+    }
+}

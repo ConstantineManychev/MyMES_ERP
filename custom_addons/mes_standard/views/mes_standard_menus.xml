@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_mes_standard"
+              name="Machine Standards"
+              parent="mes_core.menu_mes_catalogues"
+              groups="mes_core.group_mes_manager"
+              sequence="65"/>
+
+    <menuitem id="menu_mes_standard_setting"
+              name="Standard Settings"
+              parent="menu_mes_standard"
+              action="action_mes_standard_setting"
+              sequence="10"/>
+
+    <menuitem id="menu_mes_standard_slot"
+              name="Machine Components"
+              parent="menu_mes_standard"
+              action="action_mes_standard_slot"
+              sequence="20"/>
+
+    <menuitem id="menu_mes_machine_component"
+              name="Installed Components"
+              parent="menu_mes_standard"
+              action="action_mes_machine_component"
+              sequence="30"/>
+
+    <menuitem id="menu_mes_standard_parameter"
+              name="Setting Parameters"
+              parent="menu_mes_standard"
+              action="action_mes_standard_parameter"
+              sequence="40"/>
+
+    <menuitem id="menu_mes_standard_system"
+              name="Machine Systems"
+              parent="menu_mes_standard"
+              action="action_mes_standard_system"
+              sequence="50"/>
+
+    <menuitem id="menu_mes_standard_position"
+              name="Positions"
+              parent="menu_mes_standard"
+              action="action_mes_standard_position"
+              sequence="60"/>
+
+    <menuitem id="menu_mes_standard_component_type"
+              name="Component Types"
+              parent="menu_mes_standard"
+              action="action_mes_standard_component_type"
+              sequence="70"/>
+
+    <menuitem id="menu_mes_standard_import"
+              name="Import Machine Standards"
+              parent="menu_mes_standard"
+              action="action_mes_standard_import"
+              sequence="90"/>
+
+</odoo>

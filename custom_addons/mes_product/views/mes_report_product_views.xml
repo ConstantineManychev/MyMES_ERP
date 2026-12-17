@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_alarm_wizard_form_product" model="ir.ui.view">
+        <field name="name">mes.alarm.report.wizard.form.product</field>
+        <field name="model">mes.alarm.report.wizard</field>
+        <field name="inherit_id" ref="mes_core.view_mes_alarm_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="row_by_employee" position="after">
+                <field name="row_by_product" string="Product"/>
+            </field>
+            <field name="col_by_employee" position="after">
+                <field name="col_by_product" string="Product"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_mes_reject_wizard_form_product" model="ir.ui.view">
+        <field name="name">mes.reject.report.wizard.form.product</field>
+        <field name="model">mes.reject.report.wizard</field>
+        <field name="inherit_id" ref="mes_core.view_mes_reject_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="row_by_employee" position="after">
+                <field name="row_by_product" string="Product"/>
+            </field>
+            <field name="col_by_employee" position="after">
+                <field name="col_by_product" string="Product"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

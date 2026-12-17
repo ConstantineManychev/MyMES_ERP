@@ -95,6 +95,7 @@ class MesProductEngine(models.AbstractModel):
         self._propagate(workcenter, min(recent, pending) if pending else recent)
         if pending:
             self._invalidate_oee(workcenter, pending)
+            self.env['mes.machine.performance'].sudo()._queue_login_counts(workcenter, pending)
             workcenter.product_propagate_from = False
 
     def _report_window(self, report):

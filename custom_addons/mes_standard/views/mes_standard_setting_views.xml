@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_standard_setting_tree" model="ir.ui.view">
+        <field name="name">mes.standard.setting.tree</field>
+        <field name="model">mes.standard.setting</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" multi_edit="1" decoration-warning="limits_conflict">
+                <field name="workcenter_id" options="{'no_create': True}"/>
+                <field name="system_id" optional="show"/>
+                <field name="parameter_id" options="{'no_create': True}"/>
+                <field name="position_id" options="{'no_create': True}"/>
+                <field name="value_type" column_invisible="True"/>
+                <field name="value_number" invisible="value_type != 'number'"/>
+                <field name="value_text" invisible="value_type != 'text'"/>
+                <field name="unit" optional="show"/>
+                <field name="limit_type" optional="show" invisible="value_type != 'number'"/>
+                <field name="limit_deviation" optional="hide" invisible="limit_type != 'deviation'"/>
+                <field name="limit_min" optional="hide" invisible="limit_type != 'range'"/>
+                <field name="limit_max" optional="hide" invisible="limit_type != 'range'"/>
+                <field name="limits_display" optional="show" invisible="value_type != 'number'"/>
+                <field name="limits_conflict" column_invisible="True"/>
+                <field name="product_tmpl_id" optional="show" options="{'no_create': True}"/>
+                <field name="attribute_value_ids" optional="show" widget="many2many_tags"
+                       options="{'no_create': True}"/>
+                <field name="note" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_setting_form" model="ir.ui.view">
+        <field name="name">mes.standard.setting.form</field>
+        <field name="model">mes.standard.setting</field>
+        <field name="arch" type="xml">
+            <form string="Standard Setting">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="limits_conflict" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not limits_conflict">
+                        The setpoint is outside the acceptable range: correct the setpoint or the limits.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="workcenter_id" options="{'no_create': True}"/>
+                            <field name="parameter_id" options="{'no_create': True}"/>
+                            <field name="system_id"/>
+                            <field name="position_id" options="{'no_create': True}"/>
+                            <field name="value_type" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="value_number" invisible="value_type != 'number'"/>
+                            <div class="o_row" invisible="value_type != 'number'">
+                                <field name="value_number"/>
+                                <field name="unit"/>
+                            </div>
+                            <field name="value_text" invisible="value_type != 'text'"/>
+                            <field name="limit_type" invisible="value_type != 'number'"/>
+                            <field name="limit_deviation" invisible="value_type != 'number' or limit_type != 'deviation'"/>
+                            <field name="limit_min" invisible="value_type != 'number' or limit_type != 'range'"/>
+                            <field name="limit_max" invisible="value_type != 'number' or limit_type != 'range'"/>
+                            <field name="limits_display" invisible="value_type != 'number'"/>
+                        </group>
+                    </group>
+                    <group string="Applies To">
+                        <group>
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="attribute_value_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="condition_display"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_setting_search" model="ir.ui.view">
+        <field name="name">mes.standard.setting.search</field>
+        <field name="model">mes.standard.setting</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="workcenter_id"/>
+                <field name="parameter_id"/>
+                <field name="system_id"/>
+                <field name="position_id"/>
+                <field name="product_tmpl_id"/>
+                <filter name="all_products" string="All Products"
+                        domain="[('product_tmpl_id', '=', False), ('attribute_value_ids', '=', False)]"/>
+                <filter name="product_specific" string="Product Specific"
+                        domain="['|', ('product_tmpl_id', '!=', False), ('attribute_value_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_system" string="System" context="{'group_by': 'system_id'}"/>
+                    <filter name="group_parameter" string="Parameter" context="{'group_by': 'parameter_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_setting" model="ir.actions.act_window">
+        <field name="name">Standard Settings</field>
+        <field name="res_model">mes.standard.setting</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_group_workcenter': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the standard settings of each machine</p>
+            <p>
+                A setting with nothing under Applies To is the same for every product. To make a setting
+                different for some products, add another line with the product or its characteristics,
+                for example Paper: Black; the most specific line that fits the current product wins.
+            </p>
+        </field>
+    </record>
+
+</odoo>

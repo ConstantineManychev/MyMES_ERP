@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_product_override_tree_verify" model="ir.ui.view">
+        <field name="name">mes.product.override.tree.verify</field>
+        <field name="model">mes.product.override</field>
+        <field name="inherit_id" ref="mes_product.view_mes_product_override_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-info">origin == 'verify'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="verify_job_id" optional="hide" options="{'format': false}" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_product_override_search_verify" model="ir.ui.view">
+        <field name="name">mes.product.override.search.verify</field>
+        <field name="model">mes.product.override</field>
+        <field name="inherit_id" ref="mes_product.view_mes_product_override_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='from_kiosk']" position="after">
+                <filter name="from_verify" string="From VerifySystem" domain="[('origin', '=', 'verify')]" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

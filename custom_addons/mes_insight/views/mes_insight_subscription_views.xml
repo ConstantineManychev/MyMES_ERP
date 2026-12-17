@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_insight_subscription_tree" model="ir.ui.view">
+        <field name="name">mes.insight.subscription.tree</field>
+        <field name="model">mes.insight.subscription</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="period"/>
+                <field name="send_hour"/>
+                <field name="lang_ids" widget="many2many_tags"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+                <field name="channel_ids" widget="many2many_tags" optional="show"/>
+                <field name="machine_ids" widget="many2many_tags" optional="show"/>
+                <field name="show_operators" optional="show"/>
+                <field name="last_sent_at"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_insight_subscription_form" model="ir.ui.view">
+        <field name="name">mes.insight.subscription.form</field>
+        <field name="model">mes.insight.subscription</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" type="object" string="Preview" class="btn-secondary"/>
+                    <button name="action_send_now" type="object" string="Send Now" class="btn-primary"
+                            confirm="The report is written now and sent to all recipients of this subscription. Continue?"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Morning report for technicians"/></h1>
+                    </div>
+                    <group>
+                        <group string="Report">
+                            <field name="period" widget="radio"/>
+                            <field name="weekday" invisible="period != '168'"/>
+                            <field name="send_hour"/>
+                            <field name="lang_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Content">
+                            <field name="show_machines"/>
+                            <field name="show_operators"/>
+                            <field name="show_tasks"/>
+                            <field name="machine_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not show_operators">
+                        Operator findings go to every recipient of this subscription. Send them only to people
+                        who may see them.
+                    </div>
+                    <group string="Recipients">
+                        <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="email_to" placeholder="manager@example.com, tech@example.com"/>
+                        <field name="channel_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="last_sent_at"/>
+                        <field name="last_digest_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_insight_subscription" model="ir.actions.act_window">
+        <field name="name">Report Subscriptions</field>
+        <field name="res_model">mes.insight.subscription</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Decide who gets which report</p>
+            <p>Each subscription is one report (daily or weekly) with its sections, machines and languages,
+                sent to any number of people, addresses and channels. One person can be in several
+                subscriptions.</p>
+        </field>
+    </record>
+
+    <record id="action_mes_insight_open_chat" model="ir.actions.server">
+        <field name="name">Chat With MES Assistant</field>
+        <field name="model_id" ref="model_mes_insight_assistant"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_chat()</field>
+    </record>
+
+</odoo>

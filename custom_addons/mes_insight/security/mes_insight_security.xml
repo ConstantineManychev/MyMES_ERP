@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_mes_ai_assistant" model="res.groups">
+        <field name="name">MES Assistant (AI)</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="comment">Set automatically from the MES settings and the MES Assistant field of the user.</field>
+    </record>
+    <record id="rule_mes_incident_company" model="ir.rule">
+        <field name="name">Problem: multi-company</field>
+        <field name="model_id" ref="model_mes_incident"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_incident_episode_company" model="ir.rule">
+        <field name="name">Occurrence: multi-company</field>
+        <field name="model_id" ref="model_mes_incident_episode"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_incident_observation_company" model="ir.rule">
+        <field name="name">Shift Result: multi-company</field>
+        <field name="model_id" ref="model_mes_incident_observation"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_action_company" model="ir.rule">
+        <field name="name">Fix: multi-company</field>
+        <field name="model_id" ref="model_mes_action"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_action_link_company" model="ir.rule">
+        <field name="name">Fix Link: multi-company</field>
+        <field name="model_id" ref="model_mes_action_link"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_fix_stat_company" model="ir.rule">
+        <field name="name">Fix Record: multi-company</field>
+        <field name="model_id" ref="model_mes_fix_stat"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_operator_insight_company" model="ir.rule">
+        <field name="name">Operator Finding: multi-company</field>
+        <field name="model_id" ref="model_mes_operator_insight"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_shift_digest_company" model="ir.rule">
+        <field name="name">Report: multi-company</field>
+        <field name="model_id" ref="model_mes_shift_digest"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_shift_digest_line_company" model="ir.rule">
+        <field name="name">Report Line: multi-company</field>
+        <field name="model_id" ref="model_mes_shift_digest_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_llm_run_company" model="ir.rule">
+        <field name="name">AI Call: multi-company</field>
+        <field name="model_id" ref="model_mes_llm_run"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_llm_model_company" model="ir.rule">
+        <field name="name">AI Model: multi-company</field>
+        <field name="model_id" ref="model_mes_llm_model"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mes_insight_subscription_company" model="ir.rule">
+        <field name="name">Report Subscription: multi-company</field>
+        <field name="model_id" ref="model_mes_insight_subscription"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

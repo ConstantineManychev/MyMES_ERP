@@ -1,51 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <record id="action_mes_downtime_calendar" model="ir.actions.client">
+        <field name="name">Planned Downtime</field>
+        <field name="tag">mes_core.downtime_calendar</field>
+        <field name="target">current</field>
+    </record>
+
     <record id="view_mes_planned_downtime_form" model="ir.ui.view">
         <field name="name">mes.planned.downtime.form</field>
         <field name="model">mes.planned.downtime</field>
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="generate_flat_schedule_for_week" string="Generate now" type="object" class="oe_highlight"/>
+                    <button name="%(mes_core.action_mes_downtime_calendar)d" string="Open calendar" type="action"
+                            class="oe_highlight"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_slots" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="slot_count" widget="statinfo" string="Occurrences"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Weekend stop"/></h1>
+                    </div>
                     <group>
                         <group>
-                            <field name="name"/>
                             <field name="rule_type"/>
-                            <field name="active" widget="boolean_toggle"/>
+                            <field name="active" invisible="1"/>
+                            <field name="event_id" options="{'no_create': True}"/>
+                            <field name="origin" readonly="1"/>
                         </group>
                         <group>
                             <field name="machine_ids" widget="many2many_tags"/>
-                            <field name="event_id" options="{'no_create': True}"/>
-                            <field name="origin" readonly="1"/>
+                            <field name="predecessor_id" invisible="not predecessor_id"/>
                         </group>
                     </group>
                     <group invisible="origin == 'manual'" string="Started And Stopped">
                         <group>
                             <field name="started_by"/>
-                            <field name="started_at"/>
-                            <field name="open_ended" invisible="origin != 'workcenter'"/>
+                            <field name="started_at" required="origin != 'manual'"/>
+                            <field name="open_ended" invisible="finished_at"/>
+                            <field name="pm_runs_until" invisible="finished_at or open_ended"/>
                         </group>
                         <group>
                             <field name="finished_by"/>
                             <field name="finished_at"/>
                         </group>
                     </group>
-                    
-                    <group invisible="rule_type != 'one_time'">
-                        <field name="date_start" required="rule_type == 'one_time'"/>
-                        <field name="date_end" required="rule_type == 'one_time'"/>
+
+                    <group invisible="rule_type != 'one_time' or origin != 'manual'">
+                        <field name="date_start" required="rule_type == 'one_time' and origin == 'manual'"/>
+                        <field name="date_end" required="rule_type == 'one_time' and origin == 'manual'"/>
                     </group>
 
-                    <group invisible="rule_type != 'weekly'" string="Active Period">
-                        <field name="valid_from"/>
-                        <field name="valid_to"/>
+                    <group invisible="rule_type != 'weekly'" string="Works">
+                        <group>
+                            <field name="active_from"/>
+                            <field name="active_until"/>
+                        </group>
+                        <div class="text-muted" colspan="2">
+                            Changing the weekly intervals or machines here applies from now on. To change a single occurrence, start a new version or rewrite the past, use the planned downtime calendar.
+                        </div>
                     </group>
 
-                    <notebook invisible="rule_type != 'weekly'">
-                        <page string="Weekly Intervals" name="weekly_intervals">
+                    <notebook>
+                        <page string="Weekly Intervals" name="weekly_intervals" invisible="rule_type != 'weekly'">
                             <field name="weekly_line_ids">
                                 <tree editable="bottom">
                                     <field name="weekday"/>
@@ -54,9 +77,20 @@
                                 </tree>
                             </field>
                             <div class="text-muted">
-                                Leave the times untouched to block the whole day
-                                (00:00 to 23:59:59).
+                                Intervals that touch each other, also across midnight, form one downtime: Saturday 06:00–24:00 and Sunday 00:00–24:00 make one stop from Saturday 06:00 to Monday 00:00.
                             </div>
+                        </page>
+                        <page string="Changed Occurrences" name="exceptions" invisible="rule_type != 'weekly'">
+                            <field name="exception_ids" readonly="1">
+                                <tree>
+                                    <field name="machine_id"/>
+                                    <field name="original_start"/>
+                                    <field name="original_end"/>
+                                    <field name="action"/>
+                                    <field name="new_start"/>
+                                    <field name="new_end"/>
+                                </tree>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>
@@ -68,22 +102,26 @@
         <field name="name">mes.planned.downtime.tree</field>
         <field name="model">mes.planned.downtime</field>
         <field name="arch" type="xml">
-            <tree>
+            <tree decoration-muted="not active">
                 <header>
-                    <button name="%(mes_core.action_mes_downtime_planner)d" 
-                            type="action" 
-                            string="Plan New Downtime" 
-                            class="oe_highlight" 
+                    <button name="%(mes_core.action_mes_downtime_calendar)d"
+                            type="action"
+                            string="Calendar"
+                            class="oe_highlight"
                             display="always"/>
                 </header>
+                <field name="active" column_invisible="True"/>
                 <field name="name"/>
                 <field name="rule_type"/>
                 <field name="event_id" optional="show"/>
                 <field name="machine_ids" widget="many2many_tags"/>
+                <field name="active_from" optional="show"/>
+                <field name="active_until" optional="show"/>
                 <field name="date_start" optional="show"/>
                 <field name="date_end" optional="show"/>
                 <field name="origin" optional="show"/>
                 <field name="open_ended" optional="hide"/>
+                <field name="predecessor_id" optional="hide"/>
                 <field name="started_by" optional="show"/>
                 <field name="started_at" optional="hide"/>
                 <field name="finished_by" optional="show"/>
@@ -92,14 +130,43 @@
         </field>
     </record>
 
+    <record id="view_mes_planned_downtime_search" model="ir.ui.view">
+        <field name="name">mes.planned.downtime.search</field>
+        <field name="model">mes.planned.downtime</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="machine_ids"/>
+                <field name="event_id"/>
+                <filter name="filter_weekly" string="Regular" domain="[('rule_type', '=', 'weekly')]"/>
+                <filter name="filter_one_time" string="One-time" domain="[('rule_type', '=', 'one_time')]"/>
+                <separator/>
+                <filter name="filter_manual" string="Planned by managers" domain="[('origin', '=', 'manual')]"/>
+                <filter name="filter_pm" string="PM started on the floor" domain="[('origin', '!=', 'manual')]"/>
+                <separator/>
+                <filter name="filter_no_end" string="Without end"
+                        domain="['|', '&amp;', ('rule_type', '=', 'weekly'), ('active_until', '=', False), ('open_ended', '=', True)]"/>
+                <filter name="filter_versions" string="Changed versions" domain="[('predecessor_id', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'rule_type'}"/>
+                    <filter name="group_origin" string="Origin" context="{'group_by': 'origin'}"/>
+                    <filter name="group_event" string="Reason" context="{'group_by': 'event_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_mes_planned_downtime" model="ir.actions.act_window">
-        <field name="name">Planned Downtime</field>
+        <field name="name">Planned Downtime Records</field>
         <field name="res_model">mes.planned.downtime</field>
         <field name="view_mode">tree,form</field>
         <field name="view_id" ref="view_mes_planned_downtime_tree"/>
+        <field name="search_view_id" ref="view_mes_planned_downtime_search"/>
         <field name="help" type="html">
           <p class="o_view_nocontent_smiling_face">
-            Create a new planned downtime rule
+            Plan downtime in the planned downtime calendar
           </p>
         </field>
     </record>
@@ -111,10 +178,34 @@
             <tree default_order="start_time desc" create="false" edit="false">
                 <field name="machine_id"/>
                 <field name="rule_id"/>
+                <field name="kind" optional="show"/>
+                <field name="event_id" optional="hide"/>
                 <field name="start_time"/>
                 <field name="end_time"/>
+                <field name="occurrence_start" optional="hide"/>
                 <field name="duration" widget="float_time"/>
             </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_flat_downtime_search" model="ir.ui.view">
+        <field name="name">mes.flat.downtime.search</field>
+        <field name="model">mes.flat.downtime</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="machine_id"/>
+                <field name="rule_id"/>
+                <field name="event_id"/>
+                <filter name="filter_weekly" string="Regular" domain="[('kind', '=', 'weekly')]"/>
+                <filter name="filter_one_time" string="One-time" domain="[('kind', '=', 'one_time')]"/>
+                <filter name="filter_start" string="Start" date="start_time"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_rule" string="Planned downtime" context="{'group_by': 'rule_id'}"/>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'start_time:month'}"/>
+                </group>
+            </search>
         </field>
     </record>
 

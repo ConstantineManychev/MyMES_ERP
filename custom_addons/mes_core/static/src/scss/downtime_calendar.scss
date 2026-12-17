@@ -1,0 +1,900 @@
+$mes-dtc-regular: #3f6ad8;
+$mes-dtc-regular-soft: #eef2fc;
+$mes-dtc-one-time: #c8711b;
+$mes-dtc-one-time-soft: #fdf3e8;
+$mes-dtc-running: #2f9e44;
+$mes-dtc-border: #dee2e6;
+$mes-dtc-muted: #6c757d;
+$mes-dtc-surface: #ffffff;
+$mes-dtc-page: #f4f5f7;
+
+.o_mes_dtc {
+    height: 100%;
+    overflow: auto;
+    padding: 1rem;
+    background: $mes-dtc-page;
+}
+
+.o_kind_weekly {
+    --o-mes-dtc-kind: #{$mes-dtc-regular};
+    --o-mes-dtc-kind-soft: #{$mes-dtc-regular-soft};
+}
+
+.o_kind_one_time {
+    --o-mes-dtc-kind: #{$mes-dtc-one-time};
+    --o-mes-dtc-kind-soft: #{$mes-dtc-one-time-soft};
+}
+
+.o_mes_dtc_swatch {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+    background: var(--o-mes-dtc-kind, #{$mes-dtc-muted});
+    vertical-align: baseline;
+}
+
+.o_mes_dtc_dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: $mes-dtc-muted;
+}
+
+.o_mes_dtc_toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.o_mes_dtc_nav,
+.o_mes_dtc_controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_mes_dtc_title {
+    margin: 0 0.5rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_mes_dtc_jump {
+    width: auto;
+}
+
+.o_mes_dtc_kind_toggle {
+    opacity: 0.55;
+
+    &.active {
+        opacity: 1;
+        background: var(--o-mes-dtc-kind-soft);
+        border-color: var(--o-mes-dtc-kind);
+        color: inherit;
+    }
+}
+
+.o_mes_dtc_machine_filter {
+    position: relative;
+
+    .o_filtered {
+        border-color: var(--bs-primary, #714b67);
+        color: var(--bs-primary, #714b67);
+    }
+}
+
+.o_mes_dtc_backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+}
+
+.o_mes_dtc_popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.25rem);
+    z-index: 11;
+    width: 22rem;
+    max-width: 90vw;
+    padding: 0.75rem;
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+.o_mes_dtc_popover_footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.o_mes_dtc_summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.o_mes_dtc_summary_item strong {
+    margin-right: 0.35rem;
+}
+
+.o_mes_dtc_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-left: auto;
+    font-size: 0.8rem;
+}
+
+.o_mes_dtc_legend_mark {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.6rem;
+    margin-right: 0.3rem;
+    border-radius: 2px;
+    border: 1px solid $mes-dtc-muted;
+
+    &.o_running {
+        background: $mes-dtc-running;
+        border-color: $mes-dtc-running;
+    }
+
+    &.o_projected {
+        border-style: dashed;
+    }
+
+    &.o_cancelled {
+        background: repeating-linear-gradient(45deg, #e9ecef, #e9ecef 2px, #fff 2px, #fff 4px);
+    }
+}
+
+.o_mes_dtc_week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(11rem, 1fr));
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.o_mes_dtc_day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 16rem;
+    padding: 0.5rem;
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+
+    &.o_today {
+        border-color: var(--bs-primary, #714b67);
+        box-shadow: inset 0 3px 0 var(--bs-primary, #714b67);
+    }
+
+    &.o_past .o_mes_dtc_day_head {
+        color: $mes-dtc-muted;
+    }
+}
+
+.o_mes_dtc_day_head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid $mes-dtc-border;
+}
+
+.o_mes_dtc_day_name {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.o_mes_dtc_day_date {
+    font-size: 0.85rem;
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.o_mes_dtc_section_head {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_section_count {
+    margin-left: auto;
+    padding: 0 0.4rem;
+    border-radius: 1rem;
+    background: var(--o-mes-dtc-kind-soft);
+    color: var(--o-mes-dtc-kind);
+}
+
+.o_mes_dtc_empty {
+    color: #adb5bd;
+    font-size: 0.85rem;
+    padding: 0.15rem 0;
+}
+
+.o_mes_dtc_card {
+    position: relative;
+    padding: 0.4rem 0.5rem 0.4rem 0.65rem;
+    background: var(--o-mes-dtc-kind-soft);
+    border: 1px solid transparent;
+    border-left: 4px solid var(--o-mes-dtc-event, var(--o-mes-dtc-kind));
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+        transform: translateY(-1px);
+    }
+
+    &.o_status_past {
+        opacity: 0.75;
+    }
+
+    &.o_status_running {
+        border-color: $mes-dtc-running;
+        border-left-color: var(--o-mes-dtc-event, var(--o-mes-dtc-kind));
+    }
+
+    &.o_projected {
+        border-style: dashed;
+        border-left-style: solid;
+        border-top-color: var(--o-mes-dtc-kind);
+        border-right-color: var(--o-mes-dtc-kind);
+        border-bottom-color: var(--o-mes-dtc-kind);
+        background: $mes-dtc-surface;
+    }
+
+    &.o_status_cancelled {
+        opacity: 0.6;
+        background: repeating-linear-gradient(45deg, #f1f3f5, #f1f3f5 6px, #fff 6px, #fff 12px);
+
+        .o_mes_dtc_card_time,
+        .o_mes_dtc_card_name {
+            text-decoration: line-through;
+        }
+    }
+
+    &.o_archived .o_mes_dtc_card_name {
+        font-style: italic;
+    }
+}
+
+.o_mes_dtc_card_time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    .fa {
+        color: $mes-dtc-muted;
+        margin: 0 0.15rem;
+    }
+}
+
+.o_mes_dtc_card_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_mes_dtc_card_machines {
+    color: #495057;
+    font-size: 0.8rem;
+}
+
+.o_mes_dtc_more {
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.o_mes_dtc_machine_list {
+    margin: 0.25rem 0 0;
+    padding-left: 1rem;
+    max-height: 12rem;
+    overflow: auto;
+}
+
+.o_mes_dtc_badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.2rem;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.o_mes_dtc_badge {
+    display: inline-block;
+    padding: 0 0.4rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    line-height: 1.3rem;
+    background: #e9ecef;
+    color: #495057;
+
+    &.o_running {
+        background: $mes-dtc-running;
+        color: #fff;
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 0.4rem;
+            height: 0.4rem;
+            margin-right: 0.25rem;
+            border-radius: 50%;
+            background: #fff;
+            vertical-align: middle;
+            animation: o_mes_dtc_pulse 1.6s ease-in-out infinite;
+        }
+    }
+
+    &.o_cancelled {
+        background: #868e96;
+        color: #fff;
+    }
+
+    &.o_moved {
+        background: #fff3bf;
+        color: #7c5e00;
+    }
+
+    &.o_past {
+        background: #e9ecef;
+    }
+
+    &.o_future {
+        background: #e7f5ff;
+        color: #1864ab;
+    }
+}
+
+@keyframes o_mes_dtc_pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.o_mes_dtc_weeks {
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.o_mes_dtc_weeks_row {
+    display: grid;
+    grid-template-columns: 11rem repeat(auto-fit, minmax(14rem, 1fr));
+    border-top: 1px solid $mes-dtc-border;
+
+    &:first-child {
+        border-top: 0;
+    }
+
+    > * {
+        padding: 0.6rem 0.75rem;
+    }
+
+    &.o_current {
+        background: #f8f9ff;
+        box-shadow: inset 4px 0 0 var(--bs-primary, #714b67);
+    }
+
+    &.o_outside {
+        opacity: 0.55;
+    }
+}
+
+.o_mes_dtc_weeks_head {
+    background: #f8f9fa;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_week_label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+
+    span {
+        font-size: 0.85rem;
+        color: $mes-dtc-muted;
+    }
+}
+
+.o_mes_dtc_week_cell {
+    border-left: 3px solid var(--o-mes-dtc-kind-soft);
+}
+
+.o_mes_dtc_stat {
+    margin-bottom: 0.35rem;
+}
+
+.o_mes_dtc_dot_sep {
+    margin: 0 0.3rem;
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    align-items: center;
+}
+
+.o_mes_dtc_chip {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: baseline;
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    background: var(--o-mes-dtc-kind-soft);
+    font-size: 0.8rem;
+
+    small {
+        color: $mes-dtc-muted;
+    }
+}
+
+.o_mes_dtc_months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.75rem;
+}
+
+.o_mes_dtc_month {
+    padding: 0.75rem;
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+
+    &.o_current {
+        border-color: var(--bs-primary, #714b67);
+        box-shadow: inset 0 3px 0 var(--bs-primary, #714b67);
+    }
+}
+
+.o_mes_dtc_month_head {
+    padding: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: capitalize;
+    color: inherit;
+}
+
+.o_mes_dtc_month_totals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0.5rem 0;
+}
+
+.o_mes_dtc_month_total {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.o_mes_dtc_month_kind {
+    min-width: 6rem;
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_month_table {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+
+    th {
+        font-weight: 600;
+        color: $mes-dtc-muted;
+    }
+}
+
+.o_mes_dtc_picker_bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+
+    .btn {
+        white-space: nowrap;
+    }
+}
+
+.o_mes_dtc input[type="time"],
+.o_mes_dtc_modal input[type="time"] {
+    min-width: 8rem;
+}
+
+.o_mes_dtc_picker_list,
+.o_mes_dtc_machine_checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.25rem;
+    max-height: 18rem;
+    overflow: auto;
+}
+
+.o_mes_dtc_picker_item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+
+    &.o_checked {
+        border-color: var(--bs-primary, #714b67);
+        background: #f8f4f7;
+    }
+
+    .form-check-input {
+        margin: 0;
+    }
+}
+
+.o_mes_dtc_picker.o_disabled .o_mes_dtc_picker_item,
+.o_mes_dtc_machine_checks input:disabled + span {
+    opacity: 0.7;
+}
+
+.o_mes_dtc_event_picker {
+    position: relative;
+}
+
+.o_mes_dtc_event_list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2.1rem;
+    z-index: 11;
+    max-height: 16rem;
+    overflow: auto;
+    padding: 0.25rem 0;
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.o_mes_dtc_dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.o_mes_dtc_dialog_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_mes_dtc_kind_badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 1rem;
+    background: var(--o-mes-dtc-kind);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.o_mes_dtc_event {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.o_mes_dtc_scopes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.5rem;
+
+    > .form-label {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+}
+
+.o_mes_dtc_scope {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    &.o_selected {
+        border-color: var(--bs-primary, #714b67);
+        background: #f8f4f7;
+    }
+
+    .form-check-input {
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+    }
+}
+
+.o_mes_dtc_rule_info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #f8f9fa;
+    font-size: 0.875rem;
+}
+
+.o_mes_dtc_chain {
+    display: inline-block;
+    margin: 0 0.25rem;
+    padding: 0 0.45rem;
+    border-radius: 1rem;
+    background: $mes-dtc-regular-soft;
+    color: $mes-dtc-regular;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_mes_dtc_block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    > .btn {
+        align-self: flex-start;
+    }
+}
+
+.o_mes_dtc_chain_row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) 8rem auto minmax(7rem, 1fr) 8rem 4rem auto;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.o_mes_dtc_arrow {
+    color: $mes-dtc-muted;
+}
+
+.o_mes_dtc_chain_hours {
+    color: $mes-dtc-muted;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.o_mes_dtc_hint {
+    color: #495057;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.o_mes_dtc_choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.o_mes_dtc_choice_option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    background: $mes-dtc-surface;
+    border: 1px solid $mes-dtc-border;
+    border-radius: 0.5rem;
+
+    &:hover {
+        border-color: var(--bs-primary, #714b67);
+        background: #f8f4f7;
+    }
+
+    small {
+        color: $mes-dtc-muted;
+    }
+}
+
+.o_mes_dtc_steps {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+
+    li {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.5rem;
+        border-bottom: 3px solid $mes-dtc-border;
+        color: $mes-dtc-muted;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+
+        &.o_done {
+            cursor: pointer;
+            border-bottom-color: #a5b4e8;
+            color: #495057;
+        }
+
+        &.o_active {
+            border-bottom-color: var(--bs-primary, #714b67);
+            color: inherit;
+            font-weight: 600;
+        }
+    }
+}
+
+.o_mes_dtc_step_number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: #e9ecef;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+
+    .o_active & {
+        background: var(--bs-primary, #714b67);
+        color: #fff;
+    }
+
+    .o_done & {
+        background: #a5b4e8;
+        color: #fff;
+    }
+}
+
+.o_mes_dtc_kind_choice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+}
+
+.o_mes_dtc_kind_card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    background: $mes-dtc-surface;
+    border: 2px solid $mes-dtc-border;
+    border-radius: 0.6rem;
+
+    .fa {
+        font-size: 1.4rem;
+        color: var(--o-mes-dtc-kind);
+    }
+
+    strong {
+        font-size: 1.05rem;
+    }
+
+    span {
+        color: #495057;
+        font-size: 0.875rem;
+    }
+
+    &:hover,
+    &.o_selected {
+        border-color: var(--o-mes-dtc-kind);
+        background: var(--o-mes-dtc-kind-soft);
+    }
+}
+
+.o_mes_dtc_when,
+.o_mes_dtc_reason,
+.o_mes_dtc_review {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    > .btn-group {
+        align-self: flex-start;
+    }
+}
+
+.o_mes_dtc_days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    align-items: center;
+}
+
+.o_mes_dtc_day_toggle {
+    min-width: 3.2rem;
+    text-transform: capitalize;
+}
+
+.o_mes_dtc_presets {
+    margin-left: 0.5rem;
+}
+
+.o_mes_dtc_review_list {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+
+    dt {
+        color: $mes-dtc-muted;
+        font-weight: 400;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 600;
+    }
+}
+
+.o_mes_dtc_occurrences {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    .o_mes_dtc {
+        padding: 0.5rem;
+    }
+
+    .o_mes_dtc_title {
+        font-size: 1.1rem;
+    }
+
+    .o_mes_dtc_weeks_row {
+        grid-template-columns: 1fr;
+    }
+
+    .o_mes_dtc_chain_row {
+        grid-template-columns: 1fr 1fr;
+    }
+}

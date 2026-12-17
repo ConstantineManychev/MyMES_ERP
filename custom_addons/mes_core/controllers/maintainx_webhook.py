@@ -105,9 +105,7 @@ class MaintainXWebhook(http.Controller):
         employee = Task._get_or_create_employee(str(actor_id), client, cache, company) if actor_id else False
         changed_at = Task._parse_date(payload.get('occurredAt'))
 
-        if task.state != target_state:
-            task.with_context(skip_auto_status_history=True,
-                              skip_maintainx_push=True).write({'state': target_state})
+        task._apply_remote_state(target_state, employee, changed_at)
         Task._create_status_history(task, sub_status or new_status,
                                     employee=employee, changed_at=changed_at)
         return True

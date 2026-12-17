@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_mes_insight" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.mes.insight</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mes_core.res_config_settings_view_form_gemba"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='maintainx_settings']" position="after">
+                <block title="Insights And AI" id="mes_insight_settings">
+                    <setting string="AI Provider"
+                             help="Used to read fixes from texts and to write the daily report. Employee names are never sent: people go out as codes and get their names back in Odoo.">
+                        <field name="mes_insight_provider"/>
+                        <div class="content-group" invisible="mes_insight_provider == 'none'">
+                            <div class="row mt16">
+                                <label for="mes_insight_api_key" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_api_key" password="True"
+                                       required="mes_insight_provider != 'none'"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_model_id" class="col-lg-3 o_light_label"/>
+                                <div class="col">
+                                    <field name="mes_insight_model_id" options="{'no_create': True, 'no_open': True}"
+                                           domain="[('provider', '=', mes_insight_provider), ('company_id', '=', company_id)]"/>
+                                    <button name="action_mes_insight_load_models" type="object" string="Load Models"
+                                            icon="fa-refresh" class="btn-link"/>
+                                </div>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_model" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_model"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_base_url" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_base_url"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_timeout" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_timeout"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_calls_per_run" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_calls_per_run"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_rpm" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_rpm"/>
+                            </div>
+                            <div class="row mt16">
+                                <label for="mes_insight_chat_token_budget" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_chat_token_budget"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_mes_insight_test" type="object" string="Check Connection"
+                                        icon="fa-check-circle" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Problems And Fixes"
+                             help="When a problem counts as solved, how long a fix must hold and how fixes are linked to problems.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="mes_insight_close_shifts" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_close_shifts"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_durable_days" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_durable_days"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_effect_shifts" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_effect_shifts"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_link_hours" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_link_hours"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_routine_per_hour" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_routine_per_hour"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(mes_insight.action_mes_insight_event_roles)d" type="action"
+                                        string="Stop Reasons In Insights" icon="fa-list" class="btn-link"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_mes_insight_rebuild" type="object"
+                                        string="Replay The Last 60 Days" icon="fa-history" class="btn-link"
+                                        confirm="Problems, occurrences and links of this company are built again in the background from the shift reports of the last 60 days. Fixes people confirmed are kept. Continue?"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_replay_state" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_replay_state"/>
+                            </div>
+                            <div class="row" invisible="mes_insight_replay_state != 'done'">
+                                <label for="mes_insight_replay_finished" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_replay_finished"/>
+                            </div>
+                            <div class="row" invisible="not mes_insight_replay_lost">
+                                <label for="mes_insight_replay_lost" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_replay_lost"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_last_run" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_last_run"/>
+                            </div>
+                            <div class="row" invisible="not mes_insight_last_error">
+                                <label for="mes_insight_last_error" class="col-lg-3 o_light_label"/>
+                                <field name="mes_insight_last_error" class="text-danger"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Operator Comparison"
+                             help="Operators are compared only with colleagues on the same machine and only when both sides have enough data.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="mes_insight_operator_days" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_operator_days"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_operator_hours" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_operator_hours"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="mes_insight_operator_stops" class="col-lg-6 o_light_label"/>
+                                <field name="mes_insight_operator_stops"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Reports And Chat"
+                             help="Who gets which report, in which languages, is set in Report Subscriptions. Managers and technicians can also chat with MES Assistant in Discuss.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="mes_insight_assistant_default"/>
+                                <label for="mes_insight_assistant_default" class="o_light_label"/>
+                            </div>
+                            <div class="text-muted">
+                                Individual users can be shown or hidden in their user form, Access Rights tab,
+                                field MES Assistant.
+                            </div>
+                        </div>
+                        <div class="mt8">
+                            <button name="%(mes_insight.action_mes_insight_subscription)d" type="action"
+                                    string="Report Subscriptions" icon="fa-envelope" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

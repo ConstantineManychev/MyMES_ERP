@@ -1,6 +1,31 @@
 from odoo import models, fields, api, _
-from datetime import timedelta
-import pytz
+
+from ..models.mes_timeline import piece_overlaps, seconds_by_key
+
+
+def collect_stop_stats(rows, pieces, now, counted):
+    stats = {}
+    if not pieces:
+        return stats
+    starts = [piece[0] for piece in pieces]
+    for row in rows:
+        for dims, seconds in piece_overlaps(pieces, starts, row['start_time'], row['end_time'] or now):
+            key = (row['loss_id'][0], (row['comment'] or '').strip(), dims)
+            data = stats.setdefault(key, {'freq': 0, 'dur': 0.0})
+            data['dur'] += seconds
+            if row['id'] not in counted:
+                counted.add(row['id'])
+                data['freq'] += 1
+    return stats
+
+
+def stop_measures(frequency, minutes, run_hours):
+    return {
+        'freq_per_hour': frequency / run_hours if run_hours > 0 else 0.0,
+        'time_per_hour': minutes / run_hours if run_hours > 0 else 0.0,
+        'avg_time_per_stop': minutes / frequency if frequency > 0 else 0.0,
+    }
+
 
 class MesAlarmReportWizard(models.TransientModel):
     _name = 'mes.alarm.report.wizard'
@@ -34,181 +59,138 @@ class MesAlarmReportWizard(models.TransientModel):
             ('time_per_hour', 'Time / Hour')
         ]
 
-    @api.model
-    def _get_uncovered_intervals(self, start_utc, end_utc, covered_windows):
-        covered_windows.sort(key=lambda x: x[0])
-        uncovered = []
-        current = start_utc
-        for c_start, c_end in covered_windows:
-            if c_start > current:
-                uncovered.append((current, min(c_start, end_utc)))
-            current = max(current, c_end)
-        if current < end_utc:
-            uncovered.append((current, end_utc))
-        return uncovered
-
     def _comment_key(self, comment):
         text = (comment or '').strip()
         return text if text else _('No comment')
 
+    def _limit_score(self, sums, run_hours):
+        if self.limit_by in ('frequency', 'total_time'):
+            return sums[self.limit_by]
+        return stop_measures(sums['frequency'], sums['total_time'], run_hours)[self.limit_by]
+
+    def _event_label_parts(self, event, comment_label, axis):
+        prefix = 'row' if axis == 'row' else 'col'
+        parts = self._structure_label_parts(self._structure_labels(event), axis)
+        if getattr(self, f'{prefix}_by_event'):
+            parts.append(event.name)
+        if getattr(self, f'{prefix}_by_comment'):
+            parts.append(comment_label)
+        return parts
+
+    def _technician_intervals(self, workcenter, start, end, now_utc):
+        rows = self.env['mes.task.work.interval'].sudo().search_read([
+            ('machine_id', '=', workcenter.id),
+            ('start_time', '<', end),
+            '|', ('end_time', '=', False), ('end_time', '>', start),
+        ], ['start_time', 'end_time'])
+        return self._merge_intervals([(row['start_time'], row['end_time'] or now_utc) for row in rows
+                                      if row['start_time'] and (row['end_time'] or now_utc) > row['start_time']])
+
+    def _stop_time(self, working, technician):
+        if not technician:
+            return working
+        return [gap for span_start, span_end in working
+                for gap in self._uncovered(span_start, span_end, self._intersect(technician, span_start, span_end))]
+
+    def _collect_machine(self, machine, workcenter, now_utc, facts, runtimes):
+        tz_name = workcenter.company_id.tz or 'UTC'
+        shifts = self.env['mes.shift'].search([('company_id', '=', workcenter.company_id.id)], order='start_hour asc')
+        periods_dict = self._get_logical_periods(self.start_datetime, self.end_datetime, shifts, tz_name)
+        periods = sorted(((p_name, self._working_intervals(machine, workcenter, blocks))
+                          for p_name, blocks in periods_dict.items() if blocks),
+                         key=lambda item: item[1][0][0] if item[1] else now_utc)
+        all_working = [span for _p, working in periods for span in working]
+        if not all_working:
+            return
+        range_start = min(span[0] for span in all_working)
+        range_end = max(span[1] for span in all_working)
+
+        alarms = self.env['mes.performance.alarm'].search_read([
+            ('performance_id.machine_id', '=', workcenter.id),
+            ('loss_id', '!=', False),
+            ('start_time', '<', range_end),
+            '|', ('end_time', '=', False), ('end_time', '>', range_start),
+        ], ['loss_id', 'comment', 'start_time', 'end_time'], order='start_time')
+        alarms = [row for row in alarms
+                  if self._is_item_allowed(row['loss_id'][0], self.event_ids.ids, self.event_filter_type)]
+        _docs, doc_windows = self._report_docs(workcenter, range_start, range_end)
+        segments = self._report_segments(workcenter, range_start, range_end, doc_windows)
+        running = self._running_intervals(workcenter, range_start, range_end)
+        technician = self._technician_intervals(workcenter, range_start, range_end, now_utc)
+        counted = set()
+
+        for p_name, working in periods:
+            if not working:
+                continue
+            pieces = self._slice_pieces(segments, working)
+            for key, seconds in seconds_by_key(running, pieces).items():
+                slice_id = (machine.id, p_name, key)
+                runtimes[slice_id] = runtimes.get(slice_id, 0.0) + seconds / 3600.0
+            stop_pieces = self._slice_pieces(segments, self._stop_time(working, technician)) if technician else pieces
+            for (loss_id, comment, key), data in collect_stop_stats(alarms, stop_pieces, now_utc, counted).items():
+                fact_id = (machine.id, p_name, key, loss_id, comment)
+                entry = facts.setdefault(fact_id, {'frequency': 0, 'seconds': 0.0})
+                entry['frequency'] += data['freq']
+                entry['seconds'] += data['dur']
+
     def action_generate_report(self):
-        self.env['mes.alarm.report.line'].search([('user_id', '=', self.env.user.id)]).unlink()
+        Line = self.env['mes.alarm.report.line']
+        Line.search([('user_id', '=', self.env.user.id)]).unlink()
 
         machines = self._get_filtered_machines()
         if not machines: return
 
-        lines = []
         now_utc = fields.Datetime.now()
-
+        facts = {}
+        runtimes = {}
+        places = {}
         for machine in machines:
             workcenter = self.env['mrp.workcenter'].search([('machine_settings_id', '=', machine.id)], limit=1)
             if not workcenter: continue
+            places[machine.id] = (machine, workcenter)
+            self._collect_machine(machine, workcenter, now_utc, facts, runtimes)
 
-            tz_name = workcenter.company_id.tz or 'UTC'
-            mac_tz = pytz.timezone(tz_name)
-            shifts = self.env['mes.shift'].search([('company_id', '=', workcenter.company_id.id)], order='start_hour asc')
-            periods_dict = self._get_logical_periods(self.start_datetime, self.end_datetime, shifts, tz_name)
+        names = self._slice_names({key for (_m, _p, key) in runtimes} | {fact[2] for fact in facts})
+        events = {event.id: event for event in self.env['mes.event'].browse(list({fact[3] for fact in facts}))}
 
-            valid_docs = []
-            docs = self.env['mes.machine.performance'].search([
-                ('machine_id', '=', workcenter.id),
-                ('date', '>=', (self.start_datetime - timedelta(days=1)).date()),
-                ('date', '<=', (self.end_datetime + timedelta(days=1)).date())
-            ])
-            for doc in docs:
-                s_loc, e_loc = doc._get_local_shift_times()
-                d_start_utc = mac_tz.localize(s_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-                d_end_utc = mac_tz.localize(e_loc, is_dst=False).astimezone(pytz.utc).replace(tzinfo=None)
-                
-                if d_start_utc < self.end_datetime and d_end_utc > self.start_datetime:
-                    valid_docs.append((d_start_utc, d_end_utc, doc))
+        runtime_rows = []
+        for (m_id, p_name, key), run_hours in runtimes.items():
+            machine, workcenter = places[m_id]
+            runtime_rows.append(dict(
+                self._slice_values(machine, workcenter, p_name, key, names),
+                **self._shared_labels(machine.name, p_name, key, names),
+                row_kind='runtime',
+                run_hours=run_hours,
+            ))
 
-            for p_name, time_blocks in periods_dict.items():
-                if not time_blocks: continue
+        fact_rows = []
+        for (m_id, p_name, key, loss_id, comment), data in facts.items():
+            comment_label = self._comment_key(comment)
+            minutes = data['seconds'] / 60.0
+            if data['frequency'] <= 0 and minutes <= 0:
+                continue
+            machine, workcenter = places[m_id]
+            event = events[loss_id]
+            run_hours = runtimes.get((m_id, p_name, key), 0.0)
+            row_head = self._slice_label_parts(machine.name, key, names, 'row')
+            col_head = self._slice_label_parts(machine.name, key, names, 'col')
+            fact_rows.append(dict(
+                self._slice_values(machine, workcenter, p_name, key, names),
+                **self._shared_labels(machine.name, p_name, key, names),
+                **stop_measures(data['frequency'], minutes, run_hours),
+                row_kind='fact',
+                event_id=event.id,
+                comment=comment or False,
+                frequency=data['frequency'],
+                total_time=minutes,
+                row_group_label=self._join_label(row_head + self._event_label_parts(event, comment_label, 'row'),
+                                                 p_name, 'row'),
+                col_group_label=self._join_label(col_head + self._event_label_parts(event, comment_label, 'col'),
+                                                 p_name, 'col'),
+            ))
 
-                stats_by_event = {}
-                event_records = {}
-                total_hours_run = 0.0
-
-                for t_s, t_e in time_blocks:
-                    covered_windows = []
-                    
-                    for d_start_utc, d_end_utc, doc in valid_docs:
-                        i_start = max(t_s, d_start_utc)
-                        i_end = min(t_e, d_end_utc)
-                        if i_start < i_end:
-                            c_end = min(i_end, now_utc)
-                            if i_start < c_end:
-                                covered_windows.append((i_start, c_end))
-                                
-                                run_logs = self.env['mes.performance.running'].search([
-                                    ('performance_id', '=', doc.id),
-                                    ('start_time', '>=', i_start),
-                                    ('start_time', '<', i_end)
-                                ])
-                                total_hours_run += sum(r.duration for r in run_logs) / 60.0
-                                
-                                alarms = self.env['mes.performance.alarm'].search([
-                                    ('performance_id', '=', doc.id),
-                                    ('start_time', '>=', i_start),
-                                    ('start_time', '<', i_end)
-                                ])
-                                
-                                for al in alarms:
-                                    if not al.loss_id: continue
-                                    event_records.setdefault(al.loss_id.name, al.loss_id)
-                                    key = (al.loss_id.name, self._comment_key(al.comment))
-                                    if key not in stats_by_event:
-                                        stats_by_event[key] = {'freq': 0, 'dur': 0.0}
-
-                                    stats_by_event[key]['freq'] += 1
-                                    if al.end_time:
-                                        stats_by_event[key]['dur'] += al.duration * 60.0
-                                    else:
-                                        stats_by_event[key]['dur'] += (now_utc - al.start_time).total_seconds()
-
-                    calc_end = min(t_e, now_utc)
-                    if t_s < calc_end:
-                        uncovered = self._get_uncovered_intervals(t_s, calc_end, covered_windows)
-                        
-                        for u_start, u_end in uncovered:
-                            act_int, _ = machine._get_planned_working_intervals(u_start, u_end, workcenter)
-                            if not act_int: continue
-                            act_int = self._merge_intervals(act_int)
-                            if not act_int: continue
-                            
-                            run_sec = machine._fetch_interval_stats(act_int, workcenter.id, mode='runtime')
-                            total_hours_run += run_sec / 3600.0
-                            
-                            rows = machine._fetch_interval_stats(act_int, workcenter.id, mode='downtime')
-                            if rows:
-                                for row in rows:
-                                    loss_id, freq, dur_sec = row[0], row[1], row[2]
-                                    evt = self.env['mes.event'].browse(loss_id)
-                                    event_records.setdefault(evt.name, evt)
-                                    key = (evt.name, self._comment_key(False))
-                                    if key not in stats_by_event:
-                                        stats_by_event[key] = {'freq': 0, 'dur': 0.0}
-                                    stats_by_event[key]['freq'] += freq
-                                    stats_by_event[key]['dur'] += dur_sec
-
-                event_totals = {}
-                for (evt_key, _comment), data in stats_by_event.items():
-                    total = event_totals.setdefault(evt_key, {'freq': 0, 'dur': 0.0})
-                    total['freq'] += data['freq']
-                    total['dur'] += data['dur']
-
-                for (evt_name, comment_label), data in stats_by_event.items():
-                    freq = data['freq']
-                    event_freq = event_totals[evt_name]['freq']
-                    event_dur_min = event_totals[evt_name]['dur'] / 60.0
-                    dur_min = data['dur'] / 60.0
-
-                    if freq > 0 or dur_min > 0:
-                        evt_rec = self.env['mes.event'].search([('name', '=', evt_name)], limit=1)
-                        if evt_rec and not self._is_item_allowed(evt_rec.id, self.event_ids.ids, self.event_filter_type):
-                            continue
-                            
-                        structure = self._structure_labels(event_records.get(evt_name))
-
-                        row_parts = []
-                        if self.row_by_machine: row_parts.append(machine.name)
-                        row_parts += self._structure_label_parts(structure, 'row')
-                        if self.row_by_event: row_parts.append(evt_name)
-                        if self.row_by_comment: row_parts.append(comment_label)
-                        if self.row_by_period: row_parts.append(p_name)
-                        r_label = " | ".join(row_parts) if row_parts else "All Data"
-
-                        col_parts = []
-                        if self.col_by_machine: col_parts.append(machine.name)
-                        col_parts += self._structure_label_parts(structure, 'col')
-                        if self.col_by_event: col_parts.append(evt_name)
-                        if self.col_by_comment: col_parts.append(comment_label)
-                        if self.col_by_period: col_parts.append(p_name)
-                        c_label = " | ".join(col_parts) if col_parts else "All Data"
-
-                        lines.append({
-                            'user_id': self.env.user.id,
-                            'machine_id': machine.id,
-                            'period_name': p_name,
-                            'event_name': evt_name,
-                            'comment': comment_label,
-                            'stream_name': structure['stream'],
-                            'part_name': structure['part'],
-                            'piece_name': structure['piece'],
-                            'row_group_label': r_label,
-                            'col_group_label': c_label,
-                            'frequency': freq,
-                            'freq_per_hour': (event_freq / total_hours_run) if total_hours_run > 0 else 0.0,
-                            'total_time': dur_min,
-                            'avg_time_per_stop': (event_dur_min / event_freq) if event_freq > 0 else 0.0,
-                            'time_per_hour': (event_dur_min / total_hours_run) if total_hours_run > 0 else 0.0
-                        })
-
-        if lines:
-            lines.sort(key=lambda x: x.get(self.limit_by, 0), reverse=True)
-            if self.record_limit > 0: lines = lines[:self.record_limit]
-            self.env['mes.alarm.report.line'].create(lines)
+        fact_rows = self._limit_fact_rows(fact_rows, runtime_rows, ('frequency', 'total_time'))
+        Line._insert_rows(runtime_rows + fact_rows)
 
         measures = [m for m, show in [
             ('frequency', self.show_frequency), ('freq_per_hour', self.show_freq_per_hour),
@@ -221,28 +203,32 @@ class MesAlarmReportWizard(models.TransientModel):
             'type': 'ir.actions.act_window',
             'res_model': 'mes.alarm.report.line',
             'view_mode': 'pivot,graph,tree',
-            'domain': [('user_id', '=', self.env.user.id)],
+            'domain': [('user_id', '=', self.env.user.id), ('row_kind', '=', 'fact')],
             'context': self._build_skd_context(measures)
         }
 
+
 class MesAlarmReportLine(models.Model):
     _name = 'mes.alarm.report.line'
+    _inherit = ['mes.report.line.mixin']
     _description = 'Alarm Report Matrix Line'
+    _sum_fields = ('frequency', 'total_time')
+    _rate_fields = ('freq_per_hour', 'time_per_hour', 'avg_time_per_stop')
 
-    user_id = fields.Many2one('res.users', string="User")
-    machine_id = fields.Many2one('mes.machine.settings', string="Machine")
-    period_name = fields.Char(string="Period")
-    event_name = fields.Char(string="Event/Alarm")
+    event_id = fields.Many2one('mes.event', string="Event/Alarm")
+    event_parent_id = fields.Many2one(related='event_id.parent_id', store=True, string="Event Group")
+    event_stream_id = fields.Many2one(related='event_id.stream_id', store=True, string="Stream")
+    event_part_id = fields.Many2one(related='event_id.part_id', store=True, string="Part")
+    event_piece_id = fields.Many2one(related='event_id.piece_id', store=True, string="Piece")
+    event_is_manual_stop = fields.Boolean(related='event_id.is_manual_stop', store=True, string="Manual Stop")
     comment = fields.Char(string="Comment")
-    stream_name = fields.Char(string="Stream")
-    part_name = fields.Char(string="Part")
-    piece_name = fields.Char(string="Piece")
-
-    row_group_label = fields.Char(string="Rows Level")
-    col_group_label = fields.Char(string="Columns Level")
 
     frequency = fields.Integer(string="Frequency", group_operator="sum")
-    freq_per_hour = fields.Float(string="Freq per Hour", group_operator="avg")
+    freq_per_hour = fields.Float(string="Freq per Hour", group_operator="sum")
     total_time = fields.Float(string="Total Duration (min)", group_operator="sum")
-    avg_time_per_stop = fields.Float(string="Avg Duration per Stop", group_operator="avg")
-    time_per_hour = fields.Float(string="Duration per Hour", group_operator="avg")
+    avg_time_per_stop = fields.Float(string="Avg Duration per Stop", group_operator="sum")
+    time_per_hour = fields.Float(string="Duration per Hour", group_operator="sum")
+
+    @api.model
+    def _cell_measures(self, sums, run_hours):
+        return dict(stop_measures(sums['frequency'], sums['total_time'], run_hours), run_hours=run_hours)

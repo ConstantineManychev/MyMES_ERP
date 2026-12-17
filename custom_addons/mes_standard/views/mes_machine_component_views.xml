@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_standard_slot_tree" model="ir.ui.view">
+        <field name="name">mes.standard.slot.tree</field>
+        <field name="model">mes.standard.slot</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="status == 'mismatch'" decoration-warning="status == 'unknown'"
+                  decoration-muted="status == 'empty'">
+                <field name="workcenter_id"/>
+                <field name="system_id" optional="show"/>
+                <field name="component_type_id"/>
+                <field name="position_id"/>
+                <field name="description" optional="show"/>
+                <field name="expected_part_number"/>
+                <field name="accepted_part_numbers" optional="hide"/>
+                <field name="current_part_number"/>
+                <field name="current_serial_number"/>
+                <field name="current_installed_on" optional="hide"/>
+                <field name="status" widget="badge" decoration-success="status == 'ok'"
+                       decoration-danger="status == 'mismatch'" decoration-warning="status == 'unknown'"/>
+                <field name="note" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_slot_form" model="ir.ui.view">
+        <field name="name">mes.standard.slot.form</field>
+        <field name="model">mes.standard.slot</field>
+        <field name="arch" type="xml">
+            <form string="Component Position">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="workcenter_id" options="{'no_create': True}"/>
+                            <field name="system_id" options="{'no_create': True}"/>
+                            <field name="position_id" options="{'no_create': True}"/>
+                            <field name="component_type_id" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="expected_part_number"/>
+                            <field name="accepted_part_numbers"/>
+                            <field name="description"/>
+                            <field name="status" widget="badge" decoration-success="status == 'ok'"
+                                   decoration-danger="status == 'mismatch'" decoration-warning="status == 'unknown'"/>
+                            <field name="current_part_number"/>
+                            <field name="current_serial_number"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                    <separator string="Installed Components"/>
+                    <p class="text-muted">
+                        To record a replacement, add a line with the new part: the part installed before is marked
+                        as removed on the day the new one is installed.
+                    </p>
+                    <field name="component_ids">
+                        <tree editable="top" decoration-muted="not is_current" decoration-bf="is_current">
+                            <field name="part_number"/>
+                            <field name="serial_number"/>
+                            <field name="description" optional="show"/>
+                            <field name="date_installed"/>
+                            <field name="date_removed"/>
+                            <field name="is_current" column_invisible="True"/>
+                            <field name="note" optional="show"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_standard_slot_search" model="ir.ui.view">
+        <field name="name">mes.standard.slot.search</field>
+        <field name="model">mes.standard.slot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="workcenter_id"/>
+                <field name="system_id"/>
+                <field name="component_type_id"/>
+                <field name="position_id"/>
+                <field name="expected_part_number"/>
+                <field name="current_component_id" string="S/N or P/N"
+                       filter_domain="['|', ('current_component_id.serial_number', 'ilike', self), ('current_component_id.part_number', 'ilike', self)]"/>
+                <filter name="problems" string="Needs Attention" domain="[('status', '!=', 'ok')]"/>
+                <filter name="mismatch" string="Differs From Standard" domain="[('status', '=', 'mismatch')]"/>
+                <filter name="unknown" string="Not Verified" domain="[('status', '=', 'unknown')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_system" string="System" context="{'group_by': 'system_id'}"/>
+                    <filter name="group_type" string="Component" context="{'group_by': 'component_type_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_standard_slot" model="ir.actions.act_window">
+        <field name="name">Machine Components</field>
+        <field name="res_model">mes.standard.slot</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_group_workcenter': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">List the components of each machine</p>
+            <p>
+                Each line is one position on a machine with the part number that must be installed there and the
+                part that is installed now. Use Import Machine Standards to load them from Excel.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_mes_machine_component_tree" model="ir.ui.view">
+        <field name="name">mes.machine.component.tree</field>
+        <field name="model">mes.machine.component</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="not is_current">
+                <field name="workcenter_id"/>
+                <field name="system_id" optional="hide"/>
+                <field name="component_type_id"/>
+                <field name="position_id"/>
+                <field name="part_number"/>
+                <field name="serial_number"/>
+                <field name="expected_part_number" optional="show"/>
+                <field name="matches_standard" optional="show"/>
+                <field name="date_installed"/>
+                <field name="date_removed"/>
+                <field name="is_current" column_invisible="True"/>
+                <field name="note" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_machine_component_form" model="ir.ui.view">
+        <field name="name">mes.machine.component.form</field>
+        <field name="model">mes.machine.component</field>
+        <field name="arch" type="xml">
+            <form string="Installed Component">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="slot_id" options="{'no_create': True}"/>
+                            <field name="part_number"/>
+                            <field name="serial_number"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="expected_part_number"/>
+                            <field name="matches_standard"/>
+                            <field name="date_installed"/>
+                            <field name="date_removed"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_machine_component_search" model="ir.ui.view">
+        <field name="name">mes.machine.component.search</field>
+        <field name="model">mes.machine.component</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="serial_number"/>
+                <field name="part_number"/>
+                <field name="workcenter_id"/>
+                <field name="component_type_id"/>
+                <filter name="current" string="Installed Now" domain="[('is_current', '=', True)]"/>
+                <filter name="removed" string="Removed" domain="[('is_current', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_type" string="Component" context="{'group_by': 'component_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_machine_component" model="ir.actions.act_window">
+        <field name="name">Installed Components</field>
+        <field name="res_model">mes.machine.component</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No installed components yet</p>
+            <p>Every part that was or is installed on a machine, with its serial number and dates.</p>
+        </field>
+    </record>
+
+</odoo>

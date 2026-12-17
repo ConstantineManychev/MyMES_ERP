@@ -58,9 +58,25 @@
                                     <field name="maintainx_api_token" password="True" required="use_maintainx"/>
                                 </div>
                                 <div class="row mt16">
+                                    <label for="maintainx_default_assignee_kind" class="col-lg-3 o_light_label"/>
+                                    <field name="maintainx_default_assignee_kind" widget="radio"
+                                           options="{'horizontal': true}"/>
+                                </div>
+                                <div class="row mt16" invisible="maintainx_default_assignee_kind != 'employee'">
                                     <label for="maintainx_default_assignee_id" class="col-lg-3 o_light_label"/>
                                     <field name="maintainx_default_assignee_id"
-                                           options="{'no_create': True}"/>
+                                           options="{'no_create': True}"
+                                           required="use_maintainx and maintainx_default_assignee_kind == 'employee'"/>
+                                </div>
+                                <div class="row mt16" invisible="maintainx_default_assignee_kind != 'team'">
+                                    <label for="maintainx_default_team_id" class="col-lg-3 o_light_label"/>
+                                    <div class="col">
+                                        <field name="maintainx_default_team_id"
+                                               options="{'no_create': True, 'no_open': True}"
+                                               required="use_maintainx and maintainx_default_assignee_kind == 'team'"/>
+                                        <button name="action_load_maintainx_teams" type="object"
+                                                string="Load Teams From MaintainX" icon="fa-refresh" class="btn-link"/>
+                                    </div>
                                 </div>
                                 <div class="row mt16">
                                     <label for="maintainx_comment_author_id" class="col-lg-3 o_light_label"/>

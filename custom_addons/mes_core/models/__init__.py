@@ -11,12 +11,16 @@ from . import mes_count_dashboard
 from . import res_users
 from . import mes_planned_downtime
 from . import mes_machine_settings
+from . import mes_running_override
+from . import mes_process_event
 from . import mes_report_base
 from . import mes_machine_operation
 from . import mes_logger_status
 from . import mes_logger_release
 from . import mes_logger_config
 from . import mes_performance_login_entry
+from . import mes_login_count
+from . import mes_downtime_recount
 from . import mes_kiosk_role
 from . import mes_kiosk_session
 from . import mes_pending_comment
@@ -24,3 +28,6 @@ from . import mes_anomaly_report
 from . import mes_oee_breakdown
 from . import mes_link_outage
 from . import mes_supervisor_board
+from . import mes_board_process
+from . import mes_maintainx_team
+from . import mes_downtime_calendar

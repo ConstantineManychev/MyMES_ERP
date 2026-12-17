@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_verify" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.mes.verify</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mes_core.res_config_settings_view_form_gemba"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='maintainx_settings']" position="after">
+                <block title="VerifySystem Sync" id="mes_verify_settings" groups="base.group_system">
+                    <setting string="VerifySystem Sync"
+                             help="Reads jobs, shippers, outers and QC checks from VerifySystem every minute. Read only: nothing is written to Verify.">
+                        <field name="verify_enabled"/>
+                        <div class="content-group" invisible="not verify_enabled">
+                            <div class="row mt16">
+                                <label for="verify_method" class="col-lg-4 o_light_label"/>
+                                <field name="verify_method" required="verify_enabled"/>
+                            </div>
+                            <div class="row" invisible="verify_method != 'portal'">
+                                <div class="col text-muted small">
+                                    Not an official API: the sync opens the same portal pages as the browser.
+                                    A change of the Verify site can stop it.
+                                </div>
+                            </div>
+                            <div class="row mt8">
+                                <label for="verify_login" class="col-lg-4 o_light_label"/>
+                                <field name="verify_login" required="verify_enabled"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_password" class="col-lg-4 o_light_label"/>
+                                <field name="verify_password" password="True" required="verify_enabled"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="verify_tz" class="col-lg-4 o_light_label"/>
+                                <field name="verify_tz"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_apply_products" class="col-lg-4 o_light_label"/>
+                                <field name="verify_apply_products"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_cones_attribute_id" class="col-lg-4 o_light_label"/>
+                                <field name="verify_cones_attribute_id" options="{'no_create': True}"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_timeout" class="col-lg-4 o_light_label"/>
+                                <field name="verify_timeout"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_run_budget" class="col-lg-4 o_light_label"/>
+                                <field name="verify_run_budget"/>
+                            </div>
+                            <div class="mt16">
+                                <button name="action_verify_test" type="object" string="Test Connection"
+                                        icon="fa-plug" class="btn-link"/>
+                                <button name="action_verify_load_lines" type="object" string="Load Lines From Verify"
+                                        icon="fa-list" class="btn-link"/>
+                                <button name="action_verify_sync_now" type="object" string="Sync Now"
+                                        icon="fa-refresh" class="btn-link"/>
+                                <button name="%(mes_verify.action_mes_verify_product)d" type="action"
+                                        string="Product Mapping" icon="fa-exchange" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Who Sees VerifySystem"
+                             help="VerifySystem data and menus are shown only to these users and only while the sync is on. The same switch is on the user form, Access Rights tab.">
+                        <field name="verify_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </setting>
+                    <setting string="Last Sync" invisible="not verify_enabled">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="verify_last_sync" class="col-lg-4 o_light_label"/>
+                                <field name="verify_last_sync"/>
+                            </div>
+                            <div class="row">
+                                <label for="verify_last_seconds" class="col-lg-4 o_light_label"/>
+                                <field name="verify_last_seconds"/>
+                            </div>
+                            <div class="row" invisible="not verify_last_error">
+                                <label for="verify_last_error" class="col-lg-4 o_light_label"/>
+                                <field name="verify_last_error" class="text-danger"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

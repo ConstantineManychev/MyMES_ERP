@@ -2,6 +2,7 @@ from datetime import datetime
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
+from odoo.addons.mes_core.models.mes_timeline import FAR_FUTURE
 
 HISTORY_START = datetime(2000, 1, 1)
 
@@ -213,6 +214,17 @@ class MrpWorkcenter(models.Model):
         for workcenter in self.sudo():
             if not workcenter.product_dirty_from or moment < workcenter.product_dirty_from:
                 workcenter.product_dirty_from = moment
+
+    def _product_spans(self, start, end):
+        self.ensure_one()
+        rows = self.env['mes.production.run'].sudo().search_read([
+            ('workcenter_id', '=', self.id),
+            ('date_start', '<', end),
+            '|', ('date_end', '=', False), ('date_end', '>', start),
+        ], ['date_start', 'date_end', 'product_id'], order='date_start, id')
+        return [(row['date_start'], row['date_end'] or FAR_FUTURE,
+                 row['product_id'][0] if row['product_id'] else None)
+                for row in rows]
 
     def _mark_product_propagate(self, moment):
         if not moment:

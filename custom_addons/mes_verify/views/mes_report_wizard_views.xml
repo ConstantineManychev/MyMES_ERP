@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_analytics_wizard_form_verify" model="ir.ui.view">
+        <field name="name">mes.analytics.wizard.form.verify</field>
+        <field name="model">mes.analytics.wizard</field>
+        <field name="inherit_id" ref="mes_core.view_mes_analytics_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='show_quality']" position="after">
+                <field name="show_packed" groups="mes_verify.group_mes_verify"/>
+                <field name="show_packing_waste" groups="mes_verify.group_mes_verify"/>
+                <field name="show_packed_oee" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_analytics_report_line_tree_verify" model="ir.ui.view">
+        <field name="name">mes.analytics.report.line.tree.verify</field>
+        <field name="model">mes.analytics.report.line</field>
+        <field name="inherit_id" ref="mes_core.view_mes_analytics_report_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='oee']" position="after">
+                <field name="packed" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="packed_outers" optional="hide" groups="mes_verify.group_mes_verify"/>
+                <field name="packing_waste" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="packing_waste_pct" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="packed_oee" optional="show" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_reject_wizard_form_verify" model="ir.ui.view">
+        <field name="name">mes.reject.report.wizard.form.verify</field>
+        <field name="model">mes.reject.report.wizard</field>
+        <field name="inherit_id" ref="mes_core.view_mes_reject_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='show_qty_per_hour']" position="after">
+                <field name="show_packing" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mes_reject_report_tree_verify" model="ir.ui.view">
+        <field name="name">mes.reject.report.line.tree.verify</field>
+        <field name="model">mes.reject.report.line</field>
+        <field name="inherit_id" ref="mes_core.view_mes_reject_report_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="packed_qty" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="packing_waste_qty" optional="show" groups="mes_verify.group_mes_verify"/>
+                <field name="packing_waste_pct" optional="hide" groups="mes_verify.group_mes_verify"/>
+                <field name="packed_oee" optional="show" groups="mes_verify.group_mes_verify"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

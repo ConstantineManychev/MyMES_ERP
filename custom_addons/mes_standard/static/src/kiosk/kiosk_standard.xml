@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mes_standard.KioskActionStandard" t-inherit="mes_core.KioskAction" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_mes_kiosk_machine_name')]" position="after">
+            <button t-if="standardAvailable" type="button" class="btn btn-sm btn-outline-light o_mes_standard_button"
+                    title="Standard settings and parts of this machine" t-on-click="openStandard">
+                <i class="fa fa-sliders"/> Standard
+            </button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_mes_kiosk')]" position="inside">
+            <div t-if="standardUi.open" class="o_mes_kiosk_modal_backdrop" t-on-click="closeStandard">
+                <div class="o_mes_kiosk_modal o_mes_kiosk_standard_modal" t-on-click.stop="">
+                    <h2>Machine standard</h2>
+                    <div t-if="standardUi.loading" class="text-center p-3">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                    </div>
+                    <t t-elif="standardUi.data">
+                        <div class="o_mes_standard_product"
+                             t-att-class="{'o_mes_standard_product_unknown': !standardUi.data.product_known}">
+                            <t t-if="standardUi.data.product_known">
+                                <span class="o_mes_standard_label">Product</span>
+                                <span t-esc="standardUi.data.product"/>
+                            </t>
+                            <t t-else="">Product not recognized: only the settings shared by every product are shown.</t>
+                        </div>
+                        <div class="o_mes_kiosk_part_tabs">
+                            <button type="button"
+                                    t-attf-class="btn btn-sm {{ standardUi.tab === 'settings' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                    t-on-click="() => this.selectStandardTab('settings')">
+                                Settings (<t t-esc="standardUi.data.settings.length"/>)
+                            </button>
+                            <button type="button"
+                                    t-attf-class="btn btn-sm {{ standardUi.tab === 'components' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                    t-on-click="() => this.selectStandardTab('components')">
+                                Components (<t t-esc="standardUi.data.components.length"/>)
+                                <span t-if="standardComponentProblems" class="o_mes_standard_problem_count"
+                                      t-esc="standardComponentProblems"/>
+                            </button>
+                        </div>
+                        <div class="o_mes_standard_body">
+                            <t t-if="standardUi.tab === 'settings'">
+                                <div t-if="!standardUi.data.settings.length" class="o_mes_standard_empty">
+                                    No standard settings for this machine.
+                                </div>
+                                <table t-else="" class="o_mes_standard_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Position</th>
+                                            <th>Parameter</th>
+                                            <th>Standard</th>
+                                            <th>Acceptable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="standardSettingGroups" t-as="group" t-key="group.system">
+                                            <tr class="o_mes_standard_group">
+                                                <td colspan="4" t-esc="group.system"/>
+                                            </tr>
+                                            <tr t-foreach="group.rows" t-as="row" t-key="row.id">
+                                                <td t-esc="row.position"/>
+                                                <td>
+                                                    <t t-esc="row.parameter"/>
+                                                    <div t-if="row.condition" class="o_mes_standard_condition"
+                                                         t-esc="row.condition"/>
+                                                    <div t-if="row.note" class="o_mes_standard_condition" t-esc="row.note"/>
+                                                </td>
+                                                <td class="o_mes_standard_value" t-esc="row.value"/>
+                                                <td t-att-class="{'o_mes_standard_conflict': row.conflict}">
+                                                    <t t-esc="row.limits"/>
+                                                    <div t-if="row.conflict" class="o_mes_standard_condition">
+                                                        The setpoint is outside this range.
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <div t-if="!standardUi.data.components.length" class="o_mes_standard_empty">
+                                    No components listed for this machine.
+                                </div>
+                                <table t-else="" class="o_mes_standard_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Component</th>
+                                            <th>Position</th>
+                                            <th>Standard P/N</th>
+                                            <th>Installed P/N</th>
+                                            <th>S/N</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="standardComponentGroups" t-as="group" t-key="group.system">
+                                            <tr class="o_mes_standard_group">
+                                                <td colspan="6" t-esc="group.system"/>
+                                            </tr>
+                                            <tr t-foreach="group.rows" t-as="row" t-key="row.id"
+                                                t-att-class="{'o_mes_standard_ok': row.status === 'ok', 'o_mes_standard_mismatch': row.status === 'mismatch', 'o_mes_standard_unknown': row.status === 'unknown' or row.status === 'empty'}">
+                                                <td>
+                                                    <t t-esc="row.component"/>
+                                                    <div t-if="row.description" class="o_mes_standard_condition"
+                                                         t-esc="row.description"/>
+                                                </td>
+                                                <td t-esc="row.position"/>
+                                                <td>
+                                                    <span class="o_mes_standard_value" t-esc="row.expected"/>
+                                                    <div t-if="row.accepted" class="o_mes_standard_condition">
+                                                        also <t t-esc="row.accepted"/>
+                                                    </div>
+                                                </td>
+                                                <td t-esc="row.installed"/>
+                                                <td t-esc="row.serial"/>
+                                                <td class="o_mes_standard_status" t-esc="row.status_label"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </div>
+                    </t>
+                    <div class="o_mes_kiosk_modal_actions">
+                        <button type="button" class="btn btn-secondary" t-on-click="closeStandard">Close</button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

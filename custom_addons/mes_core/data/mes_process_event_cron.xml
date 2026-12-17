@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ir_cron_process_events" model="ir.cron">
+        <field name="name">MES: Build Process Events</field>
+        <field name="model_id" ref="model_mes_process_event"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_analyse()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

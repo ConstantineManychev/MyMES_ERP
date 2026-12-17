@@ -1,0 +1,32 @@
+{
+    'name': 'MES Machine Standards',
+    'version': '17.0.1.1.0',
+    'category': 'Manufacturing/MES',
+    'summary': 'Standard settings and parts for every machine and product, with the installed parts register',
+    'description': 'Standard settings and parts of every machine, the installed parts register and the standard shown in the kiosk. See README.md.',
+    'author': 'Constantine',
+    'depends': ['mes_product'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/mes_standard_security.xml',
+        'data/mes_standard_data.xml',
+        'views/mes_standard_dictionaries_views.xml',
+        'views/mes_standard_setting_views.xml',
+        'views/mes_machine_component_views.xml',
+        'wizard/mes_standard_preview_views.xml',
+        'wizard/mes_standard_import_views.xml',
+        'views/mrp_workcenter_views.xml',
+        'views/mes_standard_menus.xml',
+    ],
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': False,
+    'assets': {
+        'web.assets_backend': [
+            'mes_standard/static/src/kiosk/kiosk_standard_logic.js',
+            'mes_standard/static/src/kiosk/kiosk_standard.js',
+            'mes_standard/static/src/kiosk/kiosk_standard.xml',
+            'mes_standard/static/src/kiosk/kiosk_standard.scss',
+        ],
+    },
+}

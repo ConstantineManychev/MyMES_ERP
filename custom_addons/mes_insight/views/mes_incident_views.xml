@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_incident_tree" model="ir.ui.view">
+        <field name="name">mes.incident.tree</field>
+        <field name="model">mes.incident</field>
+        <field name="arch" type="xml">
+            <tree create="0" decoration-danger="state == 'open' and episode_count &gt; 1"
+                  decoration-warning="state == 'open' and episode_count == 1" decoration-muted="state == 'closed'">
+                <field name="machine_id"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="wheel" optional="hide"/>
+                <field name="module" optional="hide"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'"
+                       decoration-success="state == 'closed'"/>
+                <field name="episode_count"/>
+                <field name="action_count"/>
+                <field name="last_start"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_form" model="ir.ui.view">
+        <field name="name">mes.incident.form</field>
+        <field name="model">mes.incident</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_actions" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="action_count" widget="statinfo" string="Fix Attempts"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="machine_id"/>
+                            <field name="kind"/>
+                            <field name="loss_id" invisible="not loss_id"/>
+                            <field name="count_id" invisible="not count_id"/>
+                        </group>
+                        <group>
+                            <field name="part_id" invisible="not part_id"/>
+                            <field name="piece_id" invisible="not piece_id"/>
+                            <field name="wheel" invisible="not wheel"/>
+                            <field name="module" invisible="not module"/>
+                            <field name="episode_count"/>
+                        </group>
+                    </group>
+                    <separator string="Occurrences"/>
+                    <field name="episode_ids">
+                        <tree decoration-danger="state == 'open'" decoration-muted="state == 'closed'">
+                            <field name="sequence_no"/>
+                            <field name="state" widget="badge" decoration-danger="state == 'open'"
+                                   decoration-success="state == 'closed'"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="bad_shifts"/>
+                            <field name="peak_level"/>
+                            <field name="peak_excess"/>
+                            <field name="days_since_previous"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_search" model="ir.ui.view">
+        <field name="name">mes.incident.search</field>
+        <field name="model">mes.incident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="machine_id"/>
+                <field name="name"/>
+                <filter name="open" string="Ongoing" domain="[('state', '=', 'open')]"/>
+                <filter name="recurring" string="Came Back" domain="[('episode_count', '&gt;', 1)]"/>
+                <separator/>
+                <filter name="stops" string="Stops" domain="[('kind', '=', 'stop')]"/>
+                <filter name="waste" string="Waste" domain="[('kind', '=', 'waste')]"/>
+                <filter name="unaccounted" string="Unaccounted Loss" domain="[('kind', '=', 'unaccounted')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_incident" model="ir.actions.act_window">
+        <field name="name">Problems</field>
+        <field name="res_model">mes.incident</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No problems found yet</p>
+            <p>A problem appears here when a stop reason, a waste count or the unaccounted loss of a machine is
+                clearly above its usual level after a shift. When it comes back after it was solved, a new
+                occurrence is added to the same problem.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_episode_tree" model="ir.ui.view">
+        <field name="name">mes.incident.episode.tree</field>
+        <field name="model">mes.incident.episode</field>
+        <field name="arch" type="xml">
+            <tree create="0" decoration-danger="state == 'open'" decoration-muted="state == 'closed'">
+                <field name="machine_id"/>
+                <field name="incident_id"/>
+                <field name="sequence_no"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'"
+                       decoration-success="state == 'closed'"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="bad_shifts"/>
+                <field name="peak_level"/>
+                <field name="peak_excess"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_episode_form" model="ir.ui.view">
+        <field name="name">mes.incident.episode.form</field>
+        <field name="model">mes.incident.episode</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Replaced" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="incident_id"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sequence_no"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="closed_at"/>
+                            <field name="previous_id"/>
+                            <field name="superseded_at" invisible="active"/>
+                            <field name="days_since_previous" invisible="not previous_id"/>
+                        </group>
+                        <group>
+                            <field name="bad_shifts"/>
+                            <field name="normal_streak"/>
+                            <field name="peak_level"/>
+                            <field name="peak_z"/>
+                            <field name="peak_excess"/>
+                            <field name="peak_performance_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fix Attempts" name="links">
+                            <field name="link_ids">
+                                <tree decoration-bf="is_primary" decoration-muted="review_state == 'wrong'">
+                                    <field name="moment"/>
+                                    <field name="action_id"/>
+                                    <field name="action_type"/>
+                                    <field name="employee_id"/>
+                                    <field name="score"/>
+                                    <field name="is_primary" column_invisible="True"/>
+                                    <field name="effect"/>
+                                    <field name="durability" widget="badge" decoration-success="durability == 'durable'"
+                                           decoration-warning="durability == 'temporary'"
+                                           decoration-danger="durability == 'no_effect'"/>
+                                    <field name="rate_before" optional="show"/>
+                                    <field name="rate_after" optional="show"/>
+                                    <field name="rate_unit" optional="show"/>
+                                    <field name="run_days"/>
+                                    <field name="review_state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Shifts" name="observations">
+                            <field name="observation_ids">
+                                <tree>
+                                    <field name="shift_date"/>
+                                    <field name="shift_id"/>
+                                    <field name="level"/>
+                                    <field name="runtime_hours"/>
+                                    <field name="stops_per_hour"/>
+                                    <field name="stops_per_hour_base"/>
+                                    <field name="downtime_pct"/>
+                                    <field name="downtime_pct_base"/>
+                                    <field name="rate"/>
+                                    <field name="rate_base"/>
+                                    <field name="excess_minutes"/>
+                                    <field name="excess_pieces"/>
+                                    <field name="z_score"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_episode_search" model="ir.ui.view">
+        <field name="name">mes.incident.episode.search</field>
+        <field name="model">mes.incident.episode</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="machine_id"/>
+                <field name="incident_id"/>
+                <filter name="open" string="Ongoing" domain="[('state', '=', 'open')]"/>
+                <filter name="returned" string="Came Back" domain="[('sequence_no', '&gt;', 1)]"/>
+                <filter name="superseded" string="Replaced By A Replay" domain="[('active', '=', False)]"/>
+                <filter name="date_start" string="Started" date="date_start"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_incident" string="Problem" context="{'group_by': 'incident_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_incident_episode" model="ir.actions.act_window">
+        <field name="name">Occurrences</field>
+        <field name="res_model">mes.incident.episode</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_mes_incident_observation_tree" model="ir.ui.view">
+        <field name="name">mes.incident.observation.tree</field>
+        <field name="model">mes.incident.observation</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="level in ('critical', 'new')"
+                  decoration-warning="level == 'warning'" decoration-success="level == 'improved'">
+                <field name="shift_date"/>
+                <field name="shift_id"/>
+                <field name="machine_id"/>
+                <field name="incident_id"/>
+                <field name="level"/>
+                <field name="runtime_hours"/>
+                <field name="stops_per_hour"/>
+                <field name="stops_per_hour_base"/>
+                <field name="downtime_pct"/>
+                <field name="downtime_pct_base"/>
+                <field name="rate"/>
+                <field name="rate_base"/>
+                <field name="excess_minutes"/>
+                <field name="excess_pieces"/>
+                <field name="z_score"/>
+                <field name="sample_count" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_incident_observation_search" model="ir.ui.view">
+        <field name="name">mes.incident.observation.search</field>
+        <field name="model">mes.incident.observation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="machine_id"/>
+                <field name="incident_id"/>
+                <filter name="worse" string="Worse Than Usual" domain="[('level', 'in', ('warning', 'critical', 'new'))]"/>
+                <filter name="better" string="Better Than Usual" domain="[('level', '=', 'improved')]"/>
+                <filter name="shift_date" string="Shift Date" date="shift_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_machine" string="Machine" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_date" string="Shift Date" context="{'group_by': 'shift_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_incident_observation" model="ir.actions.act_window">
+        <field name="name">Shift Results</field>
+        <field name="res_model">mes.incident.observation</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_worse': 1}</field>
+    </record>
+
+</odoo>

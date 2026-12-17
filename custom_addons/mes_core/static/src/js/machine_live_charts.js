@@ -282,50 +282,45 @@ export class MachineLiveCharts extends Component {
         const outProd = [];
         const outIdeal = [];
         const idlData = this.rawMetric.chart?.ideal || [];
-        
-        for (let i = sIdx; i <= eIdx; i++) {
-            if (i < prodData.length) {
-                const pX = i * stepSec;
-                let qty = Number(prodData[i]) || 0;
-                let idealQty = Number(idlData[i]) || 0;
-                
-                if (isRateMode) {
-                    const bucketStart = pX - stepSec;
-                    const bucketEnd = pX;
-                    let runSec = 0;
-
-                    for (const rb of runningBlocksSec) {
-                        const oStart = Math.max(bucketStart, rb.start);
-                        const oEnd = Math.min(bucketEnd, rb.end);
-                        if (oStart < oEnd) {
-                            runSec += (oEnd - oStart);
-                        }
-                    }
-
-                    if (runSec > 0) {
-                        const runMin = runSec / 60;
-                        qty = Number(((qty / runMin) * 60).toFixed(0));
-                    } else {
-                        qty = 0;
-                    }
-                    
-                    const hrs = stepSec / 3600;
-                    idealQty = Number((idealQty / hrs).toFixed(0));
-                }
-
-                outProd.push({ x: pX, y: qty });
-                if (idlData[i] !== undefined) {
-                    outIdeal.push({ x: pX, y: idealQty });
+        const perRuntime = (qty, bucketEnd) => {
+            let runSec = 0;
+            for (const rb of runningBlocksSec) {
+                const oStart = Math.max(bucketEnd - stepSec, rb.start);
+                const oEnd = Math.min(bucketEnd, rb.end);
+                if (oStart < oEnd) {
+                    runSec += (oEnd - oStart);
                 }
             }
+            return runSec > 0 ? Math.round((qty * 3600) / runSec) : 0;
+        };
+        const bucketSeries = (values) => {
+            const points = [];
+            for (let i = sIdx; i <= eIdx && i < values.length; i++) {
+                const pX = i * stepSec;
+                const qty = Number(values[i]) || 0;
+                points.push({ x: pX, y: isRateMode ? perRuntime(qty, pX) : qty });
+            }
+            return points;
+        };
+
+        outProd.push(...bucketSeries(prodData));
+        for (let i = sIdx; i <= eIdx && i < prodData.length; i++) {
+            if (idlData[i] !== undefined) {
+                const idealQty = Number(idlData[i]) || 0;
+                outIdeal.push({ x: i * stepSec, y: isRateMode ? Math.round(idealQty / (stepSec / 3600)) : idealQty });
+            }
         }
+        const relatedSeries = (this.rawMetric.chart?.related_counts || []).map((rc) => ({
+            name: rc.name,
+            data: bucketSeries(rc.data || []),
+        }));
 
         this.renderChart({
             production: outProd,
             ideal: outIdeal,
             showIdeal: !!this.rawMetric.chart?.show_ideal,
             processes: procList,
-            relatedCounts: (this.rawMetric.chart?.related_counts || []),
+            relatedCounts: relatedSeries,
             textProcess: this.rawMetric.chart?.text_process || null,
             sIdx,
             eIdx,
@@ -420,12 +415,7 @@ export class MachineLiveCharts extends Component {
         const relCountColors = ['#f59e0b', '#a78bfa', '#fb923c', '#34d399', '#f472b6'];
         if (cfg.relatedCounts?.length > 0) {
             cfg.relatedCounts.forEach((rc, idx) => {
-                const pts = [];
-                for (let i = cfg.sIdx; i <= cfg.eIdx; i++) {
-                    if (i < (rc.data || []).length) {
-                        pts.push({ x: i * cfg.stepSec, y: Number(rc.data[i]) || 0 });
-                    }
-                }
+                const pts = rc.data;
                 if (pts.some(p => p.y > 0)) {
                     const c = relCountColors[idx % relCountColors.length];
                     ds.push({

@@ -29,7 +29,7 @@
         <field name="name">mes.product.oee.pivot</field>
         <field name="model">mes.product.oee</field>
         <field name="arch" type="xml">
-            <pivot string="OEE By Product" disable_linking="1">
+            <pivot string="OEE By Product" disable_linking="1" js_class="mes_report_pivot">
                 <field name="workcenter_id" type="row"/>
                 <field name="product_id" type="row"/>
                 <field name="oee" type="measure"/>
@@ -44,7 +44,7 @@
         <field name="name">mes.product.oee.graph</field>
         <field name="model">mes.product.oee</field>
         <field name="arch" type="xml">
-            <graph string="OEE By Product" type="bar">
+            <graph string="OEE By Product" type="bar" js_class="mes_report_graph">
                 <field name="product_id"/>
                 <field name="oee" type="measure"/>
             </graph>

@@ -39,6 +39,8 @@
                 <field name="role"/>
                 <field name="login_method"/>
                 <field name="duration_minutes" sum="Total min" widget="float_time"/>
+                <button name="action_open_login_counts" type="object" string="Counts"
+                        icon="fa-list-ol" class="btn-link" groups="mes_core.group_mes_manager"/>
             </tree>
         </field>
     </record>

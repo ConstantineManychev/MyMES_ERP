@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mes_verify"
+              name="VerifySystem"
+              parent="mes_core.menu_mes_configuration"
+              groups="mes_verify.group_mes_verify"
+              sequence="60"/>
+
+    <menuitem id="menu_mes_verify_line"
+              name="Lines"
+              parent="menu_mes_verify"
+              action="action_mes_verify_line"
+              sequence="10"/>
+
+    <menuitem id="menu_mes_verify_product"
+              name="Products"
+              parent="menu_mes_verify"
+              action="action_mes_verify_product"
+              sequence="20"/>
+</odoo>

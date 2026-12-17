@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mes_login_count_tree" model="ir.ui.view">
+        <field name="name">mes.performance.login.count.tree</field>
+        <field name="model">mes.performance.login.count</field>
+        <field name="arch" type="xml">
+            <tree string="Counts By Login" create="0" edit="0" delete="0">
+                <field name="shift_date"/>
+                <field name="shift_id" optional="hide"/>
+                <field name="workcenter_id"/>
+                <field name="employee_id"/>
+                <field name="role" optional="show"/>
+                <field name="product_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="count_id"/>
+                <field name="qty" sum="Total"/>
+                <field name="performance_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_login_count_search" model="ir.ui.view">
+        <field name="name">mes.performance.login.count.search</field>
+        <field name="model">mes.performance.login.count</field>
+        <field name="arch" type="xml">
+            <search string="Counts By Login">
+                <field name="employee_id"/>
+                <field name="workcenter_id"/>
+                <field name="product_id"/>
+                <field name="count_id"/>
+                <filter name="shift_date" string="Shift Date" date="shift_date"/>
+                <separator/>
+                <filter name="no_employee" string="Nobody Logged In" domain="[('employee_id', '=', False)]"/>
+                <filter name="no_product" string="Without Product" domain="[('product_id', '=', False)]"/>
+                <separator/>
+                <filter name="role_operator" string="Operator" domain="[('role', '=', 'operator')]"/>
+                <filter name="role_supervisor" string="Supervisor" domain="[('role', '=', 'supervisor')]"/>
+                <filter name="role_technician" string="Technician" domain="[('role', '=', 'technician')]"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_workcenter" string="Machine" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_count" string="Count" context="{'group_by': 'count_id'}"/>
+                    <filter name="group_count_parent" string="Count Group" context="{'group_by': 'count_parent_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'employee_department_id'}"/>
+                    <filter name="group_product_categ" string="Product Category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_role" string="Role" context="{'group_by': 'role'}"/>
+                    <filter name="group_shift" string="Shift" context="{'group_by': 'shift_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'shift_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_mes_login_count_pivot" model="ir.ui.view">
+        <field name="name">mes.performance.login.count.pivot</field>
+        <field name="model">mes.performance.login.count</field>
+        <field name="arch" type="xml">
+            <pivot string="Counts By Login" disable_linking="1">
+                <field name="employee_id" type="row"/>
+                <field name="count_id" type="col"/>
+                <field name="qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_mes_login_count" model="ir.actions.act_window">
+        <field name="name">Counts By Login</field>
+        <field name="res_model">mes.performance.login.count</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="search_view_id" ref="view_mes_login_count_search"/>
+        <field name="context">{'search_default_shift_date': 1}</field>
+        <field name="help" type="html">
+            <p>Counts of every closed shift split by who was logged in on the machine and which product ran.</p>
+            <p>Rows without an employee cover the time when nobody was logged in.</p>
+        </field>
+    </record>
+
+    <record id="view_mes_login_count_wizard_form" model="ir.ui.view">
+        <field name="name">mes.login.count.wizard.form</field>
+        <field name="model">mes.login.count.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Recalculate Counts By Login">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="workcenter_ids" widget="many2many_tags" placeholder="All machines"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="mode" widget="radio"/>
+                            <field name="shift_count"/>
+                            <field name="filled_count"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">Only closed shifts are recalculated. Counts are split by the logins of each shift and by product; time when nobody was logged in gets no employee, a shift without logins goes entirely without an employee. Large ranges finish in the background.</div>
+                </sheet>
+                <footer>
+                    <button name="action_recalculate" type="object" string="Recalculate" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mes_login_count_wizard" model="ir.actions.act_window">
+        <field name="name">Recalculate Counts By Login</field>
+        <field name="res_model">mes.login.count.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_mes_login_count"
+              name="Counts By Login"
+              parent="menu_mes_analytics"
+              action="action_mes_login_count"
+              groups="mes_core.group_mes_manager"
+              sequence="18"/>
+
+    <menuitem id="menu_mes_login_count_wizard"
+              name="Recalculate Counts By Login"
+              parent="menu_mes_tools"
+              action="action_mes_login_count_wizard"
+              groups="mes_core.group_mes_manager"
+              sequence="27"/>
+
+</odoo>

@@ -45,10 +45,12 @@
 
             <div t-if="state.view === 'tiles'" class="o_mes_board_grid">
                 <t t-foreach="visibleMachines" t-as="machine" t-key="machine.id">
-                    <div class="o_mes_board_tile" t-att-style="tileStyle(machine)"
+                    <div class="o_mes_board_tile" t-att-class="{'o_mes_board_on_pm': machine.pm_active}"
+                         t-att-style="tileStyle(machine)"
                          title="Open the kiosk screen of this machine" t-on-click="() => this.openKiosk(machine)">
                         <div class="o_mes_board_tile_head">
                             <span class="o_mes_board_name" t-esc="machine.name"/>
+                            <MesBoardProcessStrip processes="machine.processes" title="machine.name"/>
                             <t t-call="mes_core.SupervisorBoardHelp"/>
                             <t t-call="mes_core.SupervisorBoardPm"/>
                         </div>
@@ -61,7 +63,8 @@
                             <span t-if="badge.details.length" class="text-muted"> · <t t-esc="badge.details.join(', ')"/></span>
                         </div>
                         <div class="o_mes_board_metrics">
-                            <div class="o_mes_board_metric">
+                            <div class="o_mes_board_metric o_mes_board_metric_link" title="OEE details"
+                                 t-on-click.stop="() => this.openOee(machine)">
                                 <span class="o_mes_board_metric_label">OEE</span>
                                 <span class="o_mes_board_metric_value" t-att-class="oeeClass(machine)"
                                       t-esc="formatPercent(machine.oee)"/>
@@ -128,13 +131,14 @@
                     </thead>
                     <tbody>
                         <tr t-foreach="visibleMachines" t-as="machine" t-key="machine.id"
-                            class="o_mes_board_row" t-on-click="() => this.openKiosk(machine)">
+                            class="o_mes_board_row" t-att-class="{'o_mes_board_on_pm': machine.pm_active}"
+                            t-on-click="() => this.openKiosk(machine)">
                             <td>
                                 <span class="o_mes_board_row_name" t-att-style="statusStyle(machine)"
                                       t-att-title="statusLabel(machine)" t-esc="machine.name"/>
                             </td>
                             <td class="text-center"><t t-call="mes_core.SupervisorBoardHelp"/></td>
-                            <td class="text-center"><t t-call="mes_core.SupervisorBoardPm"/></td>
+                            <td class="text-center o_mes_board_pm_cell"><t t-call="mes_core.SupervisorBoardPm"/></td>
                             <td class="text-center" t-att-title="machine.start_time_full" t-esc="machine.start_time || '—'"/>
                             <td class="text-end" t-esc="formatCount(machine.produced)"/>
                             <td class="text-center" t-esc="machine.runtime || '—'"/>
@@ -144,7 +148,8 @@
                             <td class="text-end o_mes_board_metric_link" title="Downtime details"
                                 t-on-click.stop="() => this.openLosses(machine, 'downtime')"
                                 t-esc="formatPercent(machine.downtime_losses)"/>
-                            <td class="text-end" t-att-class="oeeClass(machine)" t-esc="formatPercent(machine.oee)"/>
+                            <td class="text-end o_mes_board_metric_link" t-att-class="oeeClass(machine)" title="OEE details"
+                                t-on-click.stop="() => this.openOee(machine)" t-esc="formatPercent(machine.oee)"/>
                             <td class="o_mes_board_cell_text" t-att-title="displayText(machine.top_rejection)"
                                 t-esc="displayText(machine.top_rejection)"/>
                             <td class="o_mes_board_cell_text" t-att-title="displayText(machine.top_alarm)"

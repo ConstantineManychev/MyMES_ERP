@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mes_verify_product_tree" model="ir.ui.view">
+        <field name="name">mes.verify.product.tree</field>
+        <field name="model">mes.verify.product</field>
+        <field name="arch" type="xml">
+            <tree string="VerifySystem Products" editable="top" decoration-warning="not product_id">
+                <field name="name"/>
+                <field name="verify_product_code" optional="show"/>
+                <field name="product_id" options="{'no_create': True}"/>
+                <field name="cones_per_pack"/>
+                <field name="cones_per_outer"/>
+                <field name="last_line_name" optional="show"/>
+                <field name="last_seen_at" optional="show"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mes_verify_product_search" model="ir.ui.view">
+        <field name="name">mes.verify.product.search</field>
+        <field name="model">mes.verify.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_id"/>
+                <filter name="not_mapped" string="Not Mapped Yet" domain="[('product_id', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mes_verify_product" model="ir.actions.act_window">
+        <field name="name">VerifySystem Products</field>
+        <field name="res_model">mes.verify.product</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No Verify products yet</p>
+            <p>Products appear here when the sync sees them on a job. Choose the Odoo variant for each one.</p>
+        </field>
+    </record>
+</odoo>

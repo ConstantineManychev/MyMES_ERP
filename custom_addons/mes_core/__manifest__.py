@@ -1,6 +1,6 @@
 {
     'name': 'MES Core System',
-    'version': '17.0.8.20.4',
+    'version': '17.0.8.34.1',
     'summary': 'Machine Performance, Production Reports, Tasks, Kiosk',
     'author': 'Constantine',
     'category': 'Manufacturing/MES',
@@ -12,9 +12,12 @@
         'data/mes_kiosk_role_data.xml',
 
         'data/mes_cron.xml',
+        'data/mes_process_event_cron.xml',
         'data/mes_kiosk_cron.xml',
         'data/mes_anomaly_cron.xml',
         'data/mes_link_cron.xml',
+        'data/mes_login_count_cron.xml',
+        'data/mes_downtime_recount_cron.xml',
         'data/mes_kiosk_data.xml',
 
         'views/mes_root_menus.xml',
@@ -22,8 +25,6 @@
 
         'wizard/dictionary_import_wizard.xml',
         'wizard/raw_data_csv_import_wizard.xml',
-
-        'wizard/mes_downtime_planner.xml',
 
         'wizard/mes_hist_performance_wiz.xml',
         'wizard/mes_operation_wizards.xml',
@@ -39,6 +40,7 @@
         'views/mes_telemetry_stats_views.xml',
         'views/mes_link_outage_views.xml',
         'views/mes_planned_downtime_views.xml',
+        'wizard/mes_downtime_schedule_change.xml',
         'views/mes_machine_operation.xml',
 
         'views/mes_telemetry_views.xml',
@@ -56,7 +58,9 @@
         'views/mes_count_dashboard_views.xml',
         'views/mes_supervisor_board_views.xml',
 
+        'views/mes_process_event_views.xml',
         'views/mes_menus.xml',
+        'views/mes_login_count_views.xml',
         'views/mes_logger_release_views.xml',
     ],
 
@@ -72,16 +76,27 @@
             'mes_core/static/src/js/live_status.js',
             'mes_core/static/src/js/status_colored_name.js',
             'mes_core/static/src/js/count_dashboard.js',
+            'mes_core/static/src/js/board_process_format.js',
+            'mes_core/static/src/js/board_process_strip.js',
             'mes_core/static/src/js/supervisor_board.js',
+            'mes_core/static/src/js/downtime_calendar.js',
+            'mes_core/static/src/js/loss_breakdown.js',
+            'mes_core/static/src/js/report_matrix_views.js',
             'mes_core/static/src/xml/machine_live_charts.xml',
             'mes_core/static/src/xml/hist_machine_charts.xml',
             'mes_core/static/src/xml/stream_layout_editor.xml',
             'mes_core/static/src/xml/status_colored_name.xml',
             'mes_core/static/src/xml/count_dashboard.xml',
+            'mes_core/static/src/xml/board_process_strip.xml',
             'mes_core/static/src/xml/supervisor_board.xml',
+            'mes_core/static/src/xml/downtime_calendar.xml',
+            'mes_core/static/src/xml/loss_breakdown.xml',
             'mes_core/static/src/scss/count_dashboard.scss',
             'mes_core/static/src/scss/workcenter_list.scss',
             'mes_core/static/src/scss/supervisor_board.scss',
+            'mes_core/static/src/scss/board_process_strip.scss',
+            'mes_core/static/src/scss/downtime_calendar.scss',
+            'mes_core/static/src/scss/loss_breakdown.scss',
             'mes_core/static/src/scss/kiosk.scss',
             'mes_core/static/src/js/kiosk/mesh_rpc.js',
             'mes_core/static/src/js/kiosk/stream_canvas.js',

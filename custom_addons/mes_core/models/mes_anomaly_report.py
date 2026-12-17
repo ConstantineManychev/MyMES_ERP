@@ -17,6 +17,10 @@ DEVIATION_RATIO = 1.2
 Z_WARNING = 2.0
 Z_CRITICAL = 3.0
 LEVELS = {'gap': -2, 'insufficient': -1, 'normal': 0, 'warning': 1, 'new': 2, 'critical': 3}
+RANKS = {'gap': -2, 'insufficient': -1, 'normal': 0, 'improved': 1, 'much_improved': 2,
+         'warning': 3, 'new': 4, 'critical': 5}
+IMPROVED = ('improved', 'much_improved')
+IMPROVEMENT_METRICS = ('stops_per_hour', 'downtime_pct', 'waste_per_hour')
 
 
 def overlap_seconds(start, end, window_start, window_end):
@@ -58,6 +62,16 @@ def assess(current, values, floor=0.0):
     if z >= Z_WARNING:
         return mean, std, z, 'warning'
     return mean, std, z, 'normal'
+
+
+def improvement(current, mean, z, level):
+    if level != 'normal' or mean <= 0 or current * DEVIATION_RATIO > mean:
+        return None
+    if z <= -Z_CRITICAL:
+        return 'much_improved'
+    if z <= -Z_WARNING:
+        return 'improved'
+    return None
 
 
 def slice_totals(slices, window_start, window_end, runs, stops, excluded):
@@ -138,7 +152,7 @@ def stop_metrics(runtime, count, seconds):
 class MesAnomalyReport(models.Model):
     _name = 'mes.anomaly.report'
     _description = 'Anomalies Per Runtime Hour (Current Shift vs History)'
-    _order = 'severity_rank desc, z_score desc, machine_id'
+    _order = 'severity_rank desc, deviation desc, machine_id'
 
     kind = fields.Selection([('stop', 'Stop'), ('waste', 'Waste')], string='Kind', readonly=True)
     machine_id = fields.Many2one('mrp.workcenter', string='Machine', readonly=True, index=True)
@@ -173,19 +187,23 @@ class MesAnomalyReport(models.Model):
              "machine in which this product ran.")
     excess_minutes = fields.Float(string='Extra Downtime (min)', readonly=True, group_operator=False,
                                   help="Downtime of this reason above its historical average, for the runtime "
-                                       "of this shift so far.")
+                                       "of this shift so far. Negative when it is below the average.")
     excess_stops = fields.Float(string='Extra Stops', readonly=True, group_operator=False,
                                 help="Stops of this reason above the historical average, for the runtime of "
-                                     "this shift so far.")
+                                     "this shift so far. Negative when there were fewer than usual.")
     excess_pieces = fields.Float(string='Extra Waste (pcs)', readonly=True, group_operator=False,
                                  help="Waste of this counter above the historical average, for the runtime of "
-                                      "this shift so far.")
+                                      "this shift so far. Negative when it counted less than usual.")
     z_score = fields.Float(string='Z-Score', readonly=True, group_operator='max',
-                           help="The highest deviation among the metrics of this row.")
+                           help="The deviation that decided the severity of this row: positive when worse "
+                                "than usual, negative when better.")
+    deviation = fields.Float(string='Deviation', readonly=True, group_operator=False)
     driver = fields.Char(string='Deviating Metric', readonly=True)
     status = fields.Selection([
         ('gap', 'Data Gap'),
         ('insufficient', 'Not Enough History'),
+        ('much_improved', 'Much Improved'),
+        ('improved', 'Improved'),
         ('normal', 'Normal'),
         ('warning', 'Warning'),
         ('new', 'New Problem'),
@@ -194,7 +212,9 @@ class MesAnomalyReport(models.Model):
         help="Data Gap: the machine lost its connection during this shift, so its stops and waste "
              "are incomplete and are not judged. Such shifts are also left out of the history. "
              "Warning and Critical need both a statistical deviation and an excess above the limits in "
-             "the MES settings; smaller deviations stay Normal.")
+             "the MES settings; smaller deviations stay Normal. Improved and Much Improved are the same "
+             "tests in the other direction: clearly fewer stops, less downtime or less waste than usual, "
+             "and a saving above the same limits.")
     severity_rank = fields.Integer(readonly=True, group_operator='max')
     computed_at = fields.Datetime(string='Computed', readonly=True)
 
@@ -345,9 +365,11 @@ class MesAnomalyReport(models.Model):
                 'sample_count': len(history),
                 'computed_at': now,
             }
-            for event_id, (count, seconds) in per_event.items():
-                if event_id in ignored:
-                    continue
+            events = set(per_event)
+            for doc in history:
+                events.update(totals[(doc.id, product_id)][1])
+            for event_id in sorted(events - ignored):
+                count, seconds = per_event.get(event_id, (0, 0.0))
                 event = self.env['mes.event'].browse(event_id)
                 current_metrics = stop_metrics(runtime, count, seconds)
                 past = [stop_metrics(totals[(doc.id, product_id)][0],
@@ -359,31 +381,41 @@ class MesAnomalyReport(models.Model):
                     assessed['avg_stop_min'] = assessed['avg_stop_min'][:3] + ('normal',)
                 extra_minutes, extra_stops = stop_excess(hours, current_metrics, assessed)
                 material = extra_minutes >= limits['minutes'] or extra_stops >= limits['stops']
-                rows.append(self._row(base, 'stop', current_metrics, assessed, enough_runtime, gap, material,
-                                      loss_id=event_id, subject=event.display_name,
-                                      reason_group=event.parent_id.name or False,
-                                      excess_minutes=round(extra_minutes, 1),
-                                      excess_stops=round(extra_stops, 1)))
+                saving = -extra_minutes >= limits['minutes'] or -extra_stops >= limits['stops']
+                row = self._row(base, 'stop', current_metrics, assessed, enough_runtime, gap, material, saving,
+                                loss_id=event_id, subject=event.display_name,
+                                reason_group=event.parent_id.name or False,
+                                excess_minutes=round(extra_minutes, 1),
+                                excess_stops=round(extra_stops, 1))
+                if event_id in per_event or row['status'] in IMPROVED:
+                    rows.append(row)
             waste_history = [doc for doc in history if self._single_product(doc.id, totals) == product_id]
-            for count_id, qty in self._current_waste(current, product_id, slices, totals, waste, now).items():
-                if qty <= 0:
-                    continue
+            current_waste = self._current_waste(current, product_id, slices, totals, waste, now)
+            counted = {count_id for count_id, qty in current_waste.items() if qty > 0}
+            for doc in waste_history:
+                counted.update(count_id for count_id, qty in waste.get(doc.id, {}).items() if qty > 0)
+            for count_id in sorted(counted):
+                qty = current_waste.get(count_id, 0.0)
                 count = self.env['mes.counts'].browse(count_id)
                 value = qty / hours
                 past = [waste.get(doc.id, {}).get(count_id, 0.0) / (totals[(doc.id, product_id)][0] / 3600.0)
                         for doc in waste_history]
                 assessed = assess(value, past, floors['waste_per_hour'])
                 extra_pieces = (value - assessed[0]) * hours
-                rows.append(self._row(dict(base, sample_count=len(waste_history)), 'waste',
-                                      {'waste_per_hour': value}, {'waste_per_hour': assessed},
-                                      enough_runtime, gap, extra_pieces >= limits['pieces'],
-                                      count_id=count_id, subject=count.display_name,
-                                      reason_group=count.parent_id.name or False,
-                                      excess_pieces=round(extra_pieces)))
+                row = self._row(dict(base, sample_count=len(waste_history)), 'waste',
+                                {'waste_per_hour': value}, {'waste_per_hour': assessed},
+                                enough_runtime, gap, extra_pieces >= limits['pieces'],
+                                -extra_pieces >= limits['pieces'],
+                                count_id=count_id, subject=count.display_name,
+                                reason_group=count.parent_id.name or False,
+                                excess_pieces=round(extra_pieces))
+                if qty > 0 or row['status'] in IMPROVED:
+                    rows.append(row)
         return rows
 
     @api.model
-    def _row(self, base, kind, current, assessed, enough_runtime, gap=False, material=True, **extra):
+    def _row(self, base, kind, current, assessed, enough_runtime, gap=False, material=True, saving=False,
+             **extra):
         labels = {
             'stops_per_hour': _("Stops / Run Hour"),
             'downtime_pct': _("Downtime % Of Runtime"),
@@ -403,6 +435,17 @@ class MesAnomalyReport(models.Model):
                 driver = labels[metric] if level != 'insufficient' else False
         if gap:
             worst_level, worst_z, driver = 'gap', 0.0, False
-        row.update({'status': worst_level, 'severity_rank': LEVELS[worst_level],
-                    'z_score': round(worst_z, 2), 'driver': driver})
+        elif worst_level == 'normal' and enough_runtime and saving:
+            best = None
+            for metric in IMPROVEMENT_METRICS:
+                if metric not in assessed:
+                    continue
+                mean, _std, z, level = assessed[metric]
+                found = improvement(current[metric], mean, z, level)
+                if found and (best is None or z < best[1]):
+                    best = (found, z, labels[metric])
+            if best:
+                worst_level, worst_z, driver = best
+        row.update({'status': worst_level, 'severity_rank': RANKS[worst_level], 'z_score': round(worst_z, 2),
+                    'deviation': round(abs(worst_z), 2), 'driver': driver})
         return row
